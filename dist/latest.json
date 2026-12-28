@@ -2,11 +2,11 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "notes": "首个原生双端测试版：顶栏晾衣绳与第8格芙芙微笑切换、四套手账配色、双方独立大小头像与拖动裁切、输入框4枚矢量图标与5态趴趴猫、提示词纽扣开关与欢迎页/世界书/角色相册基础适配。",
-  "updatedAt": "2026-12-28T03:32:06.327Z",
+  "updatedAt": "2026-12-28T03:54:19.191Z",
   "scriptFile": "dist/FufuJournal-beta.json",
-  "scriptSha256": "1d684e7dfd8d22244d13649751ea19474aaa81f8116f0fe5aea13b20cf64444f",
+  "scriptSha256": "3dadc8814350277acf403d78d27830d5bda3c168c237129daf94a586e837ed0b",
   "folder": "fufu-journal-v1",
   "files": [
     {
@@ -197,6 +197,13 @@
       "remote": "dist/assets/decor-daisy-60a91b163c.webp",
       "hash": "60a91b163ca2260444b4ecacc60a644558d12a00254f8adcba6ccc92a150ab9c",
       "bytes": 7516
+    },
+    {
+      "key": "decor/lace",
+      "local": "decor-lace-af7bdab8a4.webp",
+      "remote": "dist/assets/decor-lace-af7bdab8a4.webp",
+      "hash": "af7bdab8a417aaacd8f91c0a20762032b91962c80a43a08dd0860299045c070e",
+      "bytes": 6940
     },
     {
       "key": "decor/clasp",

@@ -1,58 +1,71 @@
-/* 顶栏晾衣绳：9 枚手账贴纸 + 第 8 格芙芙笑脸切换 + 左右蝴蝶结与木夹 */
-html.fufu-native #top-bar,
-html.fufu-native #top-settings-holder {
+/* 顶栏晾衣绳：彻底修复 #top-bar z-index 遮挡，还原 9 枚贴纸 + 左右蝴蝶结 + 木夹/燕尾夹 */
+html.fufu-native #top-bar {
   background-color: var(--paper) !important;
-  background-image: var(--fufu-svg-line);
-  background-repeat: no-repeat;
-  background-position: center 4px;
-  background-size: calc(100% - 20px) 16px;
+  background-image: none !important;
   border: 0 !important;
   box-shadow: none !important;
   height: var(--fufu-topbar-h) !important;
   min-height: var(--fufu-topbar-h) !important;
+  z-index: 2999 !important;
+  pointer-events: none !important;
 }
 
 html.fufu-native #top-settings-holder {
   position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
   width: 100% !important;
-  padding: 6px 14px 2px !important;
+  height: var(--fufu-topbar-h) !important;
+  min-height: var(--fufu-topbar-h) !important;
+  padding: 4px 16px 2px !important;
+  margin: 0 !important;
+  background-color: var(--paper) !important;
+  background-image: var(--fufu-svg-line) !important;
+  background-repeat: no-repeat !important;
+  background-position: center 4px !important;
+  background-size: calc(100% - 16px) 16px !important;
+  border: 0 !important;
+  box-shadow: none !important;
   display: flex !important;
   align-items: flex-end !important;
   justify-content: space-between !important;
   overflow: visible !important;
-  z-index: 3000;
+  z-index: 3006 !important;
 }
 
-/* 左右晾衣绳蝴蝶结（装饰层不拦截点击） */
+/* 左右晾衣绳蝴蝶结（纯装饰不拦截点击） */
 html.fufu-native #top-settings-holder::before,
 html.fufu-native #top-settings-holder::after {
   content: "";
   position: absolute;
-  top: 1px;
-  width: 26px;
+  top: 0;
+  width: 28px;
   height: 22px;
   background: asset[decor/bow] center/contain no-repeat;
   pointer-events: none;
-  z-index: 2;
+  z-index: 5;
   filter: var(--sticker-shadow);
 }
 
 html.fufu-native #top-settings-holder::before {
-  left: 2px;
-  transform: rotate(-10deg);
+  left: 1px;
+  transform: rotate(-12deg);
 }
 
 html.fufu-native #top-settings-holder::after {
-  right: 2px;
-  transform: scaleX(-1) rotate(-10deg);
+  right: 1px;
+  transform: scaleX(-1) rotate(-12deg);
 }
 
 html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #top-settings-holder::before,
 html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #top-settings-holder::after {
-  filter: sepia(0.35) brightness(0.76) var(--sticker-shadow);
+  filter: sepia(0.32) saturate(0.75) brightness(0.76) var(--sticker-shadow);
+}
+
+html.fufu-native[data-fufu-theme="sea"] #top-settings-holder::before,
+html.fufu-native[data-fufu-theme="sea"] #top-settings-holder::after {
+  filter: hue-rotate(190deg) saturate(0.85) var(--sticker-shadow);
 }
 
 html.fufu-native #top-settings-holder > .drawer {
@@ -67,53 +80,55 @@ html.fufu-native #top-settings-holder > .drawer {
 
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
   width: 100%;
-  min-width: 34px;
-  min-height: 44px;
-  padding: 6px 0 0;
-  margin: 0;
+  min-width: 32px;
+  height: 44px;
+  padding: 0 0 1px !important;
+  margin: 0 !important;
   background: transparent !important;
 }
 
-/* 顶部小木夹与燕尾夹交替夹在绳上 */
+/* 顶部小木夹与燕尾夹交替夹在晾衣绳上 */
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle::before {
   content: "";
   position: absolute;
-  top: 0;
+  top: 1px;
   left: 50%;
   width: 10px;
   height: 15px;
   transform: translateX(-50%);
   background: asset[decor/peg] center/contain no-repeat;
   pointer-events: none;
-  z-index: 2;
+  z-index: 4;
 }
 
-html.fufu-native #top-settings-holder > .drawer:nth-child(even) > .drawer-toggle::before {
+html.fufu-native #top-settings-holder > .drawer:nth-child(2) > .drawer-toggle::before,
+html.fufu-native #top-settings-holder > .drawer:nth-child(6) > .drawer-toggle::before,
+html.fufu-native #top-settings-holder > .drawer:nth-child(8) > .drawer-toggle::before {
   width: 11px;
   height: 14px;
   background-image: asset[decor/clip];
 }
 
-/* 9 枚贴纸图标：25px 显示 + 完整原生触控区 + 轻影 */
+/* 9 枚贴纸图标：26px 清晰显示 + 完整原生触控区 + 贴纸白边轻影 */
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon {
   position: relative;
-  width: 100%;
-  min-width: 34px;
-  height: 36px;
-  margin: 0;
-  padding: 0;
+  width: 100% !important;
+  min-width: 32px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
   opacity: 1 !important;
-  color: var(--ink);
+  color: var(--ink) !important;
   text-shadow: none !important;
   background: transparent;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 160ms ease;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 150ms ease;
 }
 
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(
@@ -127,8 +142,22 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:
   .fa-face-smile,
   #rightNavDrawerIcon
 ) {
-  background: var(--fufu-nav-icon) center 68%/26px 26px no-repeat !important;
-  filter: var(--sticker-shadow);
+  background: var(--fufu-nav-icon) center 76%/26px 26px no-repeat !important;
+  filter: drop-shadow(0 0 1px rgba(255, 250, 248, 0.85)) var(--sticker-shadow);
+}
+
+html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(
+  #leftNavDrawerIcon,
+  #API-status-top,
+  .fa-font,
+  #WIDrawerIcon,
+  .fa-user-cog,
+  .fa-panorama,
+  .fa-cubes,
+  .fa-face-smile,
+  #rightNavDrawerIcon
+) {
+  filter: drop-shadow(0 0 1px rgba(240, 218, 185, 0.35)) var(--sticker-shadow);
 }
 
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(
@@ -145,10 +174,9 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:
   opacity: 0 !important;
 }
 
-/* 打开态微微抬起并加柔和光环 */
+/* 打开态微微抬起 */
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.openIcon {
-  transform: translateY(-2px) scale(1.08);
-  filter: drop-shadow(0 0 4px var(--accent-soft)) var(--sticker-shadow);
+  transform: translateY(-2px) scale(1.1);
 }
 
 /* 9 枚顶栏功能精确绑定（第 8 格用 face/idle ↔ face/smile，不与 nav/persona 混用） */
@@ -175,7 +203,7 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.
 }
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-face-smile {
   --fufu-nav-icon: asset[face/idle];
-  background-size: 28px 28px !important;
+  background-size: 29px 29px !important;
 }
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-face-smile.openIcon,
 html.fufu-native #top-settings-holder > .drawer.fufu-face-open > .drawer-toggle > .drawer-icon.fa-face-smile {
@@ -192,7 +220,6 @@ html.fufu-native #top-settings-holder > :not(.drawer) {
   color: var(--ink);
 }
 
-/* 适配主容器顶部留出晾衣绳高度 */
 html.fufu-native #sheld {
   top: var(--fufu-topbar-h) !important;
   height: calc(100dvh - var(--fufu-topbar-h)) !important;

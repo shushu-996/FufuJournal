@@ -14,10 +14,10 @@ function startFufuTheme(themeSignal, initialPrefs) {
   }
 
   const THEME_META = {
-    sakura: '#fff6f5',
-    cocoa: '#201d1b',
-    midnight: '#171d2b',
-    sea: '#f3f9ff',
+    sakura: '#fff4f5',
+    cocoa: '#1c1917',
+    midnight: '#141b29',
+    sea: '#f2f8ff',
   };
 
   const style = D.createElement('style');
@@ -78,7 +78,6 @@ function startFufuTheme(themeSignal, initialPrefs) {
     );
   }
 
-  // 监听来自控制面板的实时偏好更新
   on(D, 'fufu-prefs-change', (ev) => {
     if (ev?.detail) applyPrefs(ev.detail);
   });
@@ -99,7 +98,7 @@ function startFufuTheme(themeSignal, initialPrefs) {
   if (personaIcon) faceObs.observe(personaIcon, { attributes: true, attributeFilter: ['class'] });
   if (personaContent) faceObs.observe(personaContent, { attributes: true, attributeFilter: ['class'] });
 
-  // 2. 输入框 5 态趴趴猫（shortcat/typing/wait/happy/fail，一次一只）
+  // 2. 输入框 5 态趴趴猫（shortcat/typing/wait/happy/fail，一次一只，聊天页显示）
   const sendForm = D.getElementById('send_form');
   const textarea = D.getElementById('send_textarea');
   let catEl = null;
@@ -213,33 +212,107 @@ function startFufuTheme(themeSignal, initialPrefs) {
     }
   });
 
-  // 4. 欢迎页布搭扣（仅挂载在已有 .welcomePanel 底部，绝不伪造示例角色）
-  function mountWelcomeClasp() {
-    const wp = chat?.querySelector(':scope > .welcomePanel');
-    if (!wp || wp.querySelector('#fufu-welcome-clasp')) return;
-    const btn = D.createElement('button');
-    btn.id = 'fufu-welcome-clasp';
-    btn.type = 'button';
-    btn.textContent = '选角色 ›';
-    btn.setAttribute('aria-label', '打开角色相册');
-    btn.addEventListener(
-      'click',
-      () => {
-        D.getElementById('rightNavDrawerIcon')?.click();
-      },
-      { signal: cleanup.signal }
-    );
-    wp.append(btn);
-  }
-  mountWelcomeClasp();
+  // 4. 欢迎页手账封面增强（严格复用原生事件：点击拍立得直接续聊、临时聊天/选角色/API/角色管理/扩展全走原生入口）
+  const SPRIG_SVG =
+    '<svg viewBox="0 0 28 14" fill="none" aria-hidden="true">' +
+    '<path d="M2 10 Q14 9 25 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>' +
+    '<ellipse cx="10" cy="6.2" rx="3.2" ry="1.6" transform="rotate(-22 10 6.2)" fill="currentColor" opacity=".72"/>' +
+    '<ellipse cx="17.5" cy="4.4" rx="3" ry="1.5" transform="rotate(-26 17.5 4.4)" fill="currentColor" opacity=".72"/>' +
+    '<ellipse cx="15.5" cy="9.8" rx="2.8" ry="1.4" transform="rotate(18 15.5 9.8)" fill="currentColor" opacity=".62"/>' +
+    '</svg>';
 
-  const chatObs = new W.MutationObserver((records) => {
-    for (const r of records) {
-      for (const node of r.addedNodes) {
-        if (node.nodeType === 1 && node.matches('.welcomePanel')) mountWelcomeClasp();
-      }
+  function syncWelcomeState() {
+    const wp = chat?.querySelector(':scope > .welcomePanel');
+    const isVisible = !!wp && !wp.classList.contains('hidden');
+    root.classList.toggle('fufu-welcome-open', isVisible);
+    if (!wp) return;
+
+    // 4a. 顶部睡书芙芙贴纸 + 书法标题 + 弯弧小雏菊
+    const headerTitle = wp.querySelector(':scope > .welcomeHeaderTitle');
+    if (headerTitle && !headerTitle.querySelector('#fufu-welcome-hero')) {
+      const hero = D.createElement('div');
+      hero.id = 'fufu-welcome-hero';
+      hero.setAttribute('aria-hidden', 'true');
+      hero.innerHTML =
+        '<div class="fufu-hero-art">' +
+        '<svg class="fufu-hero-sparkles" viewBox="0 0 220 156" fill="none">' +
+        '<path d="M24 58a10 10 0 1 0 11 14 8 8 0 1 1-11-14Z" fill="#ffd978" stroke="#c88c34" stroke-width="1.4"/>' +
+        '<path d="M18 88c1-4 1.5-4.5 5-5-3.5-.5-4-1-5-5-1 4-1.5 4.5-5 5 3.5.5 4 1 5 5Z" fill="#ffd978" stroke="#c88c34" stroke-width="1"/>' +
+        '<path d="M202 52c1-4 1.5-4.5 5-5-3.5-.5-4-1-5-5-1 4-1.5 4.5-5 5 3.5.5 4 1 5 5Z" fill="#ffd978" stroke="#c88c34" stroke-width="1"/>' +
+        '</svg></div>' +
+        '<div class="fufu-hero-title">芙芙的手账</div>' +
+        '<div class="fufu-title-flourish">' +
+        '<svg viewBox="0 0 240 24" fill="none">' +
+        '<path d="M12 10 C30 22, 82 14, 120 12 C158 14, 210 22, 228 10" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>' +
+        '</svg></div>';
+      headerTitle.prepend(hero);
     }
-  });
+
+    // 4b. 右侧「全部记录 ›」按钮（控制展开全部原生最近聊天）
+    const shortcuts = wp.querySelector(':scope > .welcomeHeader > .welcomeShortcuts');
+    if (shortcuts && !shortcuts.querySelector('#fufu-all-chats-btn')) {
+      const allBtn = D.createElement('button');
+      allBtn.id = 'fufu-all-chats-btn';
+      allBtn.type = 'button';
+      allBtn.textContent = '全部记录 ›';
+      allBtn.addEventListener(
+        'click',
+        () => {
+          const expanded = wp.classList.toggle('fufu-expanded-chats');
+          allBtn.textContent = expanded ? '收起记录 ▴' : '全部记录 ›';
+          const nativeMore = wp.querySelector('.recentChatList > .showMoreChats');
+          if (expanded && nativeMore && !nativeMore.classList.contains('rotated')) {
+            nativeMore.click();
+          }
+        },
+        { signal: cleanup.signal }
+      );
+      shortcuts.append(allBtn);
+    }
+
+    // 4c. 下方弧形蕾丝口袋（临时聊天 + 燕尾布搭扣「选角色 ›」+ 3 枚原生快捷抽屉入口）
+    if (!wp.querySelector('#fufu-welcome-pocket')) {
+      const pocket = D.createElement('div');
+      pocket.id = 'fufu-welcome-pocket';
+      pocket.innerHTML =
+        '<i class="fufu-pocket-lace" aria-hidden="true"></i>' +
+        '<i class="fufu-rivet fufu-rivet-l" aria-hidden="true"></i>' +
+        '<i class="fufu-rivet fufu-rivet-r" aria-hidden="true"></i>' +
+        '<div class="fufu-pocket-hint">' +
+        SPRIG_SVG +
+        '<span>点击照片继续聊天</span>' +
+        '<span style="transform:scaleX(-1);display:inline-flex">' +
+        SPRIG_SVG +
+        '</span></div>' +
+        '<div class="fufu-pocket-main">' +
+        '<button type="button" class="fufu-pill-btn fufu-temp-btn" data-fufu-action="temp"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span>临时聊天</span></button>' +
+        '<button type="button" id="fufu-welcome-clasp" data-fufu-action="chars"><i class="fa-regular fa-image" aria-hidden="true"></i><span>选角色 ›</span></button>' +
+        '</div>' +
+        '<div class="fufu-pocket-shortcuts">' +
+        '<button type="button" class="fufu-pill-btn" data-fufu-action="api"><i class="fa-solid fa-plug" aria-hidden="true"></i><span>API 连接</span></button>' +
+        '<button type="button" class="fufu-pill-btn" data-fufu-action="chars"><i class="fa-regular fa-address-card" aria-hidden="true"></i><span>角色管理</span></button>' +
+        '<button type="button" class="fufu-pill-btn" data-fufu-action="ext"><i class="fa-solid fa-cubes" aria-hidden="true"></i><span>扩展</span></button>' +
+        '</div>';
+
+      pocket.addEventListener(
+        'click',
+        (ev) => {
+          const btn = ev.target?.closest?.('[data-fufu-action]');
+          if (!btn) return;
+          const act = btn.dataset.fufuAction;
+          if (act === 'temp') wp.querySelector('.openTemporaryChat')?.click();
+          else if (act === 'chars') D.getElementById('rightNavDrawerIcon')?.click();
+          else if (act === 'api') D.getElementById('API-status-top')?.click();
+          else if (act === 'ext') D.querySelector('#extensions-settings-button .drawer-icon')?.click();
+        },
+        { signal: cleanup.signal }
+      );
+      wp.append(pocket);
+    }
+  }
+  syncWelcomeState();
+
+  const chatObs = new W.MutationObserver(() => syncWelcomeState());
   if (chat) chatObs.observe(chat, { childList: true });
 
   // 5. 世界书猫耳灯状态同步（只读原生状态，不改宿主数据）
@@ -269,7 +342,10 @@ function startFufuTheme(themeSignal, initialPrefs) {
       chatObs.disconnect();
       wiObs.disconnect();
       catEl?.remove();
-      D.getElementById('fufu-welcome-clasp')?.remove();
+      D.getElementById('fufu-welcome-hero')?.remove();
+      D.getElementById('fufu-all-chats-btn')?.remove();
+      D.getElementById('fufu-welcome-pocket')?.remove();
+      chat?.querySelector(':scope > .welcomePanel')?.classList.remove('fufu-expanded-chats');
       personaDrawer?.classList.remove('fufu-face-open');
       if (wiList) {
         for (const entry of wiList.querySelectorAll('.world_entry[data-fufu-lamp]')) {
@@ -277,7 +353,7 @@ function startFufuTheme(themeSignal, initialPrefs) {
         }
       }
       style.remove();
-      root.classList.remove('fufu-native');
+      root.classList.remove('fufu-native', 'fufu-welcome-open');
       delete root.dataset.fufuTheme;
       delete root.dataset.fufuWelcomeArt;
       delete root.dataset.fufuCharAvatar;
