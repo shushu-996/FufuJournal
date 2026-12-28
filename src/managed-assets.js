@@ -34,6 +34,7 @@
   }
 
   const prefs = loadPrefs();
+  if (!Object.hasOwn(FUFU_PALETTES, prefs.theme)) prefs.theme = 'sakura';
   function savePrefs() {
     try {
       host.localStorage.setItem(STORE_KEY, JSON.stringify(prefs));
@@ -108,18 +109,13 @@
       </div>
     </div>
     <div class="fufu-row">
-      <div class="fufu-row-head"><span>配色主题</span><span>四色切换</span></div>
-      <div class="fufu-pills" data-group="theme">
-        <button type="button" value="sakura">樱粉</button>
-        <button type="button" value="cocoa">暖黑</button>
-        <button type="button" value="midnight">午夜蓝</button>
-        <button type="button" value="sea">海盐蓝</button>
-      </div>
+      <div class="fufu-row-head"><span>配色主题</span><span>随时切换</span></div>
+      <div class="fufu-pills" data-group="theme"></div>
     </div>
     <div class="fufu-row">
       <div class="fufu-row-head"><span>欢迎页插画</span><span>独立于配色</span></div>
       <div class="fufu-pills" data-group="welcomeArt">
-        <button type="button" value="walk">散步芙芙</button>
+        <button type="button" value="walk">趴书睡觉</button>
         <button type="button" value="flower">花朵芙芙</button>
       </div>
     </div>
@@ -153,6 +149,14 @@
     </footer>
   `;
 
+  const themeButtons = dialog.querySelector('[data-group="theme"]');
+  for (const [key, palette] of Object.entries(FUFU_PALETTES)) {
+    const button = doc.createElement('button');
+    button.type = 'button';
+    button.value = key;
+    button.textContent = palette.name;
+    themeButtons.append(button);
+  }
   dialog.querySelector('header strong').textContent = title;
   dialog.querySelector('header small').textContent = 'v' + config.version;
   doc.body.append(dialog);

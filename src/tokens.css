@@ -60,9 +60,6 @@ html.fufu-native {
   --gold-rivet-1: #ffeca8;
   --gold-rivet-2: #c98e35;
 
-  --fufu-torn-img: asset[paper/torn-sakura];
-  --fufu-patch-img: asset[paper/patch-light];
-  --fufu-clasp-ribbon-img: asset[paper/clasp-ribbon-sakura];
 
   /* ST 原生 SmartTheme 变量（保留 rgba 逗号后空格） */
   --SmartThemeBodyColor: rgba(90, 46, 53, 1) !important;
@@ -135,9 +132,6 @@ html.fufu-native[data-fufu-theme="cocoa"] {
   --gold-rivet-1: #f7d58b;
   --gold-rivet-2: #9e6b27;
 
-  --fufu-torn-img: asset[paper/torn-cocoa];
-  --fufu-patch-img: asset[paper/patch-cocoa];
-  --fufu-clasp-ribbon-img: asset[paper/clasp-ribbon-cocoa];
 
   --SmartThemeBodyColor: rgba(234, 223, 205, 1) !important;
   --SmartThemeEmColor: rgba(200, 181, 159, 1) !important;
@@ -207,9 +201,6 @@ html.fufu-native[data-fufu-theme="midnight"] {
   --gold-rivet-1: #f7d58b;
   --gold-rivet-2: #9e6b27;
 
-  --fufu-torn-img: asset[paper/torn-midnight];
-  --fufu-patch-img: asset[paper/patch-midnight];
-  --fufu-clasp-ribbon-img: asset[paper/clasp-ribbon-midnight];
 
   --SmartThemeBodyColor: rgba(238, 225, 207, 1) !important;
   --SmartThemeEmColor: rgba(197, 205, 224, 1) !important;
@@ -279,9 +270,6 @@ html.fufu-native[data-fufu-theme="sea"] {
   --gold-rivet-1: #ffeca8;
   --gold-rivet-2: #c98e35;
 
-  --fufu-torn-img: asset[paper/torn-sea];
-  --fufu-patch-img: asset[paper/patch-light];
-  --fufu-clasp-ribbon-img: asset[paper/clasp-ribbon-sea];
 
   --SmartThemeBodyColor: rgba(30, 51, 88, 1) !important;
   --SmartThemeEmColor: rgba(79, 107, 148, 1) !important;

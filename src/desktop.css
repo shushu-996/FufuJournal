@@ -63,3 +63,31 @@
     max-height: calc(100dvh - var(--fufu-topbar-h)) !important;
   }
 }
+
+/* 桌面下沿：卷边取自原图，线圈使用矢量图，金扣仍盖在两端。 */
+@media (min-width: 769px) {
+  html.fufu-native[data-fufu-theme] #chat > .welcomePanel {
+    --split-pocket: block;
+    --bag: asset[welcome/bag-cloth];
+    --trim: asset[welcome/bag-trim];
+  }
+  html.fufu-native[data-fufu-theme] #fufu-welcome-pocket .fufu-sewn-lace {
+    background: none;
+    filter: none;
+  }
+  html.fufu-native #fufu-welcome-pocket .fufu-sewn-lace::before,
+  html.fufu-native #fufu-welcome-pocket .fufu-sewn-lace::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--trim) center/100% 100% no-repeat;
+    filter: var(--aged-thread,none);
+  }
+  html.fufu-native #fufu-welcome-pocket .fufu-sewn-lace::before {
+    mask: svg-themed[roll-mask,sakura] center/100% 100% no-repeat;
+  }
+  html.fufu-native #fufu-welcome-pocket .fufu-sewn-lace::after {
+    background-image: svg-themed[desktop-lace,sakura];
+    filter: var(--aged-thread,brightness(1)) drop-shadow(0 1px .85px #71371340);
+  }
+}

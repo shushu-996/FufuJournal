@@ -8,7 +8,7 @@ html.fufu-native #form_sheld {
 }
 
 html.fufu-native.fufu-welcome-open #form_sheld {
-  padding: 4px 10px calc(7px + env(safe-area-inset-bottom, 0px)) 6px !important;
+  padding: 6px 11px calc(11px + env(safe-area-inset-bottom, 0px)) 11px !important;
 }
 
 /* 严格控制单行紧凑高度 ~46px，贴合原图 01-樱粉欢迎.png 实测比例 */
@@ -17,7 +17,7 @@ html.fufu-native #send_form {
   background: var(--composer-bg) !important;
   border: 1.25px solid var(--composer-border) !important;
   border-radius: 12px !important;
-  box-shadow: 0 2px 8px rgba(108, 48, 60, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 10%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
   padding: 2px 8px !important;
   min-height: 42px !important;
   overflow: visible !important;
@@ -43,20 +43,20 @@ html.fufu-native #send_form::before {
 }
 
 html.fufu-native.fufu-welcome-open #send_form::before {
-  top: -10px;
-  left: 8px;
+  top: -12px;
+  left: 13px;
   width: 14px;
   height: 22px;
   background-image: asset[decor/peg];
   transform: rotate(-18deg);
-  filter: drop-shadow(0 1.5px 2px rgba(72, 34, 24, 0.26));
+  filter: drop-shadow(0 1.5px 2px var(--ff-shadow));
 }
 
 html.fufu-native:not(.fufu-welcome-open):is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #send_form::before {
   filter: sepia(0.42) brightness(0.66);
 }
 
-/* 右上角 5 态小猫（仅聊天页显示） */
+/* 只在聊天时显示趴猫。 */
 html.fufu-native #fufu-composer-cat {
   position: absolute;
   top: -36px;
@@ -90,9 +90,12 @@ html.fufu-native.fufu-welcome-open #send_form {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  height: 46px !important;
   min-height: 46px !important;
-  max-height: 46px !important;
+  height: auto !important;
+  max-height: none !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 3px 5px var(--ff-shadow), inset 0 0 5px var(--ff-faint) !important;
   padding: 0 8px !important;
 }
 
@@ -142,7 +145,7 @@ html.fufu-native #extensionsMenuButton::after {
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 1.2px;
+  width: 1px;
   height: 20px;
   background: var(--composer-divider);
   border-radius: 1px;
@@ -180,12 +183,12 @@ html.fufu-native #mes_stop::before {
 
 html.fufu-native #options_button {
   background-image: asset[composer/menu] !important;
-  background-size: 28px 26px !important;
+  background-size: 28px auto !important;
 }
 
 html.fufu-native #extensionsMenuButton {
   background-image: asset[composer/wand] !important;
-  background-size: 25px 29px !important;
+  background-size: auto 30px !important;
 }
 
 html.fufu-native #rightSendForm {
@@ -197,20 +200,22 @@ html.fufu-native #rightSendForm {
 
 html.fufu-native #send_but {
   background-image: asset[composer/send] !important;
-  background-size: 32px 23px !important;
+  background-size: 32px auto !important;
 }
 
 html.fufu-native #mes_stop {
   background-image: asset[composer/stop] !important;
-  background-size: 32px 23px !important;
+  background-size: 32px auto !important;
 }
 
 html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) :is(#options_button, #extensionsMenuButton, #send_but, #mes_stop) {
-  filter: sepia(0.22) brightness(0.96) drop-shadow(0 0 0.9px rgba(242, 214, 170, 0.42));
+  filter: grayscale(1) invert(1) sepia(.9) brightness(1.75) saturate(1.4);
 }
 
-html.fufu-native[data-fufu-theme="sea"] :is(#options_button, #extensionsMenuButton, #send_but, #mes_stop) {
-  filter: hue-rotate(190deg) saturate(0.85);
+html.fufu-native.fufu-dyed:not(.fufu-night) :is(#options_button, #extensionsMenuButton, #send_but, #mes_stop),
+html.fufu-native.fufu-dyed:not(.fufu-night):not(.fufu-welcome-open) #send_form::before,
+html.fufu-native.fufu-dyed:not(.fufu-night) #chat > .mes .avatar::before {
+  filter: url("#fufu-dye-accessory");
 }
 
 html.fufu-native #quick-reply-rocket-button {
@@ -262,4 +267,25 @@ html.fufu-native #qr--bar .qr--button {
   html.fufu-native #fufu-composer-cat {
     transition: none;
   }
+}
+
+html.fufu-native.fufu-welcome-open #send_form::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 10px solid transparent;
+  border-image: var(--fufu-hand-edge) 14 / 13px / 0 stretch;
+  pointer-events: none;
+}
+html.fufu-native[data-fufu-theme="sakura"] { --fufu-hand-edge: svg-themed[hand-edge,sakura]; }
+html.fufu-native[data-fufu-theme="sea"] { --fufu-hand-edge: svg-themed[hand-edge,sea]; }
+html.fufu-native[data-fufu-theme="midnight"] { --fufu-hand-edge: svg-themed[hand-edge,midnight]; }
+html.fufu-native[data-fufu-theme="cocoa"] { --fufu-hand-edge: svg-themed[hand-edge,cocoa]; }
+html.fufu-native.fufu-welcome-open #send_textarea:placeholder-shown {
+  text-align: center;
+  font-family: var(--fufu-font);
+}
+html.fufu-native.fufu-welcome-open #leftSendForm > :is(#options_button,#extensionsMenuButton),
+html.fufu-native.fufu-welcome-open #rightSendForm > #send_but {
+  width: clamp(39px, 13.8vw, 61px) !important;
 }

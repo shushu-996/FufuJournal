@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 76" preserveAspectRatio="none" fill="none" stroke-linejoin="round">
+ <path d="M2 2H308L298 15L307 25L299 37L308 49L298 61L308 74H2L11 61L3 49L12 38L3 26L12 14Z" stroke="{{seam}}" stroke-opacity=".76" stroke-width="2" fill="{{base}}"/>
+ <path d="M17 8H293M17 68H293" stroke="{{seam}}" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 6"/>
+</svg>

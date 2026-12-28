@@ -1,0 +1,17 @@
+{
+  "sakura": {
+    "name": "樱粉", "base": "sakura", "surface": "#ffecef", "print": null
+  },
+  "cocoa": {
+    "name": "暖黑", "base": "cocoa", "surface": "#14110f",
+    "print": ["12100f","382d27","ffe4bc","d6ae81","854923","461e10","fff1d2"]
+  },
+  "midnight": {
+    "name": "午夜蓝", "base": "midnight", "surface": "#0e1321",
+    "print": ["232c47","29344f","ffe7c3","cba785","89434c","461e30","ffebcc"]
+  },
+  "sea": {
+    "name": "海盐蓝", "base": "sea", "surface": "#eaf4ff",
+    "print": ["dcebfa","eaf4ff","234168","78a8cc","699bcd","284b81","fffdf4"]
+  }
+}

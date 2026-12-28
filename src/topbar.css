@@ -63,9 +63,9 @@ html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #to
   filter: sepia(0.32) saturate(0.75) brightness(0.78) var(--sticker-shadow);
 }
 
-html.fufu-native[data-fufu-theme="sea"] #top-settings-holder::before,
-html.fufu-native[data-fufu-theme="sea"] #top-settings-holder::after {
-  filter: hue-rotate(190deg) saturate(0.85) var(--sticker-shadow);
+html.fufu-native.fufu-dyed:not(.fufu-night) #top-settings-holder::before,
+html.fufu-native.fufu-dyed:not(.fufu-night) #top-settings-holder::after {
+  filter: url("#fufu-dye-accessory") var(--sticker-shadow);
 }
 
 html.fufu-native #top-settings-holder > .drawer {
@@ -114,7 +114,7 @@ html.fufu-native #top-settings-holder > .drawer:nth-child(8) > .drawer-toggle::b
   background-image: asset[decor/clip];
 }
 
-/* 9 枚真正自带实心模切小白边的贴纸图标（只需柔和暖投影，不再用模糊白光晕糊弄） */
+/* 原生抽屉的贴纸图标 */
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon {
   position: relative;
   width: 100% !important;
@@ -197,4 +197,31 @@ html.fufu-native #sheld {
   html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon {
     transition: none;
   }
+}
+
+/* 透明原件按视觉高度对齐，缩放背景，不改宿主点击区。 */
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(#leftNavDrawerIcon,#API-status-top,.fa-font,#WIDrawerIcon,.fa-user-cog,.fa-panorama,.fa-cubes,.fa-face-smile,#rightNavDrawerIcon) {
+  --nav-h: clamp(23px, 7.55vw, 30px);
+  background-position: center var(--peg-contact, min(9px, 68%)) !important;
+  background-size: auto calc(var(--nav-h) * var(--nav-scale,1)) !important;
+  filter: var(--sticker-ink, saturate(1.12) contrast(1.06)) drop-shadow(1.35px 0 white) drop-shadow(-1.35px 0 white) drop-shadow(0 1.35px white) drop-shadow(0 -1.35px white) drop-shadow(0 2px 2px var(--ff-shadow,#0003));
+}
+html.fufu-native #top-settings-holder #API-status-top { --nav-scale: 1.12; }
+html.fufu-native #top-settings-holder #WIDrawerIcon { --nav-scale: .87; --peg-contact: 8.5px; }
+html.fufu-native #top-settings-holder .drawer-icon.fa-font,
+html.fufu-native #top-settings-holder #rightNavDrawerIcon { --nav-scale: .95; --peg-contact: 7px; }
+html.fufu-native #top-settings-holder .drawer-icon.fa-face-smile { --nav-scale: 1.46; }
+
+/* 先做旧印刷层，再加白边，避免描边一起发黄。 */
+html.fufu-native.fufu-night #top-settings-holder {
+  --sticker-ink: url("#fufu-aged-ink");
+}
+
+/* 夹子上端仍固定在绳上，末端压过贴纸轮廓。 */
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle:has(> :is(.fa-font,#WIDrawerIcon,#rightNavDrawerIcon))::before {
+  width: 13px;
+  height: 21px;
+}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle:has(> #rightNavDrawerIcon)::before {
+  height: 22px;
 }

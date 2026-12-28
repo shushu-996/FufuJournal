@@ -9,10 +9,10 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const ROOT = __dirname;
-const VERSION = process.env.FUFU_VERSION || '0.1.0-beta.1';
+const VERSION = process.env.FUFU_VERSION || '0.1.0-beta.19';
 const NOTES =
   process.env.FUFU_NOTES ||
-  '首个原生双端测试版：顶栏晾衣绳与第8格芙芙微笑切换、四套手账配色、双方独立大小头像与拖动裁切、输入框4枚矢量图标与5态趴趴猫、提示词纽扣开关与欢迎页/世界书/角色相册基础适配。';
+  '减淡欢迎页按钮外沿高光，校准日间封皮织纹和底纸亮度。';
 const MANAGED_FOLDER = 'fufu-journal-v1';
 const REPO_SLUG = 'shushu-996/FufuJournal';
 
@@ -164,7 +164,7 @@ function resolveSvgs(cssText) {
     .replace(/svg-themed\[([\w-]+),([\w-]+)\]/g, (_, name, theme) => {
       const palette = SVG_PALETTES[theme];
       if (!palette) throw new Error(`未知 SVG 主题: ${theme}`);
-      let svg = read(path.join('svg', `${name}.svg`));
+      let svg = name === 'desktop-lace' ? require('./scripts/desktop-lace.cjs')() : read(path.join('svg', `${name}.svg`));
       for (const [k, v] of Object.entries(palette)) {
         svg = svg.replaceAll(`{{${k}}}`, v);
       }
@@ -197,7 +197,41 @@ const rawCss = CSS_MODULES.map((m) => read(path.join('src', `${m}.css`)))
   .replaceAll(':--fufu-choices-scope', CHOICES_SCOPE)
   .replaceAll(':--fufu-native', NATIVE_CONTROL);
 
-const cssWithSvgs = resolveSvgs(rawCss);
+const palettes = JSON.parse(read('src/palettes.json'));
+const dayPalette = require('./scripts/palette-css.cjs');
+const builtins = new Set(Object.keys(SVG_PALETTES));
+const sheetColors = [];
+const paletteCss = Object.entries(palettes).map(([key, p]) => {
+  if (!/^[a-z][a-z0-9-]*$/.test(key) || !p.name || !builtins.has(p.base) ||
+      !/^#[0-9a-f]{6}$/i.test(p.surface) ||
+      (key !== 'sakura' && (!Array.isArray(p.print) || p.print.length !== 7 || p.print.some(c => !/^[0-9a-f]{6}$/i.test(c))))) {
+    throw new Error('请核对 src/palettes.json 配色 ' + key);
+  }
+  let derived = '';
+  if (!builtins.has(key)) {
+    if (!['sakura','sea'].includes(p.base)) throw new Error('新增日间配色请使用 sakura 或 sea 作为 base');
+    const day=dayPalette(key,p);
+    SVG_PALETTES[key]=day.svg;
+    derived=day.root;
+    sheetColors.push(day.sheet);
+  }
+  const scope = `html.fufu-native.fufu-welcome-open[data-fufu-palette="${key}"]`;
+  const props = { paper: p.surface, ...p.colors };
+  if (p.print) {
+    props['fufu-cloth'] = '#' + p.print[0];
+    props['fufu-pocket'] = '#' + p.print[1];
+    props['fufu-ink'] = '#' + p.print[2];
+    props['fufu-thread'] = '#' + p.print[3];
+    props['fufu-ribbon'] = '#' + p.print[4];
+    props['fufu-strap-ink'] = '#' + p.print[6];
+  }
+  const css = Object.entries(props).map(([name, value]) => {
+    if (!/^[a-z][a-z0-9-]*$/.test(name) || !/^#[0-9a-f]{6}$/i.test(value)) throw new Error(key + ': ' + name);
+    return `--${name}:${value};`;
+  }).join('');
+  return derived + scope + '{' + css + '}';
+}).join('\n');
+const cssWithSvgs = resolveSvgs(rawCss + '\n' + paletteCss);
 
 // 1) 构建本地试读版 CSS（所有被引用的轻量化 WebP 直接内联，零网络依赖）
 const inlineCssRaw = cssWithSvgs.replace(/asset\[([\w/.-]+)\]/g, (_, rel) => {
@@ -244,12 +278,13 @@ for (const [label, text] of [
   if (bad) throw new Error(`${label} 存在未解析占位符: ${bad[0]}`);
 }
 
-const sheetStyle = minifyCss(read('src/managed-assets.css'));
-const mainJs = read('src/main.js');
+const sheetStyle = minifyCss(read('src/managed-assets.css')+sheetColors.join(''));
+const mainJs = read('src/cover-palette.js') + '\n' + read('src/main.js');
 const managerJs = read('src/managed-assets.js');
 
 function buildScriptContent(cssText, configObj) {
   const code =
+    `const FUFU_PALETTES = ${JSON.stringify(palettes)};\n` +
     `const FUFU_CSS = ${JSON.stringify(cssText)};\n` +
     mainJs +
     '\n' +
@@ -271,7 +306,7 @@ const trialScript = {
   id: 'a7c4f210-6b8e-4d5a-9e21-f0f000000001',
   enabled: false,
   info:
-    '本地双端试读版（无需联网下载素材）。启用后打开输入框左侧小魔棒「芙芙的手账」切换四套配色、欢迎页插画与双侧独立头像。停用后无痕恢复原主题及自定义 CSS。',
+    '本地双端试读版（无需联网下载素材）。启用后打开输入框左侧小魔棒「芙芙的手账」切换配色、欢迎页插画与双侧独立头像。停用后无痕恢复原主题及自定义 CSS。',
   content: buildScriptContent(inlineCss, {
     title: '芙芙的手账',
     repo: REPO_SLUG,

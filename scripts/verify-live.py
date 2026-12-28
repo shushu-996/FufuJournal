@@ -7,9 +7,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 TRIAL_JSON = ROOT / "芙芙的手账-双端试读.json"
 ORIG_SCREENS = {
-    "sakura": ROOT / "Fufu" / "screens" / "01-樱粉欢迎.png",
-    "cocoa": ROOT / "Fufu" / "screens" / "02-暖黑欢迎.png",
-    "midnight": ROOT / "Fufu" / "screens" / "03-午夜蓝欢迎.png",
+    "sakura": ROOT / "Fufu3" / "screens" / "01-樱粉欢迎.png",
+    "cocoa": ROOT / "Fufu3" / "screens" / "02-暖黑欢迎.png",
+    "midnight": ROOT / "Fufu3" / "screens" / "03-午夜蓝欢迎.png",
 }
 OUT_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "scratch"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
