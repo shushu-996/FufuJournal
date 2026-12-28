@@ -1,4 +1,4 @@
-/* 顶栏晾衣绳：饱和度与尺寸 1:1 贴合设计图（9 枚高清大贴纸 + 立体蝴蝶结 + 木夹精准卡绳） */
+/* 顶栏晾衣绳：与全屏底纸 0 色差融合 + 9 枚真正实心模切小白边贴纸 */
 html.fufu-native #top-bar {
   background-color: var(--paper) !important;
   background-image: none !important;
@@ -18,13 +18,13 @@ html.fufu-native #top-settings-holder {
   width: 100% !important;
   height: var(--fufu-topbar-h) !important;
   min-height: var(--fufu-topbar-h) !important;
-  padding: 2px 18px 2px !important;
+  padding: 6px 18px 2px !important;
   margin: 0 !important;
   background-color: var(--paper) !important;
   background-image: var(--fufu-svg-line) !important;
   background-repeat: no-repeat !important;
-  background-position: center 4px !important;
-  background-size: calc(100% - 26px) 16px !important;
+  background-position: center 7px !important;
+  background-size: calc(100% - 28px) 16px !important;
   border: 0 !important;
   box-shadow: none !important;
   display: flex !important;
@@ -34,12 +34,12 @@ html.fufu-native #top-settings-holder {
   z-index: 3006 !important;
 }
 
-/* 左右晾衣绳大蝴蝶结（立体饱满分明） */
+/* 左右晾衣绳大蝴蝶结 */
 html.fufu-native #top-settings-holder::before,
 html.fufu-native #top-settings-holder::after {
   content: "";
   position: absolute;
-  top: 0;
+  top: 2px;
   width: 34px;
   height: 27px;
   background: asset[decor/bow] center/contain no-repeat;
@@ -49,12 +49,12 @@ html.fufu-native #top-settings-holder::after {
 }
 
 html.fufu-native #top-settings-holder::before {
-  left: 0;
+  left: 2px;
   transform: rotate(-10deg);
 }
 
 html.fufu-native #top-settings-holder::after {
-  right: 0;
+  right: 2px;
   transform: scaleX(-1) rotate(-10deg);
 }
 
@@ -97,8 +97,8 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle::before {
   position: absolute;
   top: 0;
   left: 50%;
-  width: 11px;
-  height: 18px;
+  width: 10px;
+  height: 17px;
   transform: translateX(-50%);
   background: asset[decor/peg] center/contain no-repeat;
   pointer-events: none;
@@ -109,12 +109,12 @@ html.fufu-native #top-settings-holder > .drawer:nth-child(2) > .drawer-toggle::b
 html.fufu-native #top-settings-holder > .drawer:nth-child(6) > .drawer-toggle::before,
 html.fufu-native #top-settings-holder > .drawer:nth-child(8) > .drawer-toggle::before {
   top: 1px;
-  width: 12px;
-  height: 17px;
+  width: 11px;
+  height: 16px;
   background-image: asset[decor/clip];
 }
 
-/* 9 枚贴纸图标：32px 饱满尺寸（第 8 格芙芙 35px）+ 暖白描边轻影 */
+/* 9 枚真正自带实心模切小白边的贴纸图标（只需柔和暖投影，不再用模糊白光晕糊弄） */
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon {
   position: relative;
   width: 100% !important;
@@ -143,22 +143,8 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:
   .fa-face-smile,
   #rightNavDrawerIcon
 ) {
-  background: var(--fufu-nav-icon) center 88%/32px 32px no-repeat !important;
-  filter: drop-shadow(0 0 1.2px rgba(255, 250, 248, 0.92)) var(--sticker-shadow);
-}
-
-html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(
-  #leftNavDrawerIcon,
-  #API-status-top,
-  .fa-font,
-  #WIDrawerIcon,
-  .fa-user-cog,
-  .fa-panorama,
-  .fa-cubes,
-  .fa-face-smile,
-  #rightNavDrawerIcon
-) {
-  filter: drop-shadow(0 0 1px rgba(242, 222, 192, 0.42)) var(--sticker-shadow);
+  background: var(--fufu-nav-icon) center 92%/35px 35px no-repeat !important;
+  filter: var(--sticker-shadow);
 }
 
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(
@@ -179,39 +165,22 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.
   transform: translateY(-2px) scale(1.08);
 }
 
-/* 9 枚顶栏功能精确绑定（第 8 格用 face/idle ↔ face/smile） */
-html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #leftNavDrawerIcon {
-  --fufu-nav-icon: asset[nav/presets];
-}
-html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #API-status-top {
-  --fufu-nav-icon: asset[nav/api];
-}
-html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-font {
-  --fufu-nav-icon: asset[nav/format];
-}
-html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #WIDrawerIcon {
-  --fufu-nav-icon: asset[nav/world];
-}
-html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-user-cog {
-  --fufu-nav-icon: asset[nav/settings];
-}
-html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-panorama {
-  --fufu-nav-icon: asset[nav/background];
-}
-html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-cubes {
-  --fufu-nav-icon: asset[nav/extensions];
-}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #leftNavDrawerIcon { --fufu-nav-icon: asset[nav/presets]; }
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #API-status-top { --fufu-nav-icon: asset[nav/api]; }
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-font { --fufu-nav-icon: asset[nav/format]; }
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #WIDrawerIcon { --fufu-nav-icon: asset[nav/world]; }
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-user-cog { --fufu-nav-icon: asset[nav/settings]; }
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-panorama { --fufu-nav-icon: asset[nav/background]; }
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-cubes { --fufu-nav-icon: asset[nav/extensions]; }
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-face-smile {
   --fufu-nav-icon: asset[face/idle];
-  background-size: 35px 35px !important;
+  background-size: 42px 42px !important;
 }
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-face-smile.openIcon,
 html.fufu-native #top-settings-holder > .drawer.fufu-face-open > .drawer-toggle > .drawer-icon.fa-face-smile {
   --fufu-nav-icon: asset[face/smile];
 }
-html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #rightNavDrawerIcon {
-  --fufu-nav-icon: asset[nav/characters];
-}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #rightNavDrawerIcon { --fufu-nav-icon: asset[nav/characters]; }
 
 html.fufu-native #top-settings-holder > :not(.drawer) {
   flex: 0 1 auto;

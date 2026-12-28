@@ -2,89 +2,89 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.4",
-  "notes": "高清原尺寸素材 + 真实缝线亚麻燕尾搭扣/布贴胶囊/手撕纸/原画输入图标，彻底修复右上角黑边光晕与睡书芙芙模糊，放大顶栏9枚贴纸并优化柔和书脊。",
-  "updatedAt": "2026-12-28T04:29:02.575Z",
+  "version": "0.1.0-beta.5",
+  "notes": "整页底纸无缝融合、顶栏9枚贴纸实心模切小白边、暖樱粉布面与厚实卷边底框、U型微凹立体蕾丝口袋与白缝线饱满玫瑰粉搭扣、46px紧凑居中底栏与清晰暖棕分割线和满分不透明手绘图标。",
+  "updatedAt": "2026-12-28T04:48:01.166Z",
   "scriptFile": "dist/FufuJournal-beta.json",
-  "scriptSha256": "3c42092c85fad2fcb1bd34538e5ebf126b1e0730ff4a7ce44acb5612a72703cb",
+  "scriptSha256": "472485c1d9c6cc4b8971f09db7060764679514e54470e602be1b8f0171dcc83e",
   "folder": "fufu-journal-v1",
   "files": [
     {
       "key": "paper/torn-sakura",
-      "local": "paper-torn-sakura-571d525cec.webp",
-      "remote": "dist/assets/paper-torn-sakura-571d525cec.webp",
-      "hash": "571d525cec6fef3505388956b09bc55e828fd63669edf4cf4eb312a4baf5129b",
-      "bytes": 25334
+      "local": "paper-torn-sakura-2da08ca008.webp",
+      "remote": "dist/assets/paper-torn-sakura-2da08ca008.webp",
+      "hash": "2da08ca008116770a35237750e0a0c783bac0717038e9ba8b1b54595a24d718e",
+      "bytes": 25794
     },
     {
-      "key": "paper/patch",
-      "local": "paper-patch-07df406a4c.webp",
-      "remote": "dist/assets/paper-patch-07df406a4c.webp",
-      "hash": "07df406a4ccf532764d83ecec5ee8dce143b2ca675330629ae531470774d97e7",
-      "bytes": 23298
+      "key": "paper/patch-light",
+      "local": "paper-patch-light-7932803871.webp",
+      "remote": "dist/assets/paper-patch-light-7932803871.webp",
+      "hash": "7932803871fdcb3d5905f342103fa868de0f4578d23f88df7f1b0ad4623b11fd",
+      "bytes": 25484
     },
     {
       "key": "paper/clasp-ribbon-sakura",
-      "local": "paper-clasp-ribbon-sakura-b33630f372.webp",
-      "remote": "dist/assets/paper-clasp-ribbon-sakura-b33630f372.webp",
-      "hash": "b33630f372cd725cd90d97ec21eddc26ac8e729e93e61a519f4bdbfc77471221",
-      "bytes": 22934
+      "local": "paper-clasp-ribbon-sakura-d39e3df685.webp",
+      "remote": "dist/assets/paper-clasp-ribbon-sakura-d39e3df685.webp",
+      "hash": "d39e3df68516e2ed66f7878216fc46be45baf003148ba2a67f9098653c1a6921",
+      "bytes": 17532
     },
     {
       "key": "paper/torn-cocoa",
-      "local": "paper-torn-cocoa-6cd96c7c70.webp",
-      "remote": "dist/assets/paper-torn-cocoa-6cd96c7c70.webp",
-      "hash": "6cd96c7c7068600ce0f094a61037921911458980f5fb0d588acfc955cc5c6153",
-      "bytes": 15834
+      "local": "paper-torn-cocoa-3bb82c9a5f.webp",
+      "remote": "dist/assets/paper-torn-cocoa-3bb82c9a5f.webp",
+      "hash": "3bb82c9a5f40aa367a7e55e27f54018bf66f39dc62802d890fa3c78acb2ee0ab",
+      "bytes": 15784
     },
     {
       "key": "paper/patch-cocoa",
-      "local": "paper-patch-cocoa-3d77af64a3.webp",
-      "remote": "dist/assets/paper-patch-cocoa-3d77af64a3.webp",
-      "hash": "3d77af64a340fae256aecc49c975c95e5b7965c12da429d45ce56e8b0511b80c",
-      "bytes": 9718
+      "local": "paper-patch-cocoa-4bef445279.webp",
+      "remote": "dist/assets/paper-patch-cocoa-4bef445279.webp",
+      "hash": "4bef445279a57ea6f3846ae421e09b7a615ad465c87f566299dd02c09a63d509",
+      "bytes": 9250
     },
     {
       "key": "paper/clasp-ribbon-cocoa",
-      "local": "paper-clasp-ribbon-cocoa-28815ffc7e.webp",
-      "remote": "dist/assets/paper-clasp-ribbon-cocoa-28815ffc7e.webp",
-      "hash": "28815ffc7e935e64072033092dea1220d35c01ccb7f316e96aa769f827fdc403",
-      "bytes": 19558
+      "local": "paper-clasp-ribbon-cocoa-b8201ea7e6.webp",
+      "remote": "dist/assets/paper-clasp-ribbon-cocoa-b8201ea7e6.webp",
+      "hash": "b8201ea7e642ad632633f3589c0e18cd571fcd1aa4fb79b69453f855b7b00e4a",
+      "bytes": 15492
     },
     {
       "key": "paper/torn-midnight",
-      "local": "paper-torn-midnight-1ea133bcb2.webp",
-      "remote": "dist/assets/paper-torn-midnight-1ea133bcb2.webp",
-      "hash": "1ea133bcb266d1277c6d55043e1f287232c5d43a7c942ae333ec1b1335a4b51e",
-      "bytes": 17000
+      "local": "paper-torn-midnight-3e0d50e635.webp",
+      "remote": "dist/assets/paper-torn-midnight-3e0d50e635.webp",
+      "hash": "3e0d50e6352daeb5bc5b4f1a46982c8e26907ba8568e9bc679a6cc885855369d",
+      "bytes": 16818
     },
     {
       "key": "paper/patch-midnight",
-      "local": "paper-patch-midnight-68369b4b7c.webp",
-      "remote": "dist/assets/paper-patch-midnight-68369b4b7c.webp",
-      "hash": "68369b4b7cb599b9bcdc4efe49fff482807f31d5993ec35bbff77988f15fc421",
-      "bytes": 12618
+      "local": "paper-patch-midnight-be9a24dbbe.webp",
+      "remote": "dist/assets/paper-patch-midnight-be9a24dbbe.webp",
+      "hash": "be9a24dbbed9f981b06bde2788af40e3f5f520496b360512195d96e9c907e742",
+      "bytes": 11134
     },
     {
       "key": "paper/clasp-ribbon-midnight",
-      "local": "paper-clasp-ribbon-midnight-1bdbbae842.webp",
-      "remote": "dist/assets/paper-clasp-ribbon-midnight-1bdbbae842.webp",
-      "hash": "1bdbbae8423976c7198fac96e6a1f758197d6ca04b1dc0f0b3c49b59722ea746",
-      "bytes": 18720
+      "local": "paper-clasp-ribbon-midnight-5d10253f30.webp",
+      "remote": "dist/assets/paper-clasp-ribbon-midnight-5d10253f30.webp",
+      "hash": "5d10253f30024debd07a97366d489492108f05648090067669182055e722916d",
+      "bytes": 15548
     },
     {
       "key": "paper/torn-sea",
-      "local": "paper-torn-sea-7994294c79.webp",
-      "remote": "dist/assets/paper-torn-sea-7994294c79.webp",
-      "hash": "7994294c7960c803d4f649b5786442a1fbabab2ae448e3b37c4f3b1dd1f8940b",
-      "bytes": 26088
+      "local": "paper-torn-sea-eeaa3edca7.webp",
+      "remote": "dist/assets/paper-torn-sea-eeaa3edca7.webp",
+      "hash": "eeaa3edca78157ba59180ae2a57943e5347ba197f85b43b21c14800161b8a76d",
+      "bytes": 25906
     },
     {
       "key": "paper/clasp-ribbon-sea",
-      "local": "paper-clasp-ribbon-sea-5e7715c511.webp",
-      "remote": "dist/assets/paper-clasp-ribbon-sea-5e7715c511.webp",
-      "hash": "5e7715c511a2c5cb880fa35cf902bd3a11538fdc35a88ae7b6192fb0223481d3",
-      "bytes": 23672
+      "local": "paper-clasp-ribbon-sea-2bcb57da43.webp",
+      "remote": "dist/assets/paper-clasp-ribbon-sea-2bcb57da43.webp",
+      "hash": "2bcb57da43ee59bb6ff57c38a039d2dd5f20299df274c0d5cd2099814a6bba90",
+      "bytes": 17268
     },
     {
       "key": "texture/paper",
@@ -92,13 +92,6 @@
       "remote": "dist/assets/texture-paper-53a6d5d55c.webp",
       "hash": "53a6d5d55c675929801a34c6b07508ce0eddd1ba9cac60a5b34248af08d5ff20",
       "bytes": 22076
-    },
-    {
-      "key": "texture/linen",
-      "local": "texture-linen-1027bb6949.webp",
-      "remote": "dist/assets/texture-linen-1027bb6949.webp",
-      "hash": "1027bb6949e6fbb8158275aef4cbc1625a750dbfaa6fe8f774a306f59db67eeb",
-      "bytes": 93424
     },
     {
       "key": "decor/bow",
@@ -123,73 +116,73 @@
     },
     {
       "key": "nav/presets",
-      "local": "nav-presets-014fbbdd0d.webp",
-      "remote": "dist/assets/nav-presets-014fbbdd0d.webp",
-      "hash": "014fbbdd0dbdcdc42e97c40da9981e24718b0234a9030fb5582c8b76ae2efda2",
-      "bytes": 15110
+      "local": "nav-presets-841a39afc9.webp",
+      "remote": "dist/assets/nav-presets-841a39afc9.webp",
+      "hash": "841a39afc9116e0c7b8377e3c7313ddec43d942d1f357a288399cdbd572eb580",
+      "bytes": 9360
     },
     {
       "key": "nav/api",
-      "local": "nav-api-19b84edd7c.webp",
-      "remote": "dist/assets/nav-api-19b84edd7c.webp",
-      "hash": "19b84edd7cac34c5b81ee364b77862dbd063a9d2b8ebf0bdb3f91059508adfeb",
-      "bytes": 8514
+      "local": "nav-api-08aae0e94b.webp",
+      "remote": "dist/assets/nav-api-08aae0e94b.webp",
+      "hash": "08aae0e94b79d3ccc861e4016e72e84cfd7f8ba4c74a5c563c5f0ea345fb0675",
+      "bytes": 6072
     },
     {
       "key": "nav/format",
-      "local": "nav-format-7b6863b66e.webp",
-      "remote": "dist/assets/nav-format-7b6863b66e.webp",
-      "hash": "7b6863b66e37a922098c7389e88df0e326ef54c61eae8b06f3d02caba6d5b3fd",
-      "bytes": 9966
+      "local": "nav-format-e081f72e08.webp",
+      "remote": "dist/assets/nav-format-e081f72e08.webp",
+      "hash": "e081f72e08b2022f73c5146a2223a188ef5b5eda93480268ba948611082ca5a7",
+      "bytes": 7826
     },
     {
       "key": "nav/world",
-      "local": "nav-world-1de974562a.webp",
-      "remote": "dist/assets/nav-world-1de974562a.webp",
-      "hash": "1de974562a123f9c549290af80b6cb14238741523b435cce1f946cab8512f6aa",
-      "bytes": 10080
+      "local": "nav-world-a89e9adc92.webp",
+      "remote": "dist/assets/nav-world-a89e9adc92.webp",
+      "hash": "a89e9adc921197d5109c40bced4c3a6ab41d196b3aa945619e4b6bf48347480f",
+      "bytes": 7792
     },
     {
       "key": "nav/settings",
-      "local": "nav-settings-d5289d0ab2.webp",
-      "remote": "dist/assets/nav-settings-d5289d0ab2.webp",
-      "hash": "d5289d0ab24f1aba84f0a997fe4f0f4ddd6af7500b30b8edb4068ef5db8c67ca",
-      "bytes": 12832
+      "local": "nav-settings-2b74f1ad73.webp",
+      "remote": "dist/assets/nav-settings-2b74f1ad73.webp",
+      "hash": "2b74f1ad73d9998f2b7a24c6bdf0033c4575f332ce15e8ad6c97243accb78f3a",
+      "bytes": 8952
     },
     {
       "key": "nav/background",
-      "local": "nav-background-c6de0ab32d.webp",
-      "remote": "dist/assets/nav-background-c6de0ab32d.webp",
-      "hash": "c6de0ab32d255a1c4dd755e452625225786f24c16f2e6acdd8b01fd8bc164816",
-      "bytes": 11654
+      "local": "nav-background-e1a0dce7a9.webp",
+      "remote": "dist/assets/nav-background-e1a0dce7a9.webp",
+      "hash": "e1a0dce7a9173df889feb8b77f6e85bafd219bf077aad538a0fe263d4cc29b3b",
+      "bytes": 9444
     },
     {
       "key": "nav/extensions",
-      "local": "nav-extensions-4acb095b51.webp",
-      "remote": "dist/assets/nav-extensions-4acb095b51.webp",
-      "hash": "4acb095b519243011c57a181b10c1c3fc08abc4bb1eda82f0736465858d7c847",
-      "bytes": 13256
+      "local": "nav-extensions-82f7d5079c.webp",
+      "remote": "dist/assets/nav-extensions-82f7d5079c.webp",
+      "hash": "82f7d5079c1bbe2ba6e8d477ae370dc9dd046aca1252246151e189912bd8daa8",
+      "bytes": 10140
     },
     {
       "key": "face/idle",
-      "local": "face-idle-08a047c544.webp",
-      "remote": "dist/assets/face-idle-08a047c544.webp",
-      "hash": "08a047c54497e51788c26ba6c0e401476ceef16274295d780599c171e4c340dc",
-      "bytes": 9310
+      "local": "face-idle-c511ad4797.webp",
+      "remote": "dist/assets/face-idle-c511ad4797.webp",
+      "hash": "c511ad4797aa162471e95a53f4f76c0dee8884cd618c9c8549c7494510b9b086",
+      "bytes": 7568
     },
     {
       "key": "face/smile",
-      "local": "face-smile-61c0cd2176.webp",
-      "remote": "dist/assets/face-smile-61c0cd2176.webp",
-      "hash": "61c0cd2176c1fc3751d8dee2162cc571690500d7da1a466bf2ffdbe8483026a9",
-      "bytes": 9448
+      "local": "face-smile-6853303b79.webp",
+      "remote": "dist/assets/face-smile-6853303b79.webp",
+      "hash": "6853303b79076ac6f8f21644591523b245a1725c0e5fbc8369f92ad1dcc6148a",
+      "bytes": 7624
     },
     {
       "key": "nav/characters",
-      "local": "nav-characters-63e3eaa84a.webp",
-      "remote": "dist/assets/nav-characters-63e3eaa84a.webp",
-      "hash": "63e3eaa84ac0d357488c499c86d9621b22eeb5a41759b677a825f2e499932e89",
-      "bytes": 10546
+      "local": "nav-characters-a041655aec.webp",
+      "remote": "dist/assets/nav-characters-a041655aec.webp",
+      "hash": "a041655aec3bea314ee5c553446b2f76a569074210bcfced5ab614ca92d37bb3",
+      "bytes": 8198
     },
     {
       "key": "decor/tape",
@@ -256,45 +249,52 @@
     },
     {
       "key": "composer/menu",
-      "local": "composer-menu-9b853024d4.webp",
-      "remote": "dist/assets/composer-menu-9b853024d4.webp",
-      "hash": "9b853024d4f58993e8e73b2efaa27ebd0824e78db82b8f29fc1138bd8e06dbd9",
-      "bytes": 10948
+      "local": "composer-menu-db7fa73825.webp",
+      "remote": "dist/assets/composer-menu-db7fa73825.webp",
+      "hash": "db7fa73825860508cf8f1497e078936d728c39d07c509b727f815f1217d068d3",
+      "bytes": 12044
     },
     {
       "key": "composer/wand",
-      "local": "composer-wand-b0ef2f72a8.webp",
-      "remote": "dist/assets/composer-wand-b0ef2f72a8.webp",
-      "hash": "b0ef2f72a87a850dd3ec1d974654bcf5d51cdba94e837e0bd3bc844cf8523c92",
-      "bytes": 10072
+      "local": "composer-wand-95e2f4f6ba.webp",
+      "remote": "dist/assets/composer-wand-95e2f4f6ba.webp",
+      "hash": "95e2f4f6ba67046a08e31e988e4f95c0b1b2a2b7e3796910c12dcc5931d12f8b",
+      "bytes": 11148
     },
     {
       "key": "composer/send",
-      "local": "composer-send-dcae432d66.webp",
-      "remote": "dist/assets/composer-send-dcae432d66.webp",
-      "hash": "dcae432d66902cd3f39096625df49dbb2e339bf44e22215c85d978856e81a1d6",
-      "bytes": 10102
+      "local": "composer-send-c39e34eafd.webp",
+      "remote": "dist/assets/composer-send-c39e34eafd.webp",
+      "hash": "c39e34eafdbe333163a647befe42410cd8948f95b6297c996cffb45e216b410d",
+      "bytes": 11240
     },
     {
       "key": "composer/stop",
-      "local": "composer-stop-60dfa9310c.webp",
-      "remote": "dist/assets/composer-stop-60dfa9310c.webp",
-      "hash": "60dfa9310c9dc593d6b3e35b6169504f7aea56aa174a3c67c5b1b41aa197fc3d",
-      "bytes": 8250
+      "local": "composer-stop-dd14ac4dd0.webp",
+      "remote": "dist/assets/composer-stop-dd14ac4dd0.webp",
+      "hash": "dd14ac4dd0ef55d5ac1e09d4274a43f9b59ba1a9d47f024c2bebe7d5c79792dc",
+      "bytes": 9166
+    },
+    {
+      "key": "texture/linen",
+      "local": "texture-linen-1027bb6949.webp",
+      "remote": "dist/assets/texture-linen-1027bb6949.webp",
+      "hash": "1027bb6949e6fbb8158275aef4cbc1625a750dbfaa6fe8f774a306f59db67eeb",
+      "bytes": 93424
     },
     {
       "key": "cats/walk",
-      "local": "cats-walk-6245971152.webp",
-      "remote": "dist/assets/cats-walk-6245971152.webp",
-      "hash": "62459711526f1cb0637bcb1b1463b4312ac155fe197c6ffc1691bc6feb973f4c",
-      "bytes": 35230
+      "local": "cats-walk-72fecee959.webp",
+      "remote": "dist/assets/cats-walk-72fecee959.webp",
+      "hash": "72fecee95981dd5225049d0ddb448bffd9ffe4bbfdae683b42eeb31fe3423238",
+      "bytes": 34888
     },
     {
       "key": "cats/flower",
-      "local": "cats-flower-3e0dc8a366.webp",
-      "remote": "dist/assets/cats-flower-3e0dc8a366.webp",
-      "hash": "3e0dc8a36667753e8b74bf6a4ea020275c3229ce064ad00c05569d563e46b80c",
-      "bytes": 38836
+      "local": "cats-flower-384ef8d9fb.webp",
+      "remote": "dist/assets/cats-flower-384ef8d9fb.webp",
+      "hash": "384ef8d9fbd5d45c32405d5423a8144980984ffa0f645cd7cadbc0e6f0b43823",
+      "bytes": 38444
     },
     {
       "key": "decor/daisy",

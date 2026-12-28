@@ -315,6 +315,11 @@ function startFufuTheme(themeSignal, initialPrefs) {
       const pocket = D.createElement('div');
       pocket.id = 'fufu-welcome-pocket';
       pocket.innerHTML =
+        '<svg class="fufu-pocket-curve" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="M0 28 L0 8 Q0 0 10 2 Q160 18 310 2 Q320 0 320 8 L320 28 Z" fill="var(--pocket-bg)"/>' +
+        '<path d="M0.6 28 L0.6 8 Q0.6 0.6 10 2.4 Q160 18.2 310 2.4 Q319.4 0.6 319.4 8 L319.4 28" fill="none" stroke="var(--pocket-border)" stroke-width="1.2"/>' +
+        '<path d="M7 28 L7 12 Q7 6 14 7.5 Q160 22 306 7.5 Q313 6 313 12 L313 28" fill="none" stroke="var(--pocket-stitch)" stroke-width="1.1" stroke-dasharray="4 3.5"/>' +
+        '</svg>' +
         '<i class="fufu-pocket-lace" aria-hidden="true"></i>' +
         '<i class="fufu-rivet fufu-rivet-l" aria-hidden="true"></i>' +
         '<i class="fufu-rivet fufu-rivet-r" aria-hidden="true"></i>' +

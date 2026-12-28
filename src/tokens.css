@@ -1,9 +1,9 @@
-/* 芙芙的手账 · 四套主题色令牌与原生宿主颜色映射 */
+/* 芙芙的手账 · 四套主题色令牌（直接对齐原设计图实测 RGB，整页统一无缝底纸） */
 html.fufu-native {
   --fufu-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   --fufu-calligraphy: "STXingkai", "FZShuTi", "KaiTi", "STKaiti", "Songti SC", Georgia, serif;
   --fufu-serif: "Songti SC", "Noto Serif SC", "STSong", "KaiTi", "SimSun", Georgia, serif;
-  --fufu-topbar-h: 56px;
+  --fufu-topbar-h: 58px;
   --fufu-radius: 16px;
   --fufu-radius-sm: 11px;
   --fufu-char-avatar-h: 230px;
@@ -11,11 +11,11 @@ html.fufu-native {
   --fufu-char-avatar-pos: 25%;
   --fufu-user-avatar-pos: 25%;
 
-  /* 默认樱粉（浅色参考） */
+  /* 默认樱粉（实测 01-樱粉欢迎.png：顶栏/书边/底栏统一柔粉 #fde7eb，封面暖樱粉 #fcd8de → #f7c7d1） */
   color-scheme: light;
-  --paper: #fff3f4;
-  --paper-alt: #fff9f7;
-  --card-bg: rgba(255, 245, 246, 0.94);
+  --paper: #fde7eb;
+  --paper-alt: #fcf9f5;
+  --card-bg: rgba(255, 248, 246, 0.96);
   --ink: #5a2e35;
   --ink-muted: #936871;
   --accent: #c95872;
@@ -23,41 +23,45 @@ html.fufu-native {
   --accent-soft: #f39ab0;
   --soft: #ffdbe2;
   --seam: #d9909d;
-  --line: rgba(189, 64, 94, 0.24);
+  --line: rgba(160, 96, 102, 0.36);
   --line-strong: rgba(176, 102, 114, 0.48);
-  --composer-border: rgba(212, 152, 158, 0.72);
+  --composer-bg: #fdf5f0;
+  --composer-border: #e5bcc2;
+  --composer-divider: rgba(142, 92, 88, 0.46);
   --shadow-soft: 0 3px 10px rgba(122, 54, 68, 0.11);
-  --sticker-shadow: drop-shadow(0 1.5px 2px rgba(96, 40, 52, 0.22));
+  --sticker-shadow: drop-shadow(0 2px 3px rgba(108, 48, 60, 0.22));
   --badge-bg: rgba(255, 232, 238, 0.92);
   --quote-color: #b43c5b;
   --em-color: #8f5662;
 
-  /* 欢迎页手账本封面与口袋色板（樱粉） */
-  --book-cover-1: #fde4e8;
-  --book-cover-2: #f9d5dd;
-  --book-spine-light: #ffe7ec;
-  --book-spine-mid: #f7c5d0;
-  --book-spine-shadow: #eab0be;
-  --book-spine-crease: rgba(174, 92, 110, 0.30);
-  --book-stitch: rgba(202, 126, 140, 0.56);
+  /* 欢迎页手账本封面与口袋色板（樱粉：饱满温柔蜜桃樱花布面） */
+  --book-cover-1: #fcdbe1;
+  --book-cover-2: #f7c7d1;
+  --book-edge-outer: #e9b2be;
+  --book-spine-light: #ffe2e8;
+  --book-spine-mid: #f6c2ce;
+  --book-spine-shadow: #e6a8b7;
+  --book-spine-crease: rgba(168, 84, 104, 0.34);
+  --book-stitch: rgba(196, 114, 130, 0.62);
   --book-page-1: #fff6ed;
   --book-page-2: #ebd9cb;
-  --cover-btn-bg: #fce9e6;
-  --cover-btn-border: #e6c1ba;
-  --pocket-bg: #fdf3ec;
-  --pocket-bg-2: #f9eadf;
-  --pocket-stitch: rgba(196, 144, 126, 0.56);
-  --pill-bg: #fffaf5;
-  --pill-border: #dfb7ad;
+  --cover-btn-bg: #fce5e3;
+  --cover-btn-border: #e5bcb6;
+  --pocket-back: #f5dfda;
+  --pocket-bg: #fbf0e8;
+  --pocket-bg-2: #f7e4d8;
+  --pocket-border: #e2bfb5;
+  --pocket-stitch: rgba(196, 144, 126, 0.58);
+  --pill-bg: #fffaf6;
+  --pill-border: #e2bdb2;
   --ribbon-ink: #fffaf8;
   --polaroid-bg: #ffffff;
   --polaroid-ink: #5a3138;
-  --gold-rivet-1: #ffeaa8;
+  --gold-rivet-1: #ffeca8;
   --gold-rivet-2: #c98e35;
 
-  /* 主题专属真实素材映射 */
   --fufu-torn-img: asset[paper/torn-sakura];
-  --fufu-patch-img: asset[paper/patch];
+  --fufu-patch-img: asset[paper/patch-light];
   --fufu-clasp-ribbon-img: asset[paper/clasp-ribbon-sakura];
 
   /* ST 原生 SmartTheme 变量（保留 rgba 逗号后空格） */
@@ -65,13 +69,13 @@ html.fufu-native {
   --SmartThemeEmColor: rgba(143, 86, 98, 1) !important;
   --SmartThemeUnderlineColor: rgba(189, 64, 94, 1) !important;
   --SmartThemeQuoteColor: rgba(180, 60, 91, 1) !important;
-  --SmartThemeBlurTintColor: rgba(255, 243, 244, 1) !important;
-  --SmartThemeChatTintColor: rgba(255, 243, 244, 1) !important;
-  --SmartThemeUserMesBlurTintColor: rgba(255, 239, 242, 0.92) !important;
-  --SmartThemeBotMesBlurTintColor: rgba(255, 243, 244, 0) !important;
+  --SmartThemeBlurTintColor: rgba(253, 231, 235, 1) !important;
+  --SmartThemeChatTintColor: rgba(253, 231, 235, 1) !important;
+  --SmartThemeUserMesBlurTintColor: rgba(255, 243, 244, 0.94) !important;
+  --SmartThemeBotMesBlurTintColor: rgba(253, 231, 235, 0) !important;
   --SmartThemeBorderColor: rgba(217, 144, 157, 0.55) !important;
   --SmartThemeShadowColor: rgba(122, 54, 68, 0.12) !important;
-  --SmartThemeFastUIBGColor: rgba(255, 243, 244, 1) !important;
+  --SmartThemeFastUIBGColor: rgba(253, 231, 235, 1) !important;
   --SmartThemeCheckboxBgColorR: 189 !important;
   --SmartThemeCheckboxBgColorG: 64 !important;
   --SmartThemeCheckboxBgColorB: 94 !important;
@@ -82,11 +86,11 @@ html.fufu-native {
   --fufu-svg-lamp-green: svg-lamp[green];
 }
 
-/* 暖黑（建议夜间默认） */
+/* 暖黑（实测 02-暖黑欢迎.png：全屏统一深暖炭黑 #120f0d） */
 html.fufu-native[data-fufu-theme="cocoa"] {
   color-scheme: dark;
-  --paper: #1c1917;
-  --paper-alt: #25201d;
+  --paper: #14110f;
+  --paper-alt: #241f1c;
   --card-bg: rgba(42, 36, 32, 0.94);
   --ink: #eadfcd;
   --ink-muted: #b8a693;
@@ -95,29 +99,34 @@ html.fufu-native[data-fufu-theme="cocoa"] {
   --accent-soft: #c9945d;
   --soft: #49352b;
   --seam: #b59573;
-  --line: rgba(239, 191, 132, 0.24);
+  --line: rgba(239, 191, 132, 0.28);
   --line-strong: rgba(239, 191, 132, 0.48);
-  --composer-border: rgba(181, 149, 115, 0.52);
-  --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.42);
-  --sticker-shadow: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.6));
+  --composer-bg: #231e1b;
+  --composer-border: rgba(186, 154, 118, 0.56);
+  --composer-divider: rgba(208, 174, 132, 0.42);
+  --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.44);
+  --sticker-shadow: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.62));
   --badge-bg: rgba(63, 49, 41, 0.92);
   --quote-color: #f3c88e;
   --em-color: #c8b59f;
 
-  --book-cover-1: #2c2622;
-  --book-cover-2: #221d1a;
-  --book-spine-light: #3c332d;
-  --book-spine-mid: #2a231f;
-  --book-spine-shadow: #1b1714;
-  --book-spine-crease: rgba(0, 0, 0, 0.52);
-  --book-stitch: rgba(212, 178, 136, 0.44);
+  --book-cover-1: #2b2521;
+  --book-cover-2: #201b18;
+  --book-edge-outer: #4c4036;
+  --book-spine-light: #3b322c;
+  --book-spine-mid: #28211d;
+  --book-spine-shadow: #181411;
+  --book-spine-crease: rgba(0, 0, 0, 0.56);
+  --book-stitch: rgba(212, 178, 136, 0.46);
   --book-page-1: #52463c;
   --book-page-2: #362d26;
   --cover-btn-bg: #3b322b;
   --cover-btn-border: #6f5c4a;
+  --pocket-back: #221c19;
   --pocket-bg: #312a25;
-  --pocket-bg-2: #27211d;
-  --pocket-stitch: rgba(208, 174, 132, 0.42);
+  --pocket-bg-2: #26201c;
+  --pocket-border: #6d5a48;
+  --pocket-stitch: rgba(208, 174, 132, 0.44);
   --pill-bg: #26201c;
   --pill-border: #7a644e;
   --ribbon-ink: #f9ebda;
@@ -134,13 +143,13 @@ html.fufu-native[data-fufu-theme="cocoa"] {
   --SmartThemeEmColor: rgba(200, 181, 159, 1) !important;
   --SmartThemeUnderlineColor: rgba(239, 191, 132, 1) !important;
   --SmartThemeQuoteColor: rgba(243, 200, 142, 1) !important;
-  --SmartThemeBlurTintColor: rgba(28, 25, 23, 1) !important;
-  --SmartThemeChatTintColor: rgba(28, 25, 23, 1) !important;
+  --SmartThemeBlurTintColor: rgba(20, 17, 15, 1) !important;
+  --SmartThemeChatTintColor: rgba(20, 17, 15, 1) !important;
   --SmartThemeUserMesBlurTintColor: rgba(46, 38, 34, 0.94) !important;
-  --SmartThemeBotMesBlurTintColor: rgba(28, 25, 23, 0) !important;
+  --SmartThemeBotMesBlurTintColor: rgba(20, 17, 15, 0) !important;
   --SmartThemeBorderColor: rgba(181, 149, 115, 0.45) !important;
   --SmartThemeShadowColor: rgba(0, 0, 0, 0.35) !important;
-  --SmartThemeFastUIBGColor: rgba(28, 25, 23, 1) !important;
+  --SmartThemeFastUIBGColor: rgba(20, 17, 15, 1) !important;
   --SmartThemeCheckboxBgColorR: 239 !important;
   --SmartThemeCheckboxBgColorG: 191 !important;
   --SmartThemeCheckboxBgColorB: 132 !important;
@@ -149,10 +158,10 @@ html.fufu-native[data-fufu-theme="cocoa"] {
   --fufu-svg-btn: svg-themed[toggle-button,cocoa];
 }
 
-/* 午夜蓝 */
+/* 午夜蓝（实测 03-午夜蓝欢迎.png：全屏统一深靛蓝 #0d1222） */
 html.fufu-native[data-fufu-theme="midnight"] {
   color-scheme: dark;
-  --paper: #141b29;
+  --paper: #0e1324;
   --paper-alt: #1c2436;
   --card-bg: rgba(32, 40, 58, 0.94);
   --ink: #eee1cf;
@@ -162,28 +171,33 @@ html.fufu-native[data-fufu-theme="midnight"] {
   --accent-soft: #d2a26b;
   --soft: #303951;
   --seam: #af9677;
-  --line: rgba(175, 150, 119, 0.28);
+  --line: rgba(175, 150, 119, 0.32);
   --line-strong: rgba(255, 206, 145, 0.50);
+  --composer-bg: #1e2436;
   --composer-border: rgba(175, 150, 119, 0.52);
+  --composer-divider: rgba(214, 184, 138, 0.40);
   --shadow-soft: 0 4px 14px rgba(5, 8, 18, 0.48);
-  --sticker-shadow: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.62));
+  --sticker-shadow: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.62));
   --badge-bg: rgba(44, 54, 78, 0.92);
   --quote-color: #ffd79e;
   --em-color: #c5cde0;
 
-  --book-cover-1: #243350;
-  --book-cover-2: #1c2840;
+  --book-cover-1: #233250;
+  --book-cover-2: #1b2740;
+  --book-edge-outer: #465578;
   --book-spine-light: #314469;
   --book-spine-mid: #22304d;
-  --book-spine-shadow: #151f33;
-  --book-spine-crease: rgba(4, 8, 18, 0.54);
-  --book-stitch: rgba(214, 184, 138, 0.46);
+  --book-spine-shadow: #141d31;
+  --book-spine-crease: rgba(4, 8, 18, 0.56);
+  --book-stitch: rgba(214, 184, 138, 0.48);
   --book-page-1: #4e4a47;
   --book-page-2: #323136;
   --cover-btn-bg: #2e3b56;
   --cover-btn-border: #68748d;
-  --pocket-bg: #293652;
-  --pocket-bg-2: #212c44;
+  --pocket-back: #1c273e;
+  --pocket-bg: #283552;
+  --pocket-bg-2: #202b43;
+  --pocket-border: #5c6882;
   --pocket-stitch: rgba(214, 184, 138, 0.44);
   --pill-bg: #1e283e;
   --pill-border: #766c63;
@@ -201,13 +215,13 @@ html.fufu-native[data-fufu-theme="midnight"] {
   --SmartThemeEmColor: rgba(197, 205, 224, 1) !important;
   --SmartThemeUnderlineColor: rgba(255, 206, 145, 1) !important;
   --SmartThemeQuoteColor: rgba(255, 215, 158, 1) !important;
-  --SmartThemeBlurTintColor: rgba(20, 27, 41, 1) !important;
-  --SmartThemeChatTintColor: rgba(20, 27, 41, 1) !important;
+  --SmartThemeBlurTintColor: rgba(14, 19, 36, 1) !important;
+  --SmartThemeChatTintColor: rgba(14, 19, 36, 1) !important;
   --SmartThemeUserMesBlurTintColor: rgba(34, 42, 62, 0.94) !important;
-  --SmartThemeBotMesBlurTintColor: rgba(20, 27, 41, 0) !important;
+  --SmartThemeBotMesBlurTintColor: rgba(14, 19, 36, 0) !important;
   --SmartThemeBorderColor: rgba(175, 150, 119, 0.45) !important;
   --SmartThemeShadowColor: rgba(5, 8, 18, 0.42) !important;
-  --SmartThemeFastUIBGColor: rgba(20, 27, 41, 1) !important;
+  --SmartThemeFastUIBGColor: rgba(14, 19, 36, 1) !important;
   --SmartThemeCheckboxBgColorR: 255 !important;
   --SmartThemeCheckboxBgColorG: 206 !important;
   --SmartThemeCheckboxBgColorB: 145 !important;
@@ -219,7 +233,7 @@ html.fufu-native[data-fufu-theme="midnight"] {
 /* 海盐蓝 */
 html.fufu-native[data-fufu-theme="sea"] {
   color-scheme: light;
-  --paper: #f2f8ff;
+  --paper: #eaf4ff;
   --paper-alt: #f9fcff;
   --card-bg: rgba(238, 246, 255, 0.94);
   --ink: #1e3358;
@@ -229,52 +243,57 @@ html.fufu-native[data-fufu-theme="sea"] {
   --accent-soft: #7aa3d4;
   --soft: #dceaff;
   --seam: #90aecf;
-  --line: rgba(56, 94, 145, 0.22);
+  --line: rgba(56, 94, 145, 0.28);
   --line-strong: rgba(56, 94, 145, 0.46);
-  --composer-border: rgba(132, 166, 206, 0.72);
+  --composer-bg: #fafdff;
+  --composer-border: #b2cbe6;
+  --composer-divider: rgba(56, 94, 145, 0.42);
   --shadow-soft: 0 3px 10px rgba(30, 51, 88, 0.12);
-  --sticker-shadow: drop-shadow(0 1.5px 2px rgba(30, 51, 88, 0.22));
+  --sticker-shadow: drop-shadow(0 2px 3px rgba(30, 51, 88, 0.22));
   --badge-bg: rgba(220, 234, 255, 0.9);
   --quote-color: #2f5588;
   --em-color: #4f6b94;
 
-  --book-cover-1: #e4f0ff;
-  --book-cover-2: #d3e5fa;
-  --book-spine-light: #ebf4ff;
-  --book-spine-mid: #bfd8f5;
-  --book-spine-shadow: #9dbce2;
-  --book-spine-crease: rgba(30, 51, 88, 0.22);
-  --book-stitch: rgba(94, 134, 182, 0.50);
+  --book-cover-1: #dfeeff;
+  --book-cover-2: #cde1fa;
+  --book-edge-outer: #a7c5e8;
+  --book-spine-light: #eaf4ff;
+  --book-spine-mid: #bed8f5;
+  --book-spine-shadow: #9bbce2;
+  --book-spine-crease: rgba(30, 51, 88, 0.24);
+  --book-stitch: rgba(94, 134, 182, 0.54);
   --book-page-1: #fcfdff;
   --book-page-2: #d8e4f0;
   --cover-btn-bg: #eef6ff;
   --cover-btn-border: #adc6e3;
-  --pocket-bg: #f4f9ff;
-  --pocket-bg-2: #e7f1fc;
-  --pocket-stitch: rgba(110, 146, 188, 0.50);
+  --pocket-back: #d9e8fa;
+  --pocket-bg: #f3f9ff;
+  --pocket-bg-2: #e5effc;
+  --pocket-border: #b0c9e6;
+  --pocket-stitch: rgba(110, 146, 188, 0.52);
   --pill-bg: #ffffff;
   --pill-border: #a6c1e0;
   --ribbon-ink: #ffffff;
   --polaroid-bg: #ffffff;
   --polaroid-ink: #1e3358;
-  --gold-rivet-1: #ffeaa8;
+  --gold-rivet-1: #ffeca8;
   --gold-rivet-2: #c98e35;
 
   --fufu-torn-img: asset[paper/torn-sea];
-  --fufu-patch-img: asset[paper/patch];
+  --fufu-patch-img: asset[paper/patch-light];
   --fufu-clasp-ribbon-img: asset[paper/clasp-ribbon-sea];
 
   --SmartThemeBodyColor: rgba(30, 51, 88, 1) !important;
   --SmartThemeEmColor: rgba(79, 107, 148, 1) !important;
   --SmartThemeUnderlineColor: rgba(56, 94, 145, 1) !important;
   --SmartThemeQuoteColor: rgba(47, 85, 136, 1) !important;
-  --SmartThemeBlurTintColor: rgba(242, 248, 255, 1) !important;
-  --SmartThemeChatTintColor: rgba(242, 248, 255, 1) !important;
+  --SmartThemeBlurTintColor: rgba(234, 244, 255, 1) !important;
+  --SmartThemeChatTintColor: rgba(234, 244, 255, 1) !important;
   --SmartThemeUserMesBlurTintColor: rgba(230, 241, 255, 0.92) !important;
-  --SmartThemeBotMesBlurTintColor: rgba(242, 248, 255, 0) !important;
+  --SmartThemeBotMesBlurTintColor: rgba(234, 244, 255, 0) !important;
   --SmartThemeBorderColor: rgba(144, 174, 207, 0.55) !important;
   --SmartThemeShadowColor: rgba(30, 51, 88, 0.12) !important;
-  --SmartThemeFastUIBGColor: rgba(242, 248, 255, 1) !important;
+  --SmartThemeFastUIBGColor: rgba(234, 244, 255, 1) !important;
   --SmartThemeCheckboxBgColorR: 56 !important;
   --SmartThemeCheckboxBgColorG: 94 !important;
   --SmartThemeCheckboxBgColorB: 145 !important;
@@ -283,6 +302,8 @@ html.fufu-native[data-fufu-theme="sea"] {
   --fufu-svg-btn: svg-themed[toggle-button,sea];
 }
 
+/* 全屏统一无缝底色：顶栏 / 主体 / 底栏 0 断层！ */
+html.fufu-native,
 html.fufu-native body {
   background-color: var(--paper) !important;
   color: var(--ink) !important;
@@ -291,14 +312,12 @@ html.fufu-native body {
 
 html.fufu-native #bg1,
 html.fufu-native #bg_custom {
-  opacity: 0.08;
+  opacity: 0 !important;
 }
 
 html.fufu-native #sheld {
   background-color: var(--paper) !important;
-  background-image: asset[texture/paper];
-  background-size: 260px 260px;
-  background-blend-mode: multiply;
+  background-image: none !important;
   border: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
@@ -306,8 +325,10 @@ html.fufu-native #sheld {
   text-shadow: none !important;
 }
 
-html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #sheld {
-  background-image: asset[texture/linen];
-  background-size: 200px 200px;
+/* 仅聊天阅读页给 #chat 铺极柔和的微纸纹（不破坏顶栏/欢迎页的无缝统一柔粉） */
+html.fufu-native:not(.fufu-welcome-open) #chat {
+  background-color: var(--paper-alt) !important;
+  background-image: asset[texture/paper];
+  background-size: 260px 260px;
   background-blend-mode: soft-light;
 }

@@ -1,53 +1,67 @@
-/* 欢迎页：严格按原设计图 01/02/03 还原——真实亚麻布贴/手撕纸/亚麻燕尾搭扣/高清蕾丝/无黑边双圆扣 */
+/* 欢迎页：像素级对齐 01/02/03 原设计图——暖樱粉立体封面、软布圆脊、厚实卷边底框、U型弧形立体蕾丝口袋、白缝线燕尾搭扣 */
 
 html.fufu-native.fufu-welcome-open #chat {
-  padding: 2px 6px 6px !important;
+  padding: 2px 10px 6px 6px !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: flex-start !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
+  background: transparent !important;
 }
 
 html.fufu-native.fufu-welcome-open #chat > .mes:is([type="assistant_message"], [type="welcome_prompt"]) {
   display: none !important;
 }
 
-/* 手账本立体封面：柔粉布脊（非硬管）+ 细腻斜织布纹 + 叠层书页 + 全宽占比 */
+/* 手账本立体封面：柔和同色系圆弧布脊 + 细腻暖粉斜织布纹 + 底部厚实立体卷边底框 + 右侧叠页 */
 html.fufu-native #chat > .welcomePanel {
   position: relative !important;
   width: 100% !important;
   max-width: 420px !important;
   min-height: calc(100% - 4px) !important;
   margin: 0 auto 2px !important;
-  padding: 12px 12px 16px 26px !important;
-  border-radius: 8px 16px 16px 8px !important;
-  border: 1.2px solid var(--book-stitch) !important;
+  padding: 12px 13px 22px 28px !important;
+  border-radius: 10px 16px 16px 10px !important;
+  border: 1.2px solid var(--book-edge-outer) !important;
   background-color: var(--book-cover-1) !important;
   background-image:
-    /* 柔和圆润立体书脊（浅粉亮面 → 柔粉影 → 细压槽） */
+    /* 左侧柔和圆润同色系软皮布脊（自然融进上下圆角） */
     linear-gradient(
       90deg,
       var(--book-spine-shadow) 0px,
       var(--book-spine-light) 4px,
       var(--book-spine-mid) 11px,
-      var(--book-spine-shadow) 15px,
-      var(--book-spine-crease) 17px,
-      rgba(255, 255, 255, 0.36) 18.5px,
-      transparent 21px
+      var(--book-spine-shadow) 16px,
+      var(--book-spine-crease) 17.5px,
+      rgba(255, 255, 255, 0.42) 19px,
+      transparent 23px
     ),
-    /* 细腻暖布纹（150px 细密织感） */
+    /* 底部厚实卷边立体布底（对应红框 6） */
+    linear-gradient(
+      0deg,
+      rgba(156, 72, 92, 0.22) 0px,
+      rgba(255, 255, 255, 0.28) 4px,
+      rgba(240, 178, 192, 0.14) 11px,
+      transparent 16px
+    ),
+    /* 细腻亚麻织布纹理 */
     asset[texture/linen],
-    /* 封面柔和光感渐变 */
+    /* 封面柔和暖渐变 */
     linear-gradient(180deg, var(--book-cover-1) 0%, var(--book-cover-2) 100%) !important;
-  background-size: 100% 100%, 150px 150px, 100% 100% !important;
-  background-blend-mode: normal, soft-light, normal !important;
+  background-size: 100% 100%, 100% 100%, 136px 136px, 100% 100% !important;
+  background-blend-mode: normal, normal, soft-light, normal !important;
   box-shadow:
+    /* 封面顶部与四边软鼓内立体光影 */
+    inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 5px rgba(140, 62, 78, 0.16),
+    /* 右侧双层叠页厚度 */
     3px 0 0 -1px var(--book-page-1),
-    5px 1px 0 -1px var(--book-page-2),
-    6.5px 2px 0 -1px var(--book-spine-crease),
-    0 6px 18px rgba(72, 34, 44, 0.14) !important;
+    5.5px 1px 0 -1px var(--book-page-2),
+    7px 2px 0 -1px var(--book-spine-crease),
+    /* 底部落地柔影 */
+    0 7px 16px rgba(112, 48, 62, 0.16) !important;
   color: var(--ink) !important;
   display: flex !important;
   flex-direction: column !important;
@@ -57,13 +71,13 @@ html.fufu-native #chat > .welcomePanel {
   box-sizing: border-box !important;
 }
 
-/* 封面四周细腻虚线手缝针脚 */
+/* 封面外圈清晰手工虚线缝线（留出底部 11px 厚实卷边！） */
 html.fufu-native #chat > .welcomePanel::before {
   content: "";
   position: absolute;
-  inset: 6px 6px 6px 20px;
-  border: 1.2px dashed var(--book-stitch);
-  border-radius: 5px 12px 12px 5px;
+  inset: 7px 7px 12px 21px;
+  border: 1.25px dashed var(--book-stitch);
+  border-radius: 5px 11px 11px 5px;
   pointer-events: none;
   z-index: 1;
 }
@@ -72,7 +86,7 @@ html.fufu-native #chat > .welcomePanel::after {
   content: none !important;
 }
 
-/* 顶部标题区 + 右上角两枚柔粉奶油圆扣（彻底清除 ST 原生黑色 drop-shadow 与黑豆圆圈） */
+/* 顶部标题区 + 右上角两枚柔和粉奶油圆扣（无任何黑边发光） */
 html.fufu-native #chat > .welcomePanel > .welcomeHeaderTitle {
   position: relative !important;
   display: flex !important;
@@ -121,15 +135,10 @@ html.fufu-native #chat > .welcomePanel .toggleRecentChats {
   z-index: 6;
 }
 
-html.fufu-native #chat > .welcomePanel .recentChatsSettings {
-  right: 32px !important;
-}
-
+html.fufu-native #chat > .welcomePanel .recentChatsSettings { right: 32px !important; }
 html.fufu-native #chat > .welcomePanel .hideRecentChats,
 html.fufu-native #chat > .welcomePanel .showRecentChats,
-html.fufu-native #chat > .welcomePanel .toggleRecentChats {
-  right: 0 !important;
-}
+html.fufu-native #chat > .welcomePanel .toggleRecentChats { right: 0 !important; }
 
 html.fufu-native #chat > .welcomePanel .recentChatsSettings i {
   font-size: 12px !important;
@@ -139,7 +148,6 @@ html.fufu-native #chat > .welcomePanel .recentChatsSettings i {
   text-shadow: none !important;
 }
 
-/* 关闭按钮替换 ST 实心黑豆 fa-circle-xmark 为精致细线 × */
 html.fufu-native #chat > .welcomePanel .hideRecentChats i {
   font-size: 0 !important;
   width: 12px !important;
@@ -149,7 +157,8 @@ html.fufu-native #chat > .welcomePanel .hideRecentChats i {
   filter: none !important;
 }
 
-html.fufu-native #chat > .welcomePanel .hideRecentChats i::before {
+html.fufu-native #chat > .welcomePanel .hideRecentChats i::before,
+html.fufu-native #chat > .welcomePanel .hideRecentChats i::after {
   content: "" !important;
   position: absolute;
   left: 50%;
@@ -159,30 +168,23 @@ html.fufu-native #chat > .welcomePanel .hideRecentChats i::before {
   background: var(--ink);
   border-radius: 2px;
   opacity: 0.82;
-  transform: translate(-50%, -50%) rotate(45deg);
 }
 
+html.fufu-native #chat > .welcomePanel .hideRecentChats i::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
 html.fufu-native #chat > .welcomePanel .hideRecentChats i::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 11px;
-  height: 1.6px;
-  background: var(--ink);
-  border-radius: 2px;
-  opacity: 0.82;
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-/* 居中睡书芙芙（无二次有损压缩 + 实心白贴纸描边 + 轻投影，彻底消除模糊） */
+/* 居中睡书芙芙贴纸 + 书法标题 + 弯弧小雏菊 */
 html.fufu-native #fufu-welcome-hero {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 4px 0 2px;
+  padding: 2px 0 0;
   pointer-events: none;
   z-index: 2;
 }
@@ -190,7 +192,7 @@ html.fufu-native #fufu-welcome-hero {
 html.fufu-native #fufu-welcome-hero .fufu-hero-art {
   position: relative;
   width: 214px;
-  height: 178px;
+  height: 176px;
   background: asset[cats/walk] center/contain no-repeat;
   filter: drop-shadow(0 4px 8px rgba(84, 38, 48, 0.16));
 }
@@ -207,7 +209,7 @@ html.fufu-native #fufu-welcome-hero .fufu-hero-sparkles {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 178px;
+  height: 176px;
   overflow: visible;
 }
 
@@ -229,7 +231,7 @@ html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #fu
 html.fufu-native #fufu-welcome-hero .fufu-title-flourish {
   position: relative;
   width: 236px;
-  height: 24px;
+  height: 23px;
   margin-top: -2px;
   display: flex;
   align-items: center;
@@ -253,7 +255,7 @@ html.fufu-native #fufu-welcome-hero .fufu-title-flourish::after {
   background: asset[decor/daisy] center/contain no-repeat;
 }
 
-/* 「最近的聊天」真实手撕纸素材（paper/torn）+ 斜贴和纸胶带 + 右侧布贴「全部记录 ›」 */
+/* 「最近的聊天」手撕纸 + 胶带 & 右侧清透奶油布贴「全部记录 ›」 */
 html.fufu-native #chat > .welcomePanel > .welcomeHeader {
   position: relative !important;
   display: flex !important;
@@ -262,7 +264,7 @@ html.fufu-native #chat > .welcomePanel > .welcomeHeader {
   justify-content: space-between !important;
   flex-wrap: nowrap !important;
   width: 100% !important;
-  margin: 4px 0 8px !important;
+  margin: 2px 0 6px !important;
   padding: 0 2px !important;
   z-index: 3;
 }
@@ -320,7 +322,6 @@ html.fufu-native #chat > .welcomePanel .welcomeShortcuts > .openTemporaryChat {
   display: none !important;
 }
 
-/* 「全部记录 ›」直接用真实缝线布贴素材 paper/patch */
 html.fufu-native #fufu-all-chats-btn {
   display: inline-flex;
   align-items: center;
@@ -331,7 +332,7 @@ html.fufu-native #fufu-all-chats-btn {
   padding: 0 14px;
   border: 0;
   background: var(--fufu-patch-img) center/100% 100% no-repeat;
-  filter: drop-shadow(0 2px 4px rgba(84, 36, 44, 0.12));
+  filter: drop-shadow(0 2px 4px rgba(104, 46, 56, 0.12));
   color: var(--ink);
   font-family: var(--fufu-serif);
   font-size: 12.5px;
@@ -340,7 +341,7 @@ html.fufu-native #fufu-all-chats-btn {
   white-space: nowrap;
 }
 
-/* ========== 3 张倾斜拍立得照片插进高清蕾丝花边口袋 ========== */
+/* ========== 立体弧形袋口结构：背后袋壁 + 3张拍立得 + 前方U型弧形蕾丝口袋 ========== */
 html.fufu-native #chat > .welcomePanel > .welcomeRecent {
   position: relative !important;
   width: 100% !important;
@@ -349,11 +350,28 @@ html.fufu-native #chat > .welcomePanel > .welcomeRecent {
   z-index: 3;
 }
 
+/* 左右兜耳后方微露的弧形袋口内壁（立体夹层感，对应红框 2 & 3 左右两侧！） */
+html.fufu-native #chat > .welcomePanel:not(.fufu-expanded-chats) > .welcomeRecent::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: -4px;
+  height: 58px;
+  border-radius: 34px 34px 0 0 / 36px 36px 0 0;
+  background: linear-gradient(180deg, var(--pocket-back) 0%, var(--pocket-bg) 100%);
+  border: 1.2px solid var(--pocket-border);
+  border-bottom: 0;
+  box-shadow: inset 0 8px 12px rgba(112, 54, 64, 0.16);
+  pointer-events: none;
+  z-index: 1;
+}
+
 html.fufu-native #chat > .welcomePanel:not(.fufu-expanded-chats) .recentChatList {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 5px !important;
-  padding: 2px 2px 12px !important;
+  padding: 2px 6px 12px !important;
   margin: 0 !important;
   align-items: end !important;
   position: relative;
@@ -377,7 +395,7 @@ html.fufu-native #chat > .welcomePanel:not(.fufu-expanded-chats) .recentChatList
   flex-direction: column !important;
   align-items: center !important;
   gap: 0 !important;
-  padding: 5px 5px 24px !important;
+  padding: 4.5px 4.5px 30px !important;
   margin: 0 !important;
   background: var(--polaroid-bg) !important;
   border: 1px solid rgba(160, 128, 120, 0.22) !important;
@@ -390,7 +408,7 @@ html.fufu-native #chat > .welcomePanel:not(.fufu-expanded-chats) .recentChatList
 }
 
 html.fufu-native #chat > .welcomePanel:not(.fufu-expanded-chats) .recentChatList > .recentChat:nth-of-type(1) {
-  transform: rotate(-4.5deg) translateY(6px);
+  transform: rotate(-4.5deg) translateY(5px);
   z-index: 1;
 }
 html.fufu-native #chat > .welcomePanel:not(.fufu-expanded-chats) .recentChatList > .recentChat:nth-of-type(2) {
@@ -398,7 +416,7 @@ html.fufu-native #chat > .welcomePanel:not(.fufu-expanded-chats) .recentChatList
   z-index: 3;
 }
 html.fufu-native #chat > .welcomePanel:not(.fufu-expanded-chats) .recentChatList > .recentChat:nth-of-type(3) {
-  transform: rotate(4.5deg) translateY(6px);
+  transform: rotate(4.5deg) translateY(5px);
   z-index: 2;
 }
 
@@ -434,7 +452,7 @@ html.fufu-native #chat > .welcomePanel:not(.fufu-expanded-chats) .recentChat .av
 
 html.fufu-native #chat > .welcomePanel:not(.fufu-expanded-chats) .recentChat .recentChatInfo {
   width: 100% !important;
-  padding: 5px 1px 0 !important;
+  padding: 4px 1px 0 !important;
   margin: 0 !important;
   text-align: center !important;
   min-width: 0 !important;
@@ -471,7 +489,7 @@ html.fufu-native #chat > .welcomePanel.fufu-expanded-chats .recentChatList {
   display: flex !important;
   flex-direction: column !important;
   gap: 8px !important;
-  max-height: 280px;
+  max-height: 270px;
   overflow-y: auto;
   padding: 4px 2px 16px !important;
 }
@@ -484,80 +502,96 @@ html.fufu-native #chat > .welcomePanel.fufu-expanded-chats .recentChatList > .re
   color: var(--ink) !important;
 }
 
-/* ========== 下方暖米色布艺口袋（全分辨率钩针蕾丝 + 真实布贴胶囊 + 真实亚麻燕尾搭扣） ========== */
+/* ========== 前层立体 U 型微凹弧形蕾丝布口袋（告别死板平顶矩形！） ========== */
 html.fufu-native #fufu-welcome-pocket {
   position: relative;
-  margin: -22px -2px 0;
-  padding: 24px 11px 18px;
-  border-radius: 18px 18px 20px 20px;
+  margin: -26px -3px 6px;
+  padding: 28px 10px 16px;
+  border-radius: 0 0 22px 22px;
   background-color: var(--pocket-bg);
   background-image:
     asset[texture/linen],
     linear-gradient(180deg, var(--pocket-bg) 0%, var(--pocket-bg-2) 100%);
-  background-size: 150px 150px, 100% 100%;
+  background-size: 140px 140px, 100% 100%;
   background-blend-mode: soft-light, normal;
-  border: 1.2px solid var(--pill-border);
-  box-shadow:
-    0 -3px 10px rgba(72, 34, 42, 0.12),
-    0 5px 12px rgba(72, 34, 42, 0.10);
+  border: 1.2px solid var(--pocket-border);
+  border-top: 0;
+  box-shadow: 0 6px 14px rgba(96, 44, 54, 0.13);
   z-index: 4;
 }
 
+/* 口袋内圈手工缝线（底部圆润闭合） */
 html.fufu-native #fufu-welcome-pocket::before {
   content: "";
   position: absolute;
-  inset: 7px 6px 6px;
-  border: 1.2px dashed var(--pocket-stitch);
-  border-radius: 12px 12px 14px 14px;
+  inset: 16px 6px 6px;
+  border: 1.15px dashed var(--pocket-stitch);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
   pointer-events: none;
 }
 
-/* 高清 403x113 钩针蕾丝花边 */
+/* 真实 U 型微凹弧形袋口 + 左右上扬兜耳 SVG（与口袋底面无缝衔接！） */
+html.fufu-native #fufu-welcome-pocket .fufu-pocket-curve {
+  position: absolute;
+  top: -18px;
+  left: -1.2px;
+  right: -1.2px;
+  height: 34px;
+  width: calc(100% + 2.4px);
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+/* 沿弧线柔和贴合的奶油钩针蕾丝花边 */
 html.fufu-native #fufu-welcome-pocket .fufu-pocket-lace {
   position: absolute;
-  top: -7px;
-  left: 6px;
-  right: 6px;
-  height: 19px;
-  background: asset[decor/lace] left top/68px 19px repeat-x;
+  top: -2px;
+  left: 16px;
+  right: 16px;
+  height: 17px;
+  background: asset[decor/lace] center top/62px 17px repeat-x;
   pointer-events: none;
   z-index: 5;
-  filter: drop-shadow(0 1px 1.5px rgba(84, 44, 34, 0.18));
+  filter: drop-shadow(0 1.5px 2px rgba(96, 48, 38, 0.18));
 }
 
 html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #fufu-welcome-pocket .fufu-pocket-lace {
-  filter: sepia(0.32) brightness(0.78) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  filter: sepia(0.32) brightness(0.78) drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.45));
 }
 
-/* 左右两颗立体金色铆钉 */
+/* 左右上扬袋角钉两颗立体金铆钉 */
 html.fufu-native #fufu-welcome-pocket .fufu-rivet {
   position: absolute;
-  top: 5px;
-  width: 9px;
-  height: 9px;
+  top: -2px;
+  width: 9.5px;
+  height: 9.5px;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 30%, var(--gold-rivet-1) 0%, var(--gold-rivet-2) 85%);
-  box-shadow: 0 1px 2px rgba(48, 22, 14, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.72);
+  box-shadow: 0 1.5px 2.5px rgba(56, 26, 16, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.78);
   pointer-events: none;
   z-index: 6;
 }
 
-html.fufu-native #fufu-welcome-pocket .fufu-rivet-l { left: 8px; }
-html.fufu-native #fufu-welcome-pocket .fufu-rivet-r { right: 8px; }
+html.fufu-native #fufu-welcome-pocket .fufu-rivet-l { left: 9px; }
+html.fufu-native #fufu-welcome-pocket .fufu-rivet-r { right: 9px; }
 
-/* 「点击照片继续聊天」留足上下呼吸空间，绝不压到下方按钮 */
+/* 「点击照片继续聊天」清晰舒展 */
 html.fufu-native #fufu-welcome-pocket .fufu-pocket-hint {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 2px 0 14px;
+  margin: 0 0 12px;
   font-family: var(--fufu-serif);
   font-size: 13.5px;
   font-weight: 600;
   color: var(--ink);
   letter-spacing: 0.04em;
   opacity: 0.92;
+  position: relative;
+  z-index: 5;
 }
 
 html.fufu-native #fufu-welcome-pocket .fufu-pocket-hint svg {
@@ -567,27 +601,26 @@ html.fufu-native #fufu-welcome-pocket .fufu-pocket-hint svg {
   color: var(--accent);
 }
 
-/* 主操作行：左布贴「临时聊天」 + 右真实亚麻燕尾搭扣「选角色 › 🐾」 */
+/* 主操作行：左干净奶油布贴「临时聊天」+ 右醒目厚实白缝线玫瑰粉燕尾搭扣「选角色 › 🐾」 */
 html.fufu-native #fufu-welcome-pocket .fufu-pocket-main {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 0 -22px 14px 0;
+  gap: 7px;
+  margin: 0 -22px 12px 0;
   position: relative;
-  z-index: 5;
+  z-index: 6;
 }
 
-/* 所有口袋按钮均直接使用真实缝线亚麻布贴素材 paper/patch + 纤细手绘感线性图标 */
 html.fufu-native #fufu-welcome-pocket .fufu-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
   height: 36px;
-  padding: 0 12px;
+  padding: 0 11px;
   border: 0;
   background: var(--fufu-patch-img) center/100% 100% no-repeat;
-  filter: drop-shadow(0 2px 4px rgba(74, 34, 42, 0.13));
+  filter: drop-shadow(0 2px 4px rgba(100, 44, 54, 0.14));
   color: var(--ink);
   font-family: var(--fufu-serif);
   font-size: 13px;
@@ -606,74 +639,74 @@ html.fufu-native #fufu-welcome-pocket .fufu-pill-btn svg {
   height: 15px;
   flex: 0 0 auto;
   color: var(--ink);
-  opacity: 0.85;
+  opacity: 0.86;
 }
 
 html.fufu-native #fufu-welcome-pocket .fufu-temp-btn {
   flex: 0 0 auto;
-  min-width: 104px;
+  min-width: 102px;
   height: 38px;
-  padding: 0 14px;
+  padding: 0 13px;
   font-size: 13.5px;
 }
 
-/* 「选角色 ›」：使用真实旋转后的缝线亚麻燕尾布带 paper/clasp-ribbon + 右端高清金色猫爪圆扣 decor/clasp */
+/* 饱满醒目、清晰白双缝线燕尾搭扣，右端绕过书本右边缘带立体卷边折影 */
 html.fufu-native #fufu-welcome-clasp {
   position: relative;
   flex: 1 1 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   height: 46px;
-  padding: 0 42px 0 28px;
+  padding: 0 46px 0 26px;
   border: 0;
   background: var(--fufu-clasp-ribbon-img) center/100% 100% no-repeat;
   color: var(--ribbon-ink);
   font-family: var(--fufu-serif);
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   cursor: pointer;
-  filter: drop-shadow(0 4px 7px rgba(92, 34, 48, 0.24));
-  text-shadow: 0 1px 2px rgba(90, 26, 40, 0.24);
+  filter: drop-shadow(0 4px 8px rgba(112, 42, 58, 0.28));
+  text-shadow: 0 1px 2px rgba(96, 28, 44, 0.25);
   transition: transform 140ms ease, filter 140ms ease;
 }
 
 html.fufu-native #fufu-welcome-clasp:hover {
-  filter: brightness(1.04) drop-shadow(0 5px 9px rgba(92, 34, 48, 0.28));
+  filter: brightness(1.04) drop-shadow(0 5px 10px rgba(112, 42, 58, 0.32));
 }
 
 html.fufu-native #fufu-welcome-clasp svg {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
   flex: 0 0 auto;
 }
 
 html.fufu-native #fufu-welcome-clasp::after {
   content: "";
   position: absolute;
-  right: 6px;
+  right: 7px;
   top: 50%;
-  width: 30px;
-  height: 30px;
+  width: 31px;
+  height: 31px;
   transform: translateY(-50%);
   background: asset[decor/clasp] center/contain no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(72, 34, 18, 0.34));
+  filter: drop-shadow(0 2px 3px rgba(72, 34, 18, 0.36));
 }
 
-/* 底排 3 枚等宽缝线布贴快捷胶囊 */
+/* 底排 3 枚等宽奶油缝线布贴胶囊 */
 html.fufu-native #fufu-welcome-pocket .fufu-pocket-shortcuts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   position: relative;
-  z-index: 4;
+  z-index: 5;
 }
 
 html.fufu-native #fufu-welcome-pocket .fufu-pocket-shortcuts .fufu-pill-btn {
   width: 100%;
-  height: 35px;
+  height: 34px;
   padding: 0 4px;
   font-size: 12.5px;
 }
@@ -682,10 +715,10 @@ html.fufu-native #fufu-welcome-pocket .fufu-pocket-shortcuts .fufu-pill-btn {
 html.fufu-native #fufu-welcome-pocket::after {
   content: "";
   position: absolute;
-  right: -2px;
+  right: 0;
   bottom: -11px;
-  width: 62px;
-  height: 34px;
+  width: 60px;
+  height: 33px;
   background: asset[decor/daisy] center/contain no-repeat;
   pointer-events: none;
   z-index: 6;
