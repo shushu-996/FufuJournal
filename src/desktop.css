@@ -1,0 +1,65 @@
+/* PC 宽屏双端适配（> 768px）：晾衣绳舒展、舒适阅读列宽、左右固定抽屉无闪白 */
+@media (min-width: 769px) {
+  html.fufu-native {
+    --fufu-topbar-h: 58px;
+  }
+
+  html.fufu-native #top-settings-holder {
+    padding: 6px 28px 2px !important;
+  }
+
+  html.fufu-native #top-settings-holder > .drawer {
+    max-width: 66px;
+  }
+
+  html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(
+    #leftNavDrawerIcon,
+    #API-status-top,
+    .fa-font,
+    #WIDrawerIcon,
+    .fa-user-cog,
+    .fa-panorama,
+    .fa-cubes,
+    .fa-face-smile,
+    #rightNavDrawerIcon
+  ) {
+    background-size: 27px 27px !important;
+  }
+
+  html.fufu-native #chat {
+    padding: 16px 24px 28px !important;
+  }
+
+  html.fufu-native #chat > .mes {
+    max-width: 780px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  html.fufu-native #form_sheld {
+    max-width: 800px;
+    margin: 0 auto !important;
+    width: 100%;
+  }
+
+  html.fufu-native #fufu-composer-cat {
+    width: 104px;
+    height: 52px;
+    top: -42px;
+    right: 24px;
+  }
+
+  html.fufu-native[data-fufu-char-avatar="large"] #chat > .mes[is_user="false"] .avatar {
+    height: var(--fufu-char-avatar-h, 280px) !important;
+  }
+
+  html.fufu-native[data-fufu-user-avatar="large"] #chat > .mes[is_user="true"] .avatar {
+    height: var(--fufu-user-avatar-h, 250px) !important;
+  }
+
+  /* 桌面抽屉铺满同色纸底，滚动任一栏不影响其余栏 */
+  html.fufu-native .drawer-content.openDrawer {
+    top: var(--fufu-topbar-h) !important;
+    max-height: calc(100dvh - var(--fufu-topbar-h)) !important;
+  }
+}

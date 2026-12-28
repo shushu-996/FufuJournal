@@ -1,0 +1,171 @@
+/* 芙芙的手账 · 小魔棒控制面板样式（适配四套主题色） */
+#fufu-control-sheet {
+  width: min(92vw, 410px);
+  max-height: 86dvh;
+  padding: 18px 18px 16px;
+  border-radius: 20px;
+  border: 2px dashed var(--fufu-sheet-line, #d9909d);
+  background: var(--fufu-sheet-bg, #fff6f5);
+  color: var(--fufu-sheet-ink, #592d34);
+  box-shadow: 0 14px 36px rgba(45, 22, 28, 0.28);
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  overflow: auto;
+}
+
+#fufu-control-sheet::backdrop {
+  background: rgba(24, 16, 18, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+#fufu-control-sheet[data-sheet-theme="cocoa"] {
+  --fufu-sheet-bg: #201d1b;
+  --fufu-sheet-alt: #2b2522;
+  --fufu-sheet-ink: #eadfcd;
+  --fufu-sheet-muted: #b6a593;
+  --fufu-sheet-accent: #efbf84;
+  --fufu-sheet-soft: #49352b;
+  --fufu-sheet-line: #b59573;
+}
+
+#fufu-control-sheet[data-sheet-theme="midnight"] {
+  --fufu-sheet-bg: #171d2b;
+  --fufu-sheet-alt: #212a3d;
+  --fufu-sheet-ink: #eee1cf;
+  --fufu-sheet-muted: #a9b5cc;
+  --fufu-sheet-accent: #ffce91;
+  --fufu-sheet-soft: #303951;
+  --fufu-sheet-line: #af9677;
+}
+
+#fufu-control-sheet[data-sheet-theme="sea"] {
+  --fufu-sheet-bg: #f3f9ff;
+  --fufu-sheet-alt: #ffffff;
+  --fufu-sheet-ink: #1e3358;
+  --fufu-sheet-muted: #5a7399;
+  --fufu-sheet-accent: #385e91;
+  --fufu-sheet-soft: #dceaff;
+  --fufu-sheet-line: #90aecf;
+}
+
+#fufu-control-sheet header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#fufu-control-sheet header strong {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+#fufu-control-sheet header small {
+  font-size: 12px;
+  opacity: 0.72;
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+#fufu-control-sheet .fufu-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.2px dashed var(--fufu-sheet-line, #d9909d);
+  background: var(--fufu-sheet-alt, #fffbfa);
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#fufu-control-sheet .fufu-row {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--fufu-sheet-alt, #fffbfa);
+  border: 1px dashed var(--fufu-sheet-line, #d9909d);
+}
+
+#fufu-control-sheet .fufu-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+#fufu-control-sheet .fufu-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#fufu-control-sheet .fufu-pills button {
+  flex: 1 1 auto;
+  min-width: 68px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1.2px solid var(--fufu-sheet-line, #d9909d);
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+#fufu-control-sheet .fufu-pills button[aria-pressed="true"] {
+  background: var(--fufu-sheet-soft, #ffdbe2);
+  border-color: var(--fufu-sheet-accent, #bd405e);
+  font-weight: 600;
+}
+
+#fufu-control-sheet .fufu-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--fufu-sheet-muted, #936870);
+}
+
+#fufu-control-sheet .fufu-range-wrap input[type="range"] {
+  flex: 1;
+  accent-color: var(--fufu-sheet-accent, #bd405e);
+}
+
+#fufu-control-sheet .fufu-status {
+  margin: 10px 0 4px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--fufu-sheet-muted, #936870);
+}
+
+#fufu-control-sheet footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#fufu-control-sheet footer button {
+  flex: 1 1 auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1.3px solid var(--fufu-sheet-line, #d9909d);
+  background: var(--fufu-sheet-alt, #fffbfa);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#fufu-control-sheet footer button.primary {
+  background: var(--fufu-sheet-soft, #ffdbe2);
+  border-color: var(--fufu-sheet-accent, #bd405e);
+}
+
+#fufu-control-sheet footer button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}

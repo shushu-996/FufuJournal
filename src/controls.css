@@ -1,0 +1,166 @@
+/* 通用手账控件（严格限定在原生边界 :--fufu-native 内，不触碰未知扩展与角色卡 iframe） */
+
+/* 抽屉主表面：干净手账纸面 + 顶部留出晾衣绳 */
+html.fufu-native .drawer-content.openDrawer {
+  background-color: var(--paper) !important;
+  background-image: asset[texture/paper];
+  background-size: 280px 280px;
+  background-blend-mode: multiply;
+  color: var(--ink) !important;
+  border-color: var(--line-strong) !important;
+  box-shadow: var(--shadow-soft) !important;
+  backdrop-filter: none !important;
+}
+
+html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) .drawer-content.openDrawer {
+  background-image: asset[texture/linen];
+  background-blend-mode: soft-light;
+}
+
+/* 按钮：圆润手账贴纸胶囊 + 内虚线缝边 */
+html.fufu-native :--fufu-choices-scope :is(.menu_button, button.menu_button):--fufu-native {
+  background: var(--paper-alt) !important;
+  color: var(--ink) !important;
+  border: 1.3px solid var(--line-strong) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 0 0 2px var(--paper-alt), inset 0 0 0 3px var(--line) !important;
+  text-shadow: none !important;
+  transition: transform 120ms ease, background-color 140ms ease;
+}
+
+html.fufu-native :--fufu-choices-scope :is(.menu_button, button.menu_button):--fufu-native:hover {
+  background: var(--soft) !important;
+}
+
+html.fufu-native :--fufu-choices-scope :is(.menu_button.primary, .popup-button-ok):--fufu-native {
+  background: var(--soft) !important;
+  border-color: var(--accent) !important;
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+/* 输入框、下拉与搜索框 */
+html.fufu-native :--fufu-choices-scope :is(input[type="text"], input[type="search"], input[type="number"], input[type="password"], textarea, select, .text_pole):--fufu-native {
+  background: var(--paper-alt) !important;
+  color: var(--ink) !important;
+  border: 1.3px solid var(--line-strong) !important;
+  border-radius: var(--fufu-radius-sm) !important;
+  box-shadow: none !important;
+}
+
+html.fufu-native :--fufu-choices-scope :is(input, textarea, select, .text_pole):--fufu-native:focus {
+  border-color: var(--accent) !important;
+  outline: 2px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  outline-offset: 1px;
+}
+
+/* Select2 & Luker 分组选择器 */
+html.fufu-native :is(.select2-container--default .select2-selection--single, .select2-container--default .select2-selection--multiple, .luker-gpselect-trigger) {
+  background: var(--paper-alt) !important;
+  color: var(--ink) !important;
+  border: 1.3px solid var(--line-strong) !important;
+  border-radius: var(--fufu-radius-sm) !important;
+}
+
+html.fufu-native :is(.select2-dropdown, .luker-gpselect-panel) {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1.5px dashed var(--line-strong) !important;
+  border-radius: var(--fufu-radius-sm) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+html.fufu-native :is(.select2-results__option--highlighted, .luker-gpselect-option[aria-selected="true"]) {
+  background: var(--soft) !important;
+  color: var(--ink) !important;
+}
+
+/* 四孔细十字缝线纽扣开关（绝非关闭叉） */
+html.fufu-native :--fufu-choices-scope input[type="checkbox"]:--fufu-native {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px;
+  border: 1.5px solid var(--seam) !important;
+  border-radius: 6px !important;
+  background: var(--paper-alt) !important;
+  cursor: pointer;
+  vertical-align: middle;
+  position: relative;
+}
+
+html.fufu-native :--fufu-choices-scope input[type="checkbox"]:--fufu-native:checked {
+  background: var(--soft) !important;
+  border-color: var(--accent) !important;
+}
+
+html.fufu-native :--fufu-choices-scope input[type="checkbox"]:--fufu-native:checked::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: var(--accent);
+  clip-path: polygon(16% 52%, 38% 74%, 85% 22%, 94% 31%, 38% 92%, 7% 61%);
+}
+
+/* 滑轨与纽扣滑块 */
+html.fufu-native :--fufu-choices-scope input[type="range"]:--fufu-native {
+  accent-color: var(--accent);
+  height: 8px;
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+html.fufu-native :--fufu-choices-scope input[type="range"]:--fufu-native::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--fufu-svg-btn) center/contain no-repeat;
+  cursor: pointer;
+}
+
+/* 弹层与消息菜单（#options、#extensionsMenu、确认弹窗） */
+html.fufu-native #options,
+html.fufu-native #extensionsMenu {
+  background: var(--paper-alt) !important;
+  color: var(--ink) !important;
+  border: 1.5px dashed var(--line-strong) !important;
+  border-radius: var(--fufu-radius) !important;
+  box-shadow: var(--shadow-soft) !important;
+  padding: 6px !important;
+}
+
+html.fufu-native #options .options-content a,
+html.fufu-native #extensionsMenu .list-group-item {
+  color: var(--ink) !important;
+  border-radius: 10px !important;
+  padding: 8px 10px !important;
+}
+
+html.fufu-native #options .options-content a:hover,
+html.fufu-native #extensionsMenu .list-group-item:hover {
+  background: var(--soft) !important;
+}
+
+html.fufu-native dialog.popup,
+html.fufu-native #dialogue_popup,
+html.fufu-native #completion_prompt_manager_popup,
+html.fufu-native #select_chat_popup {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1.8px dashed var(--line-strong) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+/* 通知提示条 */
+html.fufu-native #toast-container > .toast {
+  background: var(--paper-alt) !important;
+  color: var(--ink) !important;
+  border: 1.5px dashed var(--line-strong) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-soft) !important;
+  opacity: 0.98 !important;
+}

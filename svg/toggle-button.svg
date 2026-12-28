@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <circle cx="12" cy="12" r="10.2" fill="{{base}}" stroke="{{outline}}" stroke-width="1.6"/>
+  <circle cx="12" cy="12" r="7.6" fill="none" stroke="{{seam}}" stroke-width=".9" stroke-dasharray="2.2 1.8" opacity=".65"/>
+  <circle cx="9.2" cy="9.2" r="1.15" fill="{{outline}}"/>
+  <circle cx="14.8" cy="9.2" r="1.15" fill="{{outline}}"/>
+  <circle cx="9.2" cy="14.8" r="1.15" fill="{{outline}}"/>
+  <circle cx="14.8" cy="14.8" r="1.15" fill="{{outline}}"/>
+  <path d="M9.6 9.6l4.8 4.8M14.4 9.6l-4.8 4.8" stroke="{{accent}}" stroke-width="1.05" stroke-linecap="round"/>
+</svg>

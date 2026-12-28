@@ -1,0 +1,300 @@
+/* 聊天与阅读页：小头像手账拍立得 / 双大头像画框 / 长文无束缚 / 思考毛线球 */
+html.fufu-native #chat {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 10px 12px 24px !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--seam) transparent;
+}
+
+html.fufu-native #chat > .mes {
+  position: relative;
+  margin: 0 0 14px !important;
+  padding: 10px 8px 8px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  display: block !important;
+}
+
+/* 用户楼层：浅暖便签卡 + 虚线手账边 */
+html.fufu-native #chat > .mes[is_user="true"] {
+  background: var(--card-bg) !important;
+  border: 1.5px dashed var(--line-strong) !important;
+  border-radius: var(--fufu-radius) !important;
+  padding: 12px 14px 10px !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+html.fufu-native #chat > .mes .mesAvatarWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  width: auto !important;
+  position: relative;
+}
+
+html.fufu-native #chat > .mes .mes_block {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 小头像默认样式：拍立得小相框 + 左上角斜贴和纸胶带 */
+html.fufu-native #chat > .mes .avatar {
+  position: relative;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 10px !important;
+  padding: 2.5px !important;
+  background: var(--paper-alt) !important;
+  border: 1.5px solid var(--seam) !important;
+  box-shadow: var(--shadow-soft) !important;
+  overflow: visible !important;
+  flex: 0 0 auto;
+}
+
+html.fufu-native #chat > .mes .avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 7px !important;
+  object-fit: cover !important;
+  object-position: center var(--fufu-char-avatar-pos, 25%);
+  display: block;
+}
+
+html.fufu-native #chat > .mes[is_user="true"] .avatar img {
+  object-position: center var(--fufu-user-avatar-pos, 25%);
+}
+
+/* 胶带装饰：纯视觉，不拦截点击 */
+html.fufu-native #chat > .mes .avatar::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: -6px;
+  width: 30px;
+  height: 13px;
+  background: asset[decor/tape] center/contain no-repeat;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #chat > .mes .avatar::before {
+  filter: sepia(0.45) brightness(0.68);
+}
+
+/* 角色名标签与元信息 */
+html.fufu-native #chat > .mes .ch_name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px !important;
+}
+
+html.fufu-native #chat > .mes .name_text {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  border: 1px dashed var(--line);
+  color: var(--ink) !important;
+  font-weight: 600;
+  font-size: 0.94em;
+  line-height: 1.4;
+}
+
+html.fufu-native #chat > .mes .name_text::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 5px;
+  background: asset[cats/paw] center/contain no-repeat;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* ========== 双端独立大头像模式（角色侧 / 用户侧分别控制） ========== */
+html.fufu-native[data-fufu-char-avatar="large"] #chat > .mes[is_user="false"] .mesAvatarWrapper,
+html.fufu-native[data-fufu-user-avatar="large"] #chat > .mes[is_user="true"] .mesAvatarWrapper {
+  display: block;
+  width: 100% !important;
+  margin: 0 0 10px !important;
+}
+
+html.fufu-native[data-fufu-char-avatar="large"] #chat > .mes[is_user="false"] .avatar,
+html.fufu-native[data-fufu-user-avatar="large"] #chat > .mes[is_user="true"] .avatar {
+  width: 100% !important;
+  border-radius: 16px !important;
+  padding: 4px !important;
+  border: 2px solid var(--line-strong) !important;
+  background: var(--paper-alt) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+html.fufu-native[data-fufu-char-avatar="large"] #chat > .mes[is_user="false"] .avatar {
+  height: var(--fufu-char-avatar-h, 230px) !important;
+}
+
+html.fufu-native[data-fufu-user-avatar="large"] #chat > .mes[is_user="true"] .avatar {
+  height: var(--fufu-user-avatar-h, 210px) !important;
+}
+
+html.fufu-native[data-fufu-char-avatar="large"] #chat > .mes[is_user="false"] .avatar img,
+html.fufu-native[data-fufu-user-avatar="large"] #chat > .mes[is_user="true"] .avatar img {
+  border-radius: 11px !important;
+  cursor: ns-resize;
+}
+
+html.fufu-native[data-fufu-char-avatar="large"] #chat > .mes[is_user="false"] .avatar::before,
+html.fufu-native[data-fufu-user-avatar="large"] #chat > .mes[is_user="true"] .avatar::before {
+  width: 56px;
+  height: 22px;
+  top: -10px;
+  left: 10px;
+}
+
+html.fufu-native[data-fufu-user-avatar="large"] #chat > .mes[is_user="true"] .avatar::before {
+  left: auto;
+  right: 10px;
+  transform: rotate(15deg);
+}
+
+/* 大头像右下/左下探头芙芙贴纸（不挡点击） */
+html.fufu-native[data-fufu-char-avatar="large"] #chat > .mes[is_user="false"] .avatar::after,
+html.fufu-native[data-fufu-user-avatar="large"] #chat > .mes[is_user="true"] .avatar::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  right: 10px;
+  width: 64px;
+  height: 54px;
+  background: asset[cats/peek] center/contain no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+
+html.fufu-native[data-fufu-user-avatar="large"] #chat > .mes[is_user="true"] .avatar::after {
+  right: auto;
+  left: 10px;
+  transform: scaleX(-1);
+}
+
+/* 无头像模式（侧边独立隐藏） */
+html.fufu-native[data-fufu-char-avatar="none"] #chat > .mes[is_user="false"] .mesAvatarWrapper,
+html.fufu-native[data-fufu-user-avatar="none"] #chat > .mes[is_user="true"] .mesAvatarWrapper {
+  display: none !important;
+}
+
+/* 正文排版：长文整行宽度、耐读行距 */
+html.fufu-native #chat > .mes .mes_text {
+  color: var(--ink) !important;
+  line-height: 1.78 !important;
+  letter-spacing: 0.01em;
+  font-size: var(--mainFontSize, 15px);
+  padding: 2px 2px 6px !important;
+  word-break: break-word;
+}
+
+html.fufu-native #chat > .mes .mes_text p {
+  margin: 0 0 0.72em;
+}
+
+html.fufu-native #chat > .mes .mes_text p:last-child {
+  margin-bottom: 0;
+}
+
+html.fufu-native #chat > .mes .mes_text q {
+  color: var(--quote-color) !important;
+}
+
+html.fufu-native #chat > .mes .mes_text em {
+  color: var(--em-color) !important;
+}
+
+/* 楼层操作与页脚虚线分隔 */
+html.fufu-native #chat > .mes .mes_buttons {
+  opacity: 0.72;
+  transition: opacity 140ms ease;
+}
+
+html.fufu-native #chat > .mes:hover .mes_buttons,
+html.fufu-native #chat > .mes:focus-within .mes_buttons {
+  opacity: 1;
+}
+
+html.fufu-native #chat > .mes .mesIDDisplay,
+html.fufu-native #chat > .mes .tokenCounterDisplay,
+html.fufu-native #chat > .mes .timestamp {
+  color: var(--ink-muted) !important;
+  font-size: 0.78em !important;
+}
+
+html.fufu-native #chat > .mes::after {
+  content: "";
+  display: block;
+  margin-top: 8px;
+  border-bottom: 1px dashed var(--line);
+  pointer-events: none;
+}
+
+html.fufu-native #chat > .mes[is_user="true"]::after {
+  display: none;
+}
+
+/* 思考区折叠（原生 + 星港保留的 details）：毛线球 + 虚线便签条 */
+html.fufu-native #chat details.mes_reasoning_details,
+html.fufu-native #chat details.custom-stn-think:not([data-stm-fold]) {
+  margin: 4px 0 10px !important;
+  padding: 6px 12px !important;
+  border-radius: 12px !important;
+  border: 1.25px dashed var(--line-strong) !important;
+  background: var(--card-bg) !important;
+  color: var(--ink-muted) !important;
+}
+
+html.fufu-native #chat details.mes_reasoning_details > summary,
+html.fufu-native #chat details.custom-stn-think:not([data-stm-fold]) > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink) !important;
+  font-size: 0.88em;
+  cursor: pointer;
+  list-style: none;
+}
+
+html.fufu-native #chat details.mes_reasoning_details > summary::before,
+html.fufu-native #chat details.custom-stn-think:not([data-stm-fold]) > summary::before {
+  content: "";
+  width: 22px;
+  height: 16px;
+  flex: 0 0 auto;
+  background: asset[cats/yarn] center/contain no-repeat;
+}
+
+/* 编辑态保持键盘与操作清晰 */
+html.fufu-native #chat .mes_edit .edit_textarea {
+  background: var(--paper-alt) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--seam) !important;
+  border-radius: var(--fufu-radius-sm) !important;
+  padding: 10px 12px !important;
+  line-height: 1.65;
+}
+
+/* 切换回复箭头居中柔和 */
+html.fufu-native #chat .swipe_left,
+html.fufu-native #chat .swipe_right,
+html.fufu-native #chat .swipes-counter {
+  color: var(--ink-muted) !important;
+  text-shadow: none !important;
+}

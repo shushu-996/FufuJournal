@@ -1,0 +1,123 @@
+/* 预设与提示词管理：连续条目 + 四孔十字缝线纽扣开关 + 兼容外部分组插件 */
+html.fufu-native #left-nav-panel {
+  padding-top: 8px !important;
+}
+
+html.fufu-native #completion_prompt_manager {
+  margin-top: 8px;
+}
+
+/* 表头格纹丝带 + 趴趴芙芙 */
+html.fufu-native #completion_prompt_manager_header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px !important;
+  border-radius: 10px;
+  background: var(--soft) !important;
+  border: 1.2px dashed var(--line-strong);
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+html.fufu-native #completion_prompt_manager_header::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: 64px;
+  width: 68px;
+  height: 36px;
+  background: asset[cats/shortcat] center bottom/contain no-repeat;
+  pointer-events: none;
+}
+
+/* 提示词连续条目：留足名称空间，词符不拆行，保留外部分组结构 */
+html.fufu-native #completion_prompt_manager_list > li.completion_prompt_manager_prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px dashed var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+}
+
+html.fufu-native #completion_prompt_manager_list > li.completion_prompt_manager_prompt:hover {
+  background: color-mix(in srgb, var(--soft) 42%, transparent) !important;
+}
+
+html.fufu-native #completion_prompt_manager_list .completion_prompt_manager_prompt_name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ink) !important;
+  line-height: 1.4;
+}
+
+html.fufu-native #completion_prompt_manager_list .completion_prompt_manager_prompt_tokens {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--ink-muted) !important;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88em;
+}
+
+/* 拖柄、铅笔、书签保持细线单色 */
+html.fufu-native #completion_prompt_manager_list :is(.drag-handle, .prompt-manager-edit-action, .prompt-manager-inspect-action) {
+  color: var(--ink-muted) !important;
+  opacity: 0.85;
+}
+
+/* 提示词条目开关：手账缝线胶囊 + 四孔细十字缝线纽扣 */
+html.fufu-native #completion_prompt_manager_list .prompt-manager-toggle-action {
+  position: relative;
+  display: inline-block !important;
+  width: 40px !important;
+  height: 22px !important;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1.3px dashed var(--accent);
+  color: transparent !important;
+  font-size: 0 !important;
+  vertical-align: middle;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+html.fufu-native #completion_prompt_manager_list .prompt-manager-toggle-action::before {
+  opacity: 0 !important;
+}
+
+html.fufu-native #completion_prompt_manager_list .prompt-manager-toggle-action::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 19px;
+  width: 18px;
+  height: 18px;
+  background: var(--fufu-svg-btn) center/contain no-repeat;
+  transition: transform 150ms ease;
+}
+
+html.fufu-native #completion_prompt_manager_list .prompt-manager-toggle-action.fa-toggle-off {
+  background: color-mix(in srgb, var(--ink-muted) 16%, var(--paper-alt));
+  border-color: var(--line-strong);
+}
+
+html.fufu-native #completion_prompt_manager_list .prompt-manager-toggle-action.fa-toggle-off::after {
+  transform: translateX(-18px);
+  filter: grayscale(0.55) opacity(0.85);
+}
+
+html.fufu-native #completion_prompt_manager_list > li.completion_prompt_manager_prompt_disabled .completion_prompt_manager_prompt_name {
+  opacity: 0.58;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.fufu-native #completion_prompt_manager_list .prompt-manager-toggle-action,
+  html.fufu-native #completion_prompt_manager_list .prompt-manager-toggle-action::after {
+    transition: none;
+  }
+}

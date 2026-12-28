@@ -1,0 +1,105 @@
+/* 欢迎页：手账封面 + 独立插画（walk/flower）+ 最近聊天照片直接续聊 + 布搭扣 */
+html.fufu-native #chat > .welcomePanel {
+  position: relative;
+  margin: 10px auto 20px !important;
+  padding: 20px 16px 22px !important;
+  max-width: 460px;
+  background: var(--card-bg) !important;
+  border: 2px solid var(--seam) !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 0 0 4px var(--paper-alt), inset 0 0 0 5.5px var(--line), var(--shadow-soft) !important;
+  color: var(--ink) !important;
+}
+
+/* 顶部独立芙芙插画（颜色与插画完全解耦，由 data-fufu-welcome-art="walk|flower" 控制） */
+html.fufu-native #chat > .welcomePanel::before {
+  content: "";
+  display: block;
+  width: 170px;
+  height: 140px;
+  margin: 0 auto 8px;
+  background: asset[cats/walk] center/contain no-repeat;
+  pointer-events: none;
+}
+
+html.fufu-native[data-fufu-welcome-art="flower"] #chat > .welcomePanel::before {
+  background-image: asset[cats/flower];
+}
+
+/* 右下角小雏菊贴纸 */
+html.fufu-native #chat > .welcomePanel::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  width: 56px;
+  height: 30px;
+  background: asset[decor/daisy] center/contain no-repeat;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+html.fufu-native #chat > .welcomePanel .welcomeHeaderTitle,
+html.fufu-native #chat > .welcomePanel h2,
+html.fufu-native #chat > .welcomePanel h3 {
+  color: var(--ink) !important;
+  font-family: var(--fufu-serif);
+  text-align: center;
+  text-shadow: none !important;
+}
+
+/* 最近聊天照片卡：拍立得小相框，点击直接续聊；空记录绝不塞示例角色 */
+html.fufu-native #chat > .welcomePanel .recentChats {
+  gap: 10px;
+  padding: 8px 4px;
+}
+
+html.fufu-native #chat > .welcomePanel .recentChat {
+  background: var(--paper-alt) !important;
+  border: 1.5px solid var(--line-strong) !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+  box-shadow: var(--shadow-soft) !important;
+  color: var(--ink) !important;
+  transition: transform 160ms ease;
+}
+
+html.fufu-native #chat > .welcomePanel .recentChat:hover {
+  transform: translateY(-2px);
+}
+
+html.fufu-native #chat > .welcomePanel .recentChat .avatar img {
+  border-radius: 8px !important;
+  object-fit: cover;
+}
+
+/* 手账布搭扣快捷按钮 */
+html.fufu-native #fufu-welcome-clasp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px auto 0;
+  padding: 8px 20px 8px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper-alt);
+  border: 1.5px dashed var(--paper-alt);
+  box-shadow: var(--shadow-soft);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+html.fufu-native #fufu-welcome-clasp::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: asset[decor/clasp] center/contain no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.fufu-native #chat > .welcomePanel .recentChat {
+    transition: none;
+  }
+}

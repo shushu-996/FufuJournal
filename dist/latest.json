@@ -1,0 +1,216 @@
+{
+  "product": "fufu-journal-native-v1",
+  "channel": "beta",
+  "repo": "shushu-996/FufuJournal",
+  "version": "0.1.0-beta.1",
+  "notes": "首个原生双端测试版：顶栏晾衣绳与第8格芙芙微笑切换、四套手账配色、双方独立大小头像与拖动裁切、输入框4枚矢量图标与5态趴趴猫、提示词纽扣开关与欢迎页/世界书/角色相册基础适配。",
+  "updatedAt": "2026-12-28T03:32:06.327Z",
+  "scriptFile": "dist/FufuJournal-beta.json",
+  "scriptSha256": "1d684e7dfd8d22244d13649751ea19474aaa81f8116f0fe5aea13b20cf64444f",
+  "folder": "fufu-journal-v1",
+  "files": [
+    {
+      "key": "texture/paper",
+      "local": "texture-paper-34b2037ad4.webp",
+      "remote": "dist/assets/texture-paper-34b2037ad4.webp",
+      "hash": "34b2037ad470cbc49679adaa65edcad595141194c58447b0d3dc897adcef06c8",
+      "bytes": 3244
+    },
+    {
+      "key": "texture/linen",
+      "local": "texture-linen-a7f72740d0.webp",
+      "remote": "dist/assets/texture-linen-a7f72740d0.webp",
+      "hash": "a7f72740d027db9df30e519fb4fa30f4351b12ce7b814d36de5940e50c65f5bf",
+      "bytes": 34822
+    },
+    {
+      "key": "decor/bow",
+      "local": "decor-bow-f87bc5327c.webp",
+      "remote": "dist/assets/decor-bow-f87bc5327c.webp",
+      "hash": "f87bc5327c896bbbf4b76ae320d589db5a73dd75cd30237a84cba12baebe23e2",
+      "bytes": 12346
+    },
+    {
+      "key": "decor/peg",
+      "local": "decor-peg-2618f6f398.webp",
+      "remote": "dist/assets/decor-peg-2618f6f398.webp",
+      "hash": "2618f6f398d4f902b1af2a08c9b6860467a6ecb0895b3517ec59745bcf81664d",
+      "bytes": 7228
+    },
+    {
+      "key": "decor/clip",
+      "local": "decor-clip-d490aec521.webp",
+      "remote": "dist/assets/decor-clip-d490aec521.webp",
+      "hash": "d490aec5218e9d29e8cd5b78754e1869ce449dae6e67c91ee52df98864c7ef7a",
+      "bytes": 9024
+    },
+    {
+      "key": "nav/presets",
+      "local": "nav-presets-1f191735ee.webp",
+      "remote": "dist/assets/nav-presets-1f191735ee.webp",
+      "hash": "1f191735ee4947e2d4064384161d4f84324bd28518b111277876f2c7efb108c4",
+      "bytes": 5462
+    },
+    {
+      "key": "nav/api",
+      "local": "nav-api-f907ef82f7.webp",
+      "remote": "dist/assets/nav-api-f907ef82f7.webp",
+      "hash": "f907ef82f79a9833a35484940418d56c79673ab861a81a73dfc9a6dda7551e07",
+      "bytes": 3604
+    },
+    {
+      "key": "nav/format",
+      "local": "nav-format-19dbd1b0a5.webp",
+      "remote": "dist/assets/nav-format-19dbd1b0a5.webp",
+      "hash": "19dbd1b0a55f2cd732703a0a5673103a8786f89f6be904a2f3dfa74c972f9a90",
+      "bytes": 4156
+    },
+    {
+      "key": "nav/world",
+      "local": "nav-world-99fd70d030.webp",
+      "remote": "dist/assets/nav-world-99fd70d030.webp",
+      "hash": "99fd70d03028f8fe497cee7cc37f28ec81e376d67dd37bb96e2cfde6da425ebc",
+      "bytes": 3940
+    },
+    {
+      "key": "nav/settings",
+      "local": "nav-settings-f9aeac4dcf.webp",
+      "remote": "dist/assets/nav-settings-f9aeac4dcf.webp",
+      "hash": "f9aeac4dcf40c51a1b54d84146c5c35b1c2f69a355ba34617e4b1e976ff3e409",
+      "bytes": 4812
+    },
+    {
+      "key": "nav/background",
+      "local": "nav-background-6d8a21ca1f.webp",
+      "remote": "dist/assets/nav-background-6d8a21ca1f.webp",
+      "hash": "6d8a21ca1fc969e84b3644a7a0cc3cbb6d5e2a222855c0dd48aa5be4b4eda349",
+      "bytes": 4340
+    },
+    {
+      "key": "nav/extensions",
+      "local": "nav-extensions-424d4de04e.webp",
+      "remote": "dist/assets/nav-extensions-424d4de04e.webp",
+      "hash": "424d4de04ef211fe2e97b66275d9fbdd70be83f92f054d901e01aadfe9ca2457",
+      "bytes": 5020
+    },
+    {
+      "key": "face/idle",
+      "local": "face-idle-8dc3d8bbcf.webp",
+      "remote": "dist/assets/face-idle-8dc3d8bbcf.webp",
+      "hash": "8dc3d8bbcfcc344bf103808ae0b53f700c67386d318d7f0c7d064954f3e88e9b",
+      "bytes": 5238
+    },
+    {
+      "key": "face/smile",
+      "local": "face-smile-b2c179ecae.webp",
+      "remote": "dist/assets/face-smile-b2c179ecae.webp",
+      "hash": "b2c179ecae840efa6435fe0ab091c21baad816ec3235c7cfad47a0350c359c4e",
+      "bytes": 5384
+    },
+    {
+      "key": "nav/characters",
+      "local": "nav-characters-f8dd711f25.webp",
+      "remote": "dist/assets/nav-characters-f8dd711f25.webp",
+      "hash": "f8dd711f250f443c8b61579d82eca6ddeeed1010dc57498835b2b231a99a4511",
+      "bytes": 4266
+    },
+    {
+      "key": "decor/tape",
+      "local": "decor-tape-702ca6d7f3.webp",
+      "remote": "dist/assets/decor-tape-702ca6d7f3.webp",
+      "hash": "702ca6d7f34bf5a356389900c708a8cdf8974aaebf460a7bd99eecb96c094c85",
+      "bytes": 6020
+    },
+    {
+      "key": "cats/paw",
+      "local": "cats-paw-ea3a1d730e.webp",
+      "remote": "dist/assets/cats-paw-ea3a1d730e.webp",
+      "hash": "ea3a1d730ef74e8d11947f66b578f9eecb6f3c90b1bae630173d1dcf2620d2f2",
+      "bytes": 22182
+    },
+    {
+      "key": "cats/peek",
+      "local": "cats-peek-a5da46ecec.webp",
+      "remote": "dist/assets/cats-peek-a5da46ecec.webp",
+      "hash": "a5da46ecec09b51f701c30b43ff97d77bff36c4f7eda2216d6be6ed5285e1a69",
+      "bytes": 15472
+    },
+    {
+      "key": "cats/yarn",
+      "local": "cats-yarn-12cd5d082f.webp",
+      "remote": "dist/assets/cats-yarn-12cd5d082f.webp",
+      "hash": "12cd5d082f3a4415ca5785c397384d14e28355a1963b1188aac81d345cadf261",
+      "bytes": 7120
+    },
+    {
+      "key": "cats/shortcat",
+      "local": "cats-shortcat-3d119e06bd.webp",
+      "remote": "dist/assets/cats-shortcat-3d119e06bd.webp",
+      "hash": "3d119e06bd152b983dc1f6eef0bdbf83b5785d4031e4f605f163451a19f41ae5",
+      "bytes": 15118
+    },
+    {
+      "key": "cats/typing",
+      "local": "cats-typing-c94358de8c.webp",
+      "remote": "dist/assets/cats-typing-c94358de8c.webp",
+      "hash": "c94358de8c975262e3cee7ac8193db35e00b0393fd14de40789beb051b9849e8",
+      "bytes": 14204
+    },
+    {
+      "key": "cats/wait",
+      "local": "cats-wait-b4ed7d171b.webp",
+      "remote": "dist/assets/cats-wait-b4ed7d171b.webp",
+      "hash": "b4ed7d171be7d9030bdbbe48881f65716bf71d64e6eb9a582557a4fd57eac203",
+      "bytes": 11872
+    },
+    {
+      "key": "cats/happy",
+      "local": "cats-happy-40664eff2c.webp",
+      "remote": "dist/assets/cats-happy-40664eff2c.webp",
+      "hash": "40664eff2c94248048934f281a0d2bd81515a12fcd2941630c57aa648fdaa8f5",
+      "bytes": 14758
+    },
+    {
+      "key": "cats/fail",
+      "local": "cats-fail-3f9a2ceae7.webp",
+      "remote": "dist/assets/cats-fail-3f9a2ceae7.webp",
+      "hash": "3f9a2ceae721f16992780726ab52d070ce7c80464f7bfd9f47aa0d58e7b6d065",
+      "bytes": 15002
+    },
+    {
+      "key": "cats/walk",
+      "local": "cats-walk-c96f64ca43.webp",
+      "remote": "dist/assets/cats-walk-c96f64ca43.webp",
+      "hash": "c96f64ca4373dc946699a28463905fb46f1bb20ada76f73ec36655c91886b73b",
+      "bytes": 25178
+    },
+    {
+      "key": "cats/flower",
+      "local": "cats-flower-8e286fb6f7.webp",
+      "remote": "dist/assets/cats-flower-8e286fb6f7.webp",
+      "hash": "8e286fb6f745df937a921752b3c95e5d864b7a348f38aada683d2a2295167ba9",
+      "bytes": 29664
+    },
+    {
+      "key": "decor/daisy",
+      "local": "decor-daisy-60a91b163c.webp",
+      "remote": "dist/assets/decor-daisy-60a91b163c.webp",
+      "hash": "60a91b163ca2260444b4ecacc60a644558d12a00254f8adcba6ccc92a150ab9c",
+      "bytes": 7516
+    },
+    {
+      "key": "decor/clasp",
+      "local": "decor-clasp-4b21e020c8.webp",
+      "remote": "dist/assets/decor-clasp-4b21e020c8.webp",
+      "hash": "4b21e020c8384ae759217a2d5b1458a948f20b28b4bbd8c7d95bd5c1f365000f",
+      "bytes": 12158
+    },
+    {
+      "key": "decor/bookmark",
+      "local": "decor-bookmark-4b99385668.webp",
+      "remote": "dist/assets/decor-bookmark-4b99385668.webp",
+      "hash": "4b993856684d163cef6ad2e46550ea3e36efcc4785579ed6315889c86a50919f",
+      "bytes": 8876
+    }
+  ]
+}

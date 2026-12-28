@@ -1,0 +1,205 @@
+/* 顶栏晾衣绳：9 枚手账贴纸 + 第 8 格芙芙笑脸切换 + 左右蝴蝶结与木夹 */
+html.fufu-native #top-bar,
+html.fufu-native #top-settings-holder {
+  background-color: var(--paper) !important;
+  background-image: var(--fufu-svg-line);
+  background-repeat: no-repeat;
+  background-position: center 4px;
+  background-size: calc(100% - 20px) 16px;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: var(--fufu-topbar-h) !important;
+  min-height: var(--fufu-topbar-h) !important;
+}
+
+html.fufu-native #top-settings-holder {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100% !important;
+  padding: 6px 14px 2px !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  overflow: visible !important;
+  z-index: 3000;
+}
+
+/* 左右晾衣绳蝴蝶结（装饰层不拦截点击） */
+html.fufu-native #top-settings-holder::before,
+html.fufu-native #top-settings-holder::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  width: 26px;
+  height: 22px;
+  background: asset[decor/bow] center/contain no-repeat;
+  pointer-events: none;
+  z-index: 2;
+  filter: var(--sticker-shadow);
+}
+
+html.fufu-native #top-settings-holder::before {
+  left: 2px;
+  transform: rotate(-10deg);
+}
+
+html.fufu-native #top-settings-holder::after {
+  right: 2px;
+  transform: scaleX(-1) rotate(-10deg);
+}
+
+html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #top-settings-holder::before,
+html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #top-settings-holder::after {
+  filter: sepia(0.35) brightness(0.76) var(--sticker-shadow);
+}
+
+html.fufu-native #top-settings-holder > .drawer {
+  flex: 1 1 0;
+  min-width: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 34px;
+  min-height: 44px;
+  padding: 6px 0 0;
+  margin: 0;
+  background: transparent !important;
+}
+
+/* 顶部小木夹与燕尾夹交替夹在绳上 */
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 15px;
+  transform: translateX(-50%);
+  background: asset[decor/peg] center/contain no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+
+html.fufu-native #top-settings-holder > .drawer:nth-child(even) > .drawer-toggle::before {
+  width: 11px;
+  height: 14px;
+  background-image: asset[decor/clip];
+}
+
+/* 9 枚贴纸图标：25px 显示 + 完整原生触控区 + 轻影 */
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon {
+  position: relative;
+  width: 100%;
+  min-width: 34px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  opacity: 1 !important;
+  color: var(--ink);
+  text-shadow: none !important;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 160ms ease;
+}
+
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(
+  #leftNavDrawerIcon,
+  #API-status-top,
+  .fa-font,
+  #WIDrawerIcon,
+  .fa-user-cog,
+  .fa-panorama,
+  .fa-cubes,
+  .fa-face-smile,
+  #rightNavDrawerIcon
+) {
+  background: var(--fufu-nav-icon) center 68%/26px 26px no-repeat !important;
+  filter: var(--sticker-shadow);
+}
+
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(
+  #leftNavDrawerIcon,
+  #API-status-top,
+  .fa-font,
+  #WIDrawerIcon,
+  .fa-user-cog,
+  .fa-panorama,
+  .fa-cubes,
+  .fa-face-smile,
+  #rightNavDrawerIcon
+)::before {
+  opacity: 0 !important;
+}
+
+/* 打开态微微抬起并加柔和光环 */
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.openIcon {
+  transform: translateY(-2px) scale(1.08);
+  filter: drop-shadow(0 0 4px var(--accent-soft)) var(--sticker-shadow);
+}
+
+/* 9 枚顶栏功能精确绑定（第 8 格用 face/idle ↔ face/smile，不与 nav/persona 混用） */
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #leftNavDrawerIcon {
+  --fufu-nav-icon: asset[nav/presets];
+}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #API-status-top {
+  --fufu-nav-icon: asset[nav/api];
+}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-font {
+  --fufu-nav-icon: asset[nav/format];
+}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #WIDrawerIcon {
+  --fufu-nav-icon: asset[nav/world];
+}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-user-cog {
+  --fufu-nav-icon: asset[nav/settings];
+}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-panorama {
+  --fufu-nav-icon: asset[nav/background];
+}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-cubes {
+  --fufu-nav-icon: asset[nav/extensions];
+}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-face-smile {
+  --fufu-nav-icon: asset[face/idle];
+  background-size: 28px 28px !important;
+}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-face-smile.openIcon,
+html.fufu-native #top-settings-holder > .drawer.fufu-face-open > .drawer-toggle > .drawer-icon.fa-face-smile {
+  --fufu-nav-icon: asset[face/smile];
+}
+html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #rightNavDrawerIcon {
+  --fufu-nav-icon: asset[nav/characters];
+}
+
+/* 未知第三方顶栏按钮保持原生可见 */
+html.fufu-native #top-settings-holder > :not(.drawer) {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--ink);
+}
+
+/* 适配主容器顶部留出晾衣绳高度 */
+html.fufu-native #sheld {
+  top: var(--fufu-topbar-h) !important;
+  height: calc(100dvh - var(--fufu-topbar-h)) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon {
+    transition: none;
+  }
+}

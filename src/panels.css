@@ -1,0 +1,121 @@
+/* 世界书、角色相册与其余抽屉面板 */
+
+/* ===== 世界书（条目为主 + 蓝绿猫耳语义灯 + Luker 批量便签） ===== */
+html.fufu-native #WorldInfo .world_entry {
+  background: var(--paper-alt) !important;
+  border: 1.25px dashed var(--line) !important;
+  border-radius: var(--fufu-radius-sm) !important;
+  margin-bottom: 6px !important;
+  padding: 6px 8px !important;
+  color: var(--ink) !important;
+}
+
+/* 蓝绿猫耳语义灯（独立语义色，状态同步于列表与展开详情） */
+html.fufu-native #WorldInfo .world_entry .killSwitch,
+html.fufu-native #WorldInfo .world_entry select[name="entryStateSelector"] {
+  border-radius: 999px !important;
+}
+
+html.fufu-native #WorldInfo .world_entry .entry_state_indicator,
+html.fufu-native #WorldInfo .world_entry .fufu-cat-lamp {
+  display: inline-block;
+  width: 26px;
+  height: 22px;
+  background: var(--fufu-svg-lamp-green) center/contain no-repeat;
+  vertical-align: middle;
+}
+
+html.fufu-native #WorldInfo .world_entry[data-fufu-lamp="constant"] .fufu-cat-lamp {
+  background-image: var(--fufu-svg-lamp-blue);
+}
+
+/* Luker 世界书批量操作：独立手账便签条（按宿主有无该节点自动呈现） */
+html.fufu-native #WorldInfo #world_info_manager {
+  background: var(--card-bg) !important;
+  border: 1.4px dashed var(--line-strong) !important;
+  border-radius: 14px !important;
+  padding: 8px 10px !important;
+  margin: 8px 0 !important;
+}
+
+/* 世界书选书工具栏自然换行 */
+html.fufu-native #WorldInfo .world_info_controls,
+html.fufu-native #WorldInfo #wiTopBlock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+/* ===== 角色相册与详情（拍立得相册 + 选中卡抬起与爪印书签） ===== */
+html.fufu-native #rm_print_characters_block .character_select {
+  position: relative;
+  background: var(--paper-alt) !important;
+  border: 1.4px solid var(--line-strong) !important;
+  border-radius: 14px !important;
+  padding: 6px !important;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-soft) !important;
+  color: var(--ink) !important;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+html.fufu-native #rm_print_characters_block .character_select.is_selected,
+html.fufu-native #rm_print_characters_block .character_select.active {
+  border-color: var(--accent) !important;
+  background: var(--card-bg) !important;
+  transform: translateY(-2px);
+}
+
+/* 选中卡叠格纹纸底边与爪印书签 */
+html.fufu-native #rm_print_characters_block .character_select.is_selected::after,
+html.fufu-native #rm_print_characters_block .character_select.active::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 10px;
+  width: 18px;
+  height: 30px;
+  background: asset[decor/bookmark] center/contain no-repeat;
+  pointer-events: none;
+}
+
+html.fufu-native #rm_print_characters_block .character_select .avatar img {
+  border-radius: 9px !important;
+  object-fit: cover;
+}
+
+html.fufu-native #rm_print_characters_block .character_select .ch_name {
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+/* 角色详情页延用相同相框感 */
+html.fufu-native #form_create .avatar img {
+  border-radius: 14px !important;
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+/* 其余面板分组块统一柔和便签分隔 */
+html.fufu-native :is(#rm_api_block, #AdvancedFormatting, #user-settings-block, #Backgrounds, #PersonaManagement) .inline-drawer-toggle {
+  background: var(--card-bg) !important;
+  border: 1.2px dashed var(--line) !important;
+  border-radius: var(--fufu-radius-sm) !important;
+  color: var(--ink) !important;
+  padding: 6px 10px !important;
+}
+
+/* 扩展面板只做外层轻修饰，内部陌生插件内容留给原生与插件自己 */
+html.fufu-native #rm_extensions_block > .extensions_block > .inline-drawer-toggle {
+  background: var(--card-bg) !important;
+  border: 1.2px dashed var(--line) !important;
+  border-radius: var(--fufu-radius-sm) !important;
+  color: var(--ink) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.fufu-native #rm_print_characters_block .character_select {
+    transition: none;
+  }
+}
