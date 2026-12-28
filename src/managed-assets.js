@@ -1,16 +1,17 @@
-// 芙芙的手账 · 小魔棒控制面板、GitHub 测试版托管素材与在线更新检查
+// 芙芙的手账 · 小魔棒控制面板、GitHub 测试版托管素材与一键原位热更新
 (() => {
   const config = /*fufu-config*/null;
   const host = window.parent;
   const doc = host.document;
   const context = host.SillyTavern?.getContext?.();
   const title = config.title || '芙芙的手账';
+  const REPO_SLUG = config.repo || 'shushu-996/FufuJournal';
   const STORE_KEY = 'fufu-journal.prefs.v1';
   const ENABLE_KEY = 'fufu-journal.enabled.v1';
   const CDN_BASES = config.sources || [
-    'https://testingcf.jsdelivr.net/gh/shushu-996/FufuJournal@beta/',
-    'https://cdn.jsdelivr.net/gh/shushu-996/FufuJournal@beta/',
-    'https://raw.githubusercontent.com/shushu-996/FufuJournal/beta/',
+    `https://testingcf.jsdelivr.net/gh/${REPO_SLUG}@beta/`,
+    `https://cdn.jsdelivr.net/gh/${REPO_SLUG}@beta/`,
+    `https://raw.githubusercontent.com/${REPO_SLUG}/beta/`,
   ];
 
   const defaultPrefs = {
@@ -44,6 +45,32 @@
   function notice(level, text) {
     if (host.toastr && typeof host.toastr[level] === 'function') host.toastr[level](text, title);
     else statusEl.textContent = text;
+  }
+
+  // 解析并比较版本号（支持 0.1.0-beta.3 与 0.1.0）
+  function parseVer(v) {
+    const m = String(v || '').trim().match(/^(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/);
+    if (!m) return null;
+    return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? Infinity : Number(m[4])];
+  }
+
+  function isNewerVersion(candidate, current) {
+    const a = parseVer(candidate);
+    const b = parseVer(current);
+    if (!a || !b) return candidate && candidate !== current;
+    for (let i = 0; i < 4; i++) {
+      if (a[i] !== b[i]) return a[i] > b[i];
+    }
+    return false;
+  }
+
+  function basesForRef(ref) {
+    if (!ref) return CDN_BASES;
+    return [
+      `https://testingcf.jsdelivr.net/gh/${REPO_SLUG}@${ref}/`,
+      `https://cdn.jsdelivr.net/gh/${REPO_SLUG}@${ref}/`,
+      `https://raw.githubusercontent.com/${REPO_SLUG}/${ref}/`,
+    ];
   }
 
   // 注入控制面板样式
@@ -140,6 +167,7 @@
   let working = false;
   let disposed = false;
   let installedCount = 0;
+  let pendingUpdate = null; // { manifest, ref }
   const totalFiles = Array.isArray(config.files) ? config.files.length : 0;
 
   let enabledPref = null;
@@ -169,6 +197,14 @@
     const prev = themeRun;
     themeRun = null;
     prev?.abort();
+  }
+
+  function canSelfUpdate() {
+    return (
+      typeof getScriptId === 'function' &&
+      typeof getScriptTrees === 'function' &&
+      typeof updateScriptTreesWith === 'function'
+    );
   }
 
   function paintUI() {
@@ -207,9 +243,15 @@
       }
     }
     btnUpdate.disabled = working;
+    if (pendingUpdate) {
+      btnUpdate.classList.add('primary');
+      btnUpdate.textContent = `立即更新至 v${pendingUpdate.manifest.version}`;
+    } else {
+      btnUpdate.classList.remove('primary');
+      btnUpdate.textContent = '检查测试版更新';
+    }
   }
 
-  // 按钮事件绑定
   dialog.querySelector('.fufu-close').onclick = () => dialog.close();
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
@@ -263,7 +305,6 @@
   };
   doc.addEventListener('fufu-avatar-pos-save', posListener);
 
-  // ST 托管素材接口（仅托管安装版使用）
   async function stApi(action, payload) {
     const headers = {
       ...(context?.getRequestHeaders ? context.getRequestHeaders() : {}),
@@ -278,18 +319,18 @@
     return res;
   }
 
-  async function listInstalled() {
-    if (!config.managed) return new Set();
+  async function listInstalled(folder = config.folder) {
+    if (!folder) return new Set();
     try {
-      const res = await stApi('list', { folder: config.folder });
+      const res = await stApi('list', { folder });
       const arr = await res.json();
-      const set = new Set(
-        (Array.isArray(arr) ? arr : []).map((x) => String(x).split('/').pop())
-      );
-      installedCount = config.files.filter((f) => set.has(f.local)).length;
+      const set = new Set((Array.isArray(arr) ? arr : []).map((x) => String(x).split('/').pop()));
+      if (folder === config.folder && Array.isArray(config.files)) {
+        installedCount = config.files.filter((f) => set.has(f.local)).length;
+      }
       return set;
     } catch {
-      installedCount = 0;
+      if (folder === config.folder) installedCount = 0;
       return new Set();
     }
   }
@@ -302,18 +343,43 @@
       .join('');
   }
 
-  async function fetchFromMirrors(relPath) {
+  async function fetchFromMirrors(relPath, bases = CDN_BASES) {
     let lastErr = null;
-    for (const base of CDN_BASES) {
+    for (const base of bases) {
       try {
-        const res = await host.fetch(base + relPath, { cache: 'no-cache' });
+        const res = await host.fetch(base + relPath, {
+          cache: 'no-store',
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+          signal: AbortSignal.timeout(relPath.endsWith('.json') ? 7000 : 12000),
+        });
         if (res.ok) return res;
-        lastErr = new Error(`${base}${relPath} -> ${res.status}`);
+        lastErr = new Error(`${base}${relPath} -> HTTP ${res.status}`);
       } catch (err) {
         lastErr = err;
       }
     }
-    throw lastErr || new Error('全部源均不可达');
+    throw lastErr || new Error('全部下载源均不可达');
+  }
+
+  async function uploadAsset(file, folder, bases) {
+    const res = await fetchFromMirrors(file.remote, bases);
+    const blob = await res.blob();
+    const buf = await blob.arrayBuffer();
+    const hex = await sha256Hex(buf);
+    if (hex && hex !== file.hash) throw new Error('素材校验失败：' + file.local);
+    const b64 = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',', 2)[1]);
+      r.onerror = () => reject(new Error('读取失败'));
+      r.readAsDataURL(blob);
+    });
+    await stApi('upload', {
+      image: b64,
+      format: 'webp',
+      filename: file.local,
+      ch_name: folder,
+    });
   }
 
   async function downloadManagedAssets() {
@@ -330,27 +396,10 @@
         }
         return;
       }
-      for (let i = 0; i < missing.length; i++) {
+      for (const file of missing) {
         if (disposed) return;
-        const file = missing[i];
-        statusEl.textContent = `正在从 GitHub 下载素材 (${installedCount + 1}/${totalFiles})：${file.local}`;
-        const res = await fetchFromMirrors(file.remote);
-        const blob = await res.blob();
-        const buf = await blob.arrayBuffer();
-        const hex = await sha256Hex(buf);
-        if (hex && hex !== file.hash) throw new Error('素材校验失败：' + file.local);
-        const b64 = await new Promise((resolve, reject) => {
-          const r = new FileReader();
-          r.onload = () => resolve(String(r.result).split(',', 2)[1]);
-          r.onerror = () => reject(new Error('读取失败'));
-          r.readAsDataURL(blob);
-        });
-        await stApi('upload', {
-          image: b64,
-          format: 'webp',
-          filename: file.local,
-          ch_name: config.folder,
-        });
+        statusEl.textContent = `正在下载素材 (${installedCount + 1}/${totalFiles})：${file.local}`;
+        await uploadAsset(file, config.folder, CDN_BASES);
         installedCount++;
         paintUI();
       }
@@ -392,29 +441,144 @@
     }
   }
 
+  // 并发竞速检查最新版（优先查 GitHub beta 最新 commit SHA 绕开 jsDelivr 分支缓存！）
+  async function findLatestBeta() {
+    const probes = [];
+    probes.push(
+      (async () => {
+        const res = await host.fetch(`https://api.github.com/repos/${REPO_SLUG}/branches/beta`, {
+          cache: 'no-store',
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+          signal: AbortSignal.timeout(5500),
+        });
+        if (!res.ok) throw new Error('GitHub API ' + res.status);
+        const branch = await res.json();
+        const sha = branch?.commit?.sha;
+        if (!sha || !/^[a-f0-9]{40}$/.test(sha)) throw new Error('无效 SHA');
+        const mRes = await fetchFromMirrors('dist/latest.json', basesForRef(sha));
+        return { manifest: await mRes.json(), ref: sha };
+      })()
+    );
+    for (const base of CDN_BASES) {
+      probes.push(
+        (async () => {
+          const res = await host.fetch(base + 'dist/latest.json', {
+            cache: 'no-store',
+            credentials: 'omit',
+            referrerPolicy: 'no-referrer',
+            signal: AbortSignal.timeout(6000),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return { manifest: await res.json(), ref: 'beta' };
+        })()
+      );
+    }
+    const settled = await Promise.allSettled(probes);
+    let best = null;
+    for (const r of settled) {
+      if (r.status !== 'fulfilled' || !r.value?.manifest?.version) continue;
+      if (!best || isNewerVersion(r.value.manifest.version, best.manifest.version)) {
+        best = r.value;
+      } else if (r.value.manifest.version === best.manifest.version && r.value.ref !== 'beta') {
+        best = r.value; // 优先保留不可变 SHA 引用
+      }
+    }
+    if (!best) throw new Error('所有更新源均未响应，请检查网络后重试');
+    return best;
+  }
+
   async function checkBetaUpdate() {
     working = true;
-    statusEl.textContent = '正在检查 GitHub 测试版 (shushu-996/FufuJournal@beta)...';
+    pendingUpdate = null;
+    statusEl.textContent = `正在并发检查 ${REPO_SLUG}@beta 最新版本…`;
     paintUI();
     try {
-      const res = await fetchFromMirrors('dist/latest.json');
-      const latest = await res.json();
-      if (latest.version === config.version) {
+      const latest = await findLatestBeta();
+      if (!isNewerVersion(latest.manifest.version, config.version)) {
         statusEl.textContent = `当前已是最新测试版 v${config.version}。`;
+        return;
+      }
+      pendingUpdate = latest;
+      if (canSelfUpdate()) {
+        statusEl.textContent = `发现新测试版 v${latest.manifest.version}（当前 v${config.version}）：${latest.manifest.notes || ''} 点击下方按钮即可自动补齐素材并原地更新！`;
       } else {
         statusEl.innerHTML = '';
         const txt = doc.createElement('span');
-        txt.textContent = `发现新测试版 v${latest.version}（当前 v${config.version}）：${latest.notes || '更新细节见仓库'} `;
+        txt.textContent = `发现新测试版 v${latest.manifest.version}：${latest.manifest.notes || ''} `;
         const link = doc.createElement('a');
-        link.href = 'https://github.com/shushu-996/FufuJournal/blob/beta/dist/FufuJournal-beta.json';
+        link.href = `https://github.com/${REPO_SLUG}/blob/beta/dist/FufuJournal-beta.json`;
         link.target = '_blank';
         link.rel = 'noopener';
-        link.textContent = '前往 GitHub 获取';
+        link.textContent = '前往 GitHub 下载';
         link.style.color = 'var(--fufu-sheet-accent, #bd405e)';
         statusEl.append(txt, link);
       }
     } catch (err) {
       statusEl.textContent = '检查更新失败：' + err.message;
+    } finally {
+      working = false;
+      paintUI();
+    }
+  }
+
+  async function commitBetaUpdate() {
+    if (!pendingUpdate) return;
+    if (!canSelfUpdate()) {
+      host.open(`https://github.com/${REPO_SLUG}/blob/beta/dist/FufuJournal-beta.json`, '_blank', 'noopener');
+      return;
+    }
+    const { manifest, ref } = pendingUpdate;
+    const bases = basesForRef(ref);
+    working = true;
+    paintUI();
+    try {
+      statusEl.textContent = `正在拉取 v${manifest.version} 脚本包…`;
+      const res = await fetchFromMirrors(manifest.scriptFile || 'dist/FufuJournal-beta.json', bases);
+      const rawText = await res.text();
+      const hex = await sha256Hex(new TextEncoder().encode(rawText));
+      if (hex && manifest.scriptSha256 && hex !== manifest.scriptSha256) {
+        throw new Error('新版本脚本 SHA-256 校验不一致，已取消替换');
+      }
+      const nextScript = JSON.parse(rawText);
+      if (!nextScript?.content) throw new Error('更新包内容格式异常');
+
+      // 托管模式下自动补齐新增素材（如 decor-lace）
+      if (config.managed && Array.isArray(manifest.files) && manifest.files.length) {
+        const folder = manifest.folder || config.folder;
+        const existing = await listInstalled(folder);
+        const missing = manifest.files.filter((f) => !existing.has(f.local));
+        for (let i = 0; i < missing.length; i++) {
+          if (disposed) return;
+          statusEl.textContent = `正在补齐新增素材 (${i + 1}/${missing.length})：${missing[i].local}`;
+          await uploadAsset(missing[i], folder, bases);
+        }
+      }
+
+      const globalLib = { type: 'global' };
+      const ownId = getScriptId();
+      const findSelf = (trees) =>
+        trees
+          .flatMap((n) => (n.type === 'folder' ? n.scripts : [n]))
+          .filter((n) => n.id === ownId);
+      const matches = findSelf(getScriptTrees(globalLib));
+      if (matches.length !== 1) throw new Error('无法唯一定位当前全局脚本，请手动导入新版 JSON');
+
+      updateScriptTreesWith((trees) => {
+        const self = findSelf(trees)[0];
+        if (!self) throw new Error('脚本定位丢失');
+        self.content = nextScript.content;
+        if (nextScript.name) self.name = nextScript.name;
+        if (nextScript.info) self.info = nextScript.info;
+        return trees;
+      }, globalLib);
+
+      pendingUpdate = null;
+      dialog.close();
+      notice('success', `已自动更新至 芙芙的手账 v${manifest.version}`);
+    } catch (err) {
+      statusEl.textContent = '更新失败：' + err.message;
+      notice('error', '自动更新失败：' + err.message);
     } finally {
       working = false;
       paintUI();
@@ -428,7 +592,9 @@
     if (!working) void deleteManagedAssets();
   };
   btnUpdate.onclick = () => {
-    if (!working) void checkBetaUpdate();
+    if (working) return;
+    if (pendingUpdate) void commitBetaUpdate();
+    else void checkBetaUpdate();
   };
 
   entry.onclick = () => {
@@ -437,7 +603,6 @@
   };
   if (menu) menu.append(entry);
 
-  // 初始化启动逻辑
   (async () => {
     if (config.managed) {
       await listInstalled();
@@ -455,7 +620,6 @@
     paintUI();
   })();
 
-  // 脚本停用或重载时完整清理
   window.addEventListener(
     'pagehide',
     () => {

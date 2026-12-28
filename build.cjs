@@ -274,6 +274,7 @@ const trialScript = {
     '本地双端试读版（无需联网下载素材）。启用后打开输入框左侧小魔棒「芙芙的手账」切换四套配色、欢迎页插画与双侧独立头像。停用后无痕恢复原主题及自定义 CSS。',
   content: buildScriptContent(inlineCss, {
     title: '芙芙的手账',
+    repo: REPO_SLUG,
     version: VERSION,
     channel: 'beta',
     managed: false,
@@ -294,6 +295,7 @@ const managedScript = {
     'GitHub 测试版（shushu-996/FufuJournal@beta）。导入酒馆助手全局脚本库后，点击输入框左侧小魔棒「芙芙的手账」一键下载素材并启用，支持四套配色、双侧大/小头像与在线检查测试版更新。',
   content: buildScriptContent(managedCss, {
     title: '芙芙的手账',
+    repo: REPO_SLUG,
     version: VERSION,
     channel: 'beta',
     managed: true,

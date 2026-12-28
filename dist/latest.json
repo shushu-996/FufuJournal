@@ -2,11 +2,11 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.2",
-  "notes": "首个原生双端测试版：顶栏晾衣绳与第8格芙芙微笑切换、四套手账配色、双方独立大小头像与拖动裁切、输入框4枚矢量图标与5态趴趴猫、提示词纽扣开关与欢迎页/世界书/角色相册基础适配。",
-  "updatedAt": "2026-12-28T03:54:19.191Z",
+  "version": "0.1.0-beta.3",
+  "notes": "修复顶栏晾衣绳遮挡、1:1重构欢迎页手账封面与拍立得蕾丝口袋，新增一键原位热更新（自动绕开CDN分支缓存并补齐新素材）。",
+  "updatedAt": "2026-12-28T04:09:22.427Z",
   "scriptFile": "dist/FufuJournal-beta.json",
-  "scriptSha256": "3dadc8814350277acf403d78d27830d5bda3c168c237129daf94a586e837ed0b",
+  "scriptSha256": "7d5e6074332a23467e2c8f2ad68a0b1391ffe244baf7222462901ac2ee1b4703",
   "folder": "fufu-journal-v1",
   "files": [
     {
