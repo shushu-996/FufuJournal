@@ -14,7 +14,7 @@ function startFufuTheme(themeSignal, initialPrefs) {
   }
 
   const THEME_META = {
-    sakura: '#fff4f5',
+    sakura: '#fff3f4',
     cocoa: '#1c1917',
     midnight: '#141b29',
     sea: '#f2f8ff',
@@ -98,12 +98,25 @@ function startFufuTheme(themeSignal, initialPrefs) {
   if (personaIcon) faceObs.observe(personaIcon, { attributes: true, attributeFilter: ['class'] });
   if (personaContent) faceObs.observe(personaContent, { attributes: true, attributeFilter: ['class'] });
 
-  // 2. 输入框 5 态趴趴猫（shortcat/typing/wait/happy/fail，一次一只，聊天页显示）
+  // 2. 输入框 5 态趴趴猫 + 清爽占位提示（卸载时原样恢复原生 placeholder）
   const sendForm = D.getElementById('send_form');
   const textarea = D.getElementById('send_textarea');
+  const origPlaceholder = textarea ? textarea.placeholder : '';
+  const connectedText = textarea ? textarea.getAttribute('connected_text') : null;
   let catEl = null;
   let catTimer = 0;
   let generating = false;
+
+  function syncPlaceholder() {
+    if (!textarea) return;
+    const cur = textarea.placeholder;
+    if (cur === connectedText || /输入想发送的消息|Type a message/i.test(cur)) {
+      textarea.placeholder = '写点什么…';
+    }
+  }
+  syncPlaceholder();
+  const phObs = new W.MutationObserver(syncPlaceholder);
+  if (textarea) phObs.observe(textarea, { attributes: true, attributeFilter: ['placeholder'] });
 
   function setCatState(state, revertMs) {
     if (!catEl) return;
@@ -212,13 +225,43 @@ function startFufuTheme(themeSignal, initialPrefs) {
     }
   });
 
-  // 4. 欢迎页手账封面增强（严格复用原生事件：点击拍立得直接续聊、临时聊天/选角色/API/角色管理/扩展全走原生入口）
+  // 4. 欢迎页手账封面增强（纤细线稿 SVG 图标 + 真实素材布贴与燕尾搭扣）
   const SPRIG_SVG =
     '<svg viewBox="0 0 28 14" fill="none" aria-hidden="true">' +
-    '<path d="M2 10 Q14 9 25 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>' +
-    '<ellipse cx="10" cy="6.2" rx="3.2" ry="1.6" transform="rotate(-22 10 6.2)" fill="currentColor" opacity=".72"/>' +
-    '<ellipse cx="17.5" cy="4.4" rx="3" ry="1.5" transform="rotate(-26 17.5 4.4)" fill="currentColor" opacity=".72"/>' +
-    '<ellipse cx="15.5" cy="9.8" rx="2.8" ry="1.4" transform="rotate(18 15.5 9.8)" fill="currentColor" opacity=".62"/>' +
+    '<path d="M2 10 Q14 9 25 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".72"/>' +
+    '<ellipse cx="10" cy="6.2" rx="3.1" ry="1.5" transform="rotate(-22 10 6.2)" fill="currentColor" opacity=".68"/>' +
+    '<ellipse cx="17.5" cy="4.4" rx="2.9" ry="1.4" transform="rotate(-26 17.5 4.4)" fill="currentColor" opacity=".68"/>' +
+    '<ellipse cx="15.5" cy="9.8" rx="2.6" ry="1.3" transform="rotate(18 15.5 9.8)" fill="currentColor" opacity=".58"/>' +
+    '</svg>';
+
+  const ICON_CHAT =
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M10 3.2c-4.1 0-7.2 2.7-7.2 6.2 0 1.6.7 3 1.9 4.1L3.7 16.8l3.5-1.1c.9.3 1.8.5 2.8.5 4.1 0 7.2-2.7 7.2-6.2S14.1 3.2 10 3.2Z"/>' +
+    '<circle cx="7.4" cy="9.4" r=".7" fill="currentColor"/><circle cx="10" cy="9.4" r=".7" fill="currentColor"/><circle cx="12.6" cy="9.4" r=".7" fill="currentColor"/>' +
+    '</svg>';
+
+  const ICON_FRAME =
+    '<svg viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<rect x="2" y="2" width="18" height="14" rx="2.5"/>' +
+    '<circle cx="7.2" cy="6.8" r="1.4"/>' +
+    '<path d="M3.5 14l4.8-4.6 3.2 3 2.7-2.6 4.3 4.2"/>' +
+    '</svg>';
+
+  const ICON_PLUG =
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M7.5 3.2v3.6M12.5 3.2v3.6M5.5 6.8h9v2.7a4.5 4.5 0 0 1-9 0V6.8ZM10 14v3.2"/>' +
+    '</svg>';
+
+  const ICON_CARD =
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<rect x="2.4" y="4" width="15.2" height="12" rx="2.2"/>' +
+    '<circle cx="7.2" cy="9" r="1.6"/><path d="M5 13.4c.5-1.2 1.3-1.8 2.2-1.8s1.7.6 2.2 1.8M11.6 8.4h3.6M11.6 11.4h3.6"/>' +
+    '</svg>';
+
+  const ICON_CUBES =
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M10 3l4.2 2.2v4.3L10 11.7 5.8 9.5V5.2L10 3Z"/>' +
+    '<path d="M5.8 9.5L2.6 11.2v4.1l3.6 1.9 3.8-2M14.2 9.5l3.2 1.7v4.1l-3.6 1.9-3.8-2V11.7"/>' +
     '</svg>';
 
   function syncWelcomeState() {
@@ -227,7 +270,6 @@ function startFufuTheme(themeSignal, initialPrefs) {
     root.classList.toggle('fufu-welcome-open', isVisible);
     if (!wp) return;
 
-    // 4a. 顶部睡书芙芙贴纸 + 书法标题 + 弯弧小雏菊
     const headerTitle = wp.querySelector(':scope > .welcomeHeaderTitle');
     if (headerTitle && !headerTitle.querySelector('#fufu-welcome-hero')) {
       const hero = D.createElement('div');
@@ -235,20 +277,19 @@ function startFufuTheme(themeSignal, initialPrefs) {
       hero.setAttribute('aria-hidden', 'true');
       hero.innerHTML =
         '<div class="fufu-hero-art">' +
-        '<svg class="fufu-hero-sparkles" viewBox="0 0 220 156" fill="none">' +
-        '<path d="M24 58a10 10 0 1 0 11 14 8 8 0 1 1-11-14Z" fill="#ffd978" stroke="#c88c34" stroke-width="1.4"/>' +
-        '<path d="M18 88c1-4 1.5-4.5 5-5-3.5-.5-4-1-5-5-1 4-1.5 4.5-5 5 3.5.5 4 1 5 5Z" fill="#ffd978" stroke="#c88c34" stroke-width="1"/>' +
-        '<path d="M202 52c1-4 1.5-4.5 5-5-3.5-.5-4-1-5-5-1 4-1.5 4.5-5 5 3.5.5 4 1 5 5Z" fill="#ffd978" stroke="#c88c34" stroke-width="1"/>' +
+        '<svg class="fufu-hero-sparkles" viewBox="0 0 220 178" fill="none">' +
+        '<path d="M16 68a10 10 0 1 0 11 14 8 8 0 1 1-11-14Z" fill="#ffd978" stroke="#c88c34" stroke-width="1.4"/>' +
+        '<path d="M12 100c1-4 1.5-4.5 5-5-3.5-.5-4-1-5-5-1 4-1.5 4.5-5 5 3.5.5 4 1 5 5Z" fill="#ffd978" stroke="#c88c34" stroke-width="1"/>' +
+        '<path d="M206 58c1-4 1.5-4.5 5-5-3.5-.5-4-1-5-5-1 4-1.5 4.5-5 5 3.5.5 4 1 5 5Z" fill="#ffd978" stroke="#c88c34" stroke-width="1"/>' +
         '</svg></div>' +
         '<div class="fufu-hero-title">芙芙的手账</div>' +
         '<div class="fufu-title-flourish">' +
         '<svg viewBox="0 0 240 24" fill="none">' +
-        '<path d="M12 10 C30 22, 82 14, 120 12 C158 14, 210 22, 228 10" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>' +
+        '<path d="M10 10 C30 22, 82 14, 120 12 C158 14, 210 22, 230 10" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" opacity=".72"/>' +
         '</svg></div>';
       headerTitle.prepend(hero);
     }
 
-    // 4b. 右侧「全部记录 ›」按钮（控制展开全部原生最近聊天）
     const shortcuts = wp.querySelector(':scope > .welcomeHeader > .welcomeShortcuts');
     if (shortcuts && !shortcuts.querySelector('#fufu-all-chats-btn')) {
       const allBtn = D.createElement('button');
@@ -270,7 +311,6 @@ function startFufuTheme(themeSignal, initialPrefs) {
       shortcuts.append(allBtn);
     }
 
-    // 4c. 下方弧形蕾丝口袋（临时聊天 + 燕尾布搭扣「选角色 ›」+ 3 枚原生快捷抽屉入口）
     if (!wp.querySelector('#fufu-welcome-pocket')) {
       const pocket = D.createElement('div');
       pocket.id = 'fufu-welcome-pocket';
@@ -285,13 +325,13 @@ function startFufuTheme(themeSignal, initialPrefs) {
         SPRIG_SVG +
         '</span></div>' +
         '<div class="fufu-pocket-main">' +
-        '<button type="button" class="fufu-pill-btn fufu-temp-btn" data-fufu-action="temp"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span>临时聊天</span></button>' +
-        '<button type="button" id="fufu-welcome-clasp" data-fufu-action="chars"><i class="fa-regular fa-image" aria-hidden="true"></i><span>选角色 ›</span></button>' +
+        '<button type="button" class="fufu-pill-btn fufu-temp-btn" data-fufu-action="temp">' + ICON_CHAT + '<span>临时聊天</span></button>' +
+        '<button type="button" id="fufu-welcome-clasp" data-fufu-action="chars">' + ICON_FRAME + '<span>选角色 ›</span></button>' +
         '</div>' +
         '<div class="fufu-pocket-shortcuts">' +
-        '<button type="button" class="fufu-pill-btn" data-fufu-action="api"><i class="fa-solid fa-plug" aria-hidden="true"></i><span>API 连接</span></button>' +
-        '<button type="button" class="fufu-pill-btn" data-fufu-action="chars"><i class="fa-regular fa-address-card" aria-hidden="true"></i><span>角色管理</span></button>' +
-        '<button type="button" class="fufu-pill-btn" data-fufu-action="ext"><i class="fa-solid fa-cubes" aria-hidden="true"></i><span>扩展</span></button>' +
+        '<button type="button" class="fufu-pill-btn" data-fufu-action="api">' + ICON_PLUG + '<span>API 连接</span></button>' +
+        '<button type="button" class="fufu-pill-btn" data-fufu-action="chars">' + ICON_CARD + '<span>角色管理</span></button>' +
+        '<button type="button" class="fufu-pill-btn" data-fufu-action="ext">' + ICON_CUBES + '<span>扩展</span></button>' +
         '</div>';
 
       pocket.addEventListener(
@@ -315,15 +355,14 @@ function startFufuTheme(themeSignal, initialPrefs) {
   const chatObs = new W.MutationObserver(() => syncWelcomeState());
   if (chat) chatObs.observe(chat, { childList: true });
 
-  // 5. 世界书猫耳灯状态同步（只读原生状态，不改宿主数据）
+  // 5. 世界书猫耳灯状态同步
   const wiList = D.getElementById('world_popup_entries_list');
   function syncWorldLamps() {
     if (!wiList) return;
     for (const entry of wiList.querySelectorAll('.world_entry')) {
       const sel = entry.querySelector('select[name="entryStateSelector"]');
       if (!sel) continue;
-      const val = String(sel.value || '');
-      entry.dataset.fufuLamp = val === 'constant' ? 'constant' : 'selective';
+      entry.dataset.fufuLamp = String(sel.value || '') === 'constant' ? 'constant' : 'selective';
     }
   }
   const wiObs = new W.MutationObserver(syncWorldLamps);
@@ -339,8 +378,12 @@ function startFufuTheme(themeSignal, initialPrefs) {
     () => {
       W.clearTimeout(catTimer);
       faceObs.disconnect();
+      phObs.disconnect();
       chatObs.disconnect();
       wiObs.disconnect();
+      if (textarea && textarea.placeholder === '写点什么…') {
+        textarea.placeholder = origPlaceholder || connectedText || '';
+      }
       catEl?.remove();
       D.getElementById('fufu-welcome-hero')?.remove();
       D.getElementById('fufu-all-chats-btn')?.remove();

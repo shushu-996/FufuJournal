@@ -1,4 +1,4 @@
-/* 顶栏晾衣绳：彻底修复 #top-bar z-index 遮挡，还原 9 枚贴纸 + 左右蝴蝶结 + 木夹/燕尾夹 */
+/* 顶栏晾衣绳：饱和度与尺寸 1:1 贴合设计图（9 枚高清大贴纸 + 立体蝴蝶结 + 木夹精准卡绳） */
 html.fufu-native #top-bar {
   background-color: var(--paper) !important;
   background-image: none !important;
@@ -18,13 +18,13 @@ html.fufu-native #top-settings-holder {
   width: 100% !important;
   height: var(--fufu-topbar-h) !important;
   min-height: var(--fufu-topbar-h) !important;
-  padding: 4px 16px 2px !important;
+  padding: 2px 18px 2px !important;
   margin: 0 !important;
   background-color: var(--paper) !important;
   background-image: var(--fufu-svg-line) !important;
   background-repeat: no-repeat !important;
   background-position: center 4px !important;
-  background-size: calc(100% - 16px) 16px !important;
+  background-size: calc(100% - 26px) 16px !important;
   border: 0 !important;
   box-shadow: none !important;
   display: flex !important;
@@ -34,33 +34,33 @@ html.fufu-native #top-settings-holder {
   z-index: 3006 !important;
 }
 
-/* 左右晾衣绳蝴蝶结（纯装饰不拦截点击） */
+/* 左右晾衣绳大蝴蝶结（立体饱满分明） */
 html.fufu-native #top-settings-holder::before,
 html.fufu-native #top-settings-holder::after {
   content: "";
   position: absolute;
   top: 0;
-  width: 28px;
-  height: 22px;
+  width: 34px;
+  height: 27px;
   background: asset[decor/bow] center/contain no-repeat;
   pointer-events: none;
-  z-index: 5;
+  z-index: 6;
   filter: var(--sticker-shadow);
 }
 
 html.fufu-native #top-settings-holder::before {
-  left: 1px;
-  transform: rotate(-12deg);
+  left: 0;
+  transform: rotate(-10deg);
 }
 
 html.fufu-native #top-settings-holder::after {
-  right: 1px;
-  transform: scaleX(-1) rotate(-12deg);
+  right: 0;
+  transform: scaleX(-1) rotate(-10deg);
 }
 
 html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #top-settings-holder::before,
 html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #top-settings-holder::after {
-  filter: sepia(0.32) saturate(0.75) brightness(0.76) var(--sticker-shadow);
+  filter: sepia(0.32) saturate(0.75) brightness(0.78) var(--sticker-shadow);
 }
 
 html.fufu-native[data-fufu-theme="sea"] #top-settings-holder::before,
@@ -84,41 +84,42 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle {
   align-items: flex-end !important;
   justify-content: center !important;
   width: 100%;
-  min-width: 32px;
-  height: 44px;
-  padding: 0 0 1px !important;
+  min-width: 34px;
+  height: 48px;
+  padding: 0 !important;
   margin: 0 !important;
   background: transparent !important;
 }
 
-/* 顶部小木夹与燕尾夹交替夹在晾衣绳上 */
+/* 顶部小木夹与燕尾夹精准卡在绳子与贴纸上沿 */
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle::before {
   content: "";
   position: absolute;
-  top: 1px;
+  top: 0;
   left: 50%;
-  width: 10px;
-  height: 15px;
+  width: 11px;
+  height: 18px;
   transform: translateX(-50%);
   background: asset[decor/peg] center/contain no-repeat;
   pointer-events: none;
-  z-index: 4;
+  z-index: 5;
 }
 
 html.fufu-native #top-settings-holder > .drawer:nth-child(2) > .drawer-toggle::before,
 html.fufu-native #top-settings-holder > .drawer:nth-child(6) > .drawer-toggle::before,
 html.fufu-native #top-settings-holder > .drawer:nth-child(8) > .drawer-toggle::before {
-  width: 11px;
-  height: 14px;
+  top: 1px;
+  width: 12px;
+  height: 17px;
   background-image: asset[decor/clip];
 }
 
-/* 9 枚贴纸图标：26px 清晰显示 + 完整原生触控区 + 贴纸白边轻影 */
+/* 9 枚贴纸图标：32px 饱满尺寸（第 8 格芙芙 35px）+ 暖白描边轻影 */
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon {
   position: relative;
   width: 100% !important;
-  min-width: 32px !important;
-  height: 36px !important;
+  min-width: 34px !important;
+  height: 40px !important;
   margin: 0 !important;
   padding: 0 !important;
   opacity: 1 !important;
@@ -142,8 +143,8 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:
   .fa-face-smile,
   #rightNavDrawerIcon
 ) {
-  background: var(--fufu-nav-icon) center 76%/26px 26px no-repeat !important;
-  filter: drop-shadow(0 0 1px rgba(255, 250, 248, 0.85)) var(--sticker-shadow);
+  background: var(--fufu-nav-icon) center 88%/32px 32px no-repeat !important;
+  filter: drop-shadow(0 0 1.2px rgba(255, 250, 248, 0.92)) var(--sticker-shadow);
 }
 
 html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(
@@ -157,7 +158,7 @@ html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #to
   .fa-face-smile,
   #rightNavDrawerIcon
 ) {
-  filter: drop-shadow(0 0 1px rgba(240, 218, 185, 0.35)) var(--sticker-shadow);
+  filter: drop-shadow(0 0 1px rgba(242, 222, 192, 0.42)) var(--sticker-shadow);
 }
 
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:is(
@@ -174,12 +175,11 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon:
   opacity: 0 !important;
 }
 
-/* 打开态微微抬起 */
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.openIcon {
-  transform: translateY(-2px) scale(1.1);
+  transform: translateY(-2px) scale(1.08);
 }
 
-/* 9 枚顶栏功能精确绑定（第 8 格用 face/idle ↔ face/smile，不与 nav/persona 混用） */
+/* 9 枚顶栏功能精确绑定（第 8 格用 face/idle ↔ face/smile） */
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #leftNavDrawerIcon {
   --fufu-nav-icon: asset[nav/presets];
 }
@@ -203,7 +203,7 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.
 }
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-face-smile {
   --fufu-nav-icon: asset[face/idle];
-  background-size: 29px 29px !important;
+  background-size: 35px 35px !important;
 }
 html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.fa-face-smile.openIcon,
 html.fufu-native #top-settings-holder > .drawer.fufu-face-open > .drawer-toggle > .drawer-icon.fa-face-smile {
@@ -213,7 +213,6 @@ html.fufu-native #top-settings-holder > .drawer > .drawer-toggle > #rightNavDraw
   --fufu-nav-icon: asset[nav/characters];
 }
 
-/* 未知第三方顶栏按钮保持原生可见 */
 html.fufu-native #top-settings-holder > :not(.drawer) {
   flex: 0 1 auto;
   min-width: 0;

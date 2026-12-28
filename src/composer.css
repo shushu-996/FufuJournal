@@ -1,9 +1,9 @@
-/* 底部输入框：手账奶油虚线胶囊 + 4 枚主题矢量图标 + 5 态趴趴猫 + 欢迎页清爽底栏 */
+/* 底部输入框：使用真实原画手绘图标（composer/menu,wand,send,stop）+ 柔和奶油手账纸条 + 小木夹 */
 html.fufu-native #form_sheld {
-  background: linear-gradient(to top, var(--paper) 82%, transparent) !important;
+  background: linear-gradient(to top, var(--paper) 84%, transparent) !important;
   border: 0 !important;
   box-shadow: none !important;
-  padding: 18px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 18px 8px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
   overflow: visible !important;
 }
 
@@ -11,24 +11,30 @@ html.fufu-native.fufu-welcome-open #form_sheld {
   padding-top: 8px !important;
 }
 
+/* 温暖奶油手账底栏（细柔实线边框，告别僵硬粗虚线） */
 html.fufu-native #send_form {
   position: relative !important;
   background: var(--pill-bg, var(--paper-alt)) !important;
-  border: 1.4px dashed var(--line-strong) !important;
-  border-radius: 16px !important;
-  box-shadow: var(--shadow-soft) !important;
-  padding: 4px 8px !important;
+  border: 1.3px solid var(--composer-border) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 3px 10px rgba(96, 44, 54, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+  padding: 5px 8px !important;
   overflow: visible !important;
 }
 
-/* 聊天页左上角粉格胶带，欢迎页左上角小木夹（贴合 01/02/03 与 04/05 视觉稿） */
+html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #send_form {
+  border-style: dashed !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* 聊天页左上角粉格胶带，欢迎页左上角清晰立体小木夹 */
 html.fufu-native #send_form::before {
   content: "";
   position: absolute;
   top: -10px;
   left: 16px;
-  width: 42px;
-  height: 17px;
+  width: 44px;
+  height: 18px;
   background: asset[decor/tape] center/contain no-repeat;
   transform: rotate(-10deg);
   pointer-events: none;
@@ -36,19 +42,20 @@ html.fufu-native #send_form::before {
 }
 
 html.fufu-native.fufu-welcome-open #send_form::before {
-  top: -8px;
+  top: -10px;
   left: 10px;
-  width: 14px;
-  height: 20px;
+  width: 15px;
+  height: 23px;
   background-image: asset[decor/peg];
-  transform: rotate(-18deg);
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 1.5px 2px rgba(72, 34, 24, 0.24));
 }
 
 html.fufu-native:not(.fufu-welcome-open):is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #send_form::before {
   filter: sepia(0.42) brightness(0.66);
 }
 
-/* 右上角 5 态小猫（仅在聊天页显示，欢迎页隐藏避免遮挡封面；一次仅一只） */
+/* 右上角 5 态小猫（仅聊天页显示，一次一只） */
 html.fufu-native #fufu-composer-cat {
   position: absolute;
   top: -36px;
@@ -65,19 +72,10 @@ html.fufu-native.fufu-welcome-open #fufu-composer-cat {
   display: none !important;
 }
 
-html.fufu-native #fufu-composer-cat[data-fufu-cat="typing"] {
-  background-image: asset[cats/typing];
-}
-html.fufu-native #fufu-composer-cat[data-fufu-cat="wait"] {
-  background-image: asset[cats/wait];
-}
-html.fufu-native #fufu-composer-cat[data-fufu-cat="happy"] {
-  background-image: asset[cats/happy];
-  transform: translateY(-2px);
-}
-html.fufu-native #fufu-composer-cat[data-fufu-cat="fail"] {
-  background-image: asset[cats/fail];
-}
+html.fufu-native #fufu-composer-cat[data-fufu-cat="typing"] { background-image: asset[cats/typing]; }
+html.fufu-native #fufu-composer-cat[data-fufu-cat="wait"] { background-image: asset[cats/wait]; }
+html.fufu-native #fufu-composer-cat[data-fufu-cat="happy"] { background-image: asset[cats/happy]; transform: translateY(-2px); }
+html.fufu-native #fufu-composer-cat[data-fufu-cat="fail"] { background-image: asset[cats/fail]; }
 
 html.fufu-native #nonQRFormItems {
   background: transparent !important;
@@ -91,9 +89,10 @@ html.fufu-native #send_textarea {
   border: 0 !important;
   box-shadow: none !important;
   color: var(--ink) !important;
-  font-size: 14px !important;
+  font-family: var(--fufu-serif);
+  font-size: 14.5px !important;
   line-height: 1.5 !important;
-  padding: 6px 8px !important;
+  padding: 6px 10px !important;
   min-height: 36px !important;
   max-height: 36dvh;
   min-width: 0 !important;
@@ -105,7 +104,7 @@ html.fufu-native #send_textarea::placeholder {
   opacity: 0.78;
 }
 
-/* 左侧：menu 猫耳三横 | wand 猫爪棒 | （细竖线分隔） */
+/* 左侧：手绘原画猫耳三横 | 猫爪棒 | （细竖线分隔） */
 html.fufu-native #leftSendForm {
   display: flex !important;
   align-items: center !important;
@@ -114,22 +113,15 @@ html.fufu-native #leftSendForm {
   border-right: 1px solid var(--line);
 }
 
-html.fufu-native #options_button {
-  position: relative;
-  border-right: 1px solid var(--line) !important;
-  border-radius: 0 !important;
-  margin-right: 2px !important;
-}
-
 html.fufu-native #options_button,
 html.fufu-native #extensionsMenuButton,
 html.fufu-native #send_but,
 html.fufu-native #mes_stop {
   position: relative;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  min-height: 34px !important;
+  width: 38px !important;
+  height: 36px !important;
+  min-width: 38px !important;
+  min-height: 36px !important;
   padding: 0 !important;
   margin: 0 !important;
   border: 0 !important;
@@ -150,17 +142,18 @@ html.fufu-native #mes_stop::before {
 }
 
 html.fufu-native #options_button {
-  background-image: var(--fufu-svg-menu) !important;
-  background-size: 22px 21px !important;
+  background-image: asset[composer/menu] !important;
+  background-size: 27px 25px !important;
   border-right: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  margin-right: 2px !important;
 }
 
 html.fufu-native #extensionsMenuButton {
-  background-image: var(--fufu-svg-wand) !important;
-  background-size: 23px 24px !important;
+  background-image: asset[composer/wand] !important;
+  background-size: 25px 28px !important;
 }
 
-/* 右侧：send 双耳纸飞机 / 生成期间原位替换 stop 肉垫方块 */
 html.fufu-native #rightSendForm {
   display: flex !important;
   align-items: center !important;
@@ -169,16 +162,24 @@ html.fufu-native #rightSendForm {
 }
 
 html.fufu-native #send_but {
-  background-image: var(--fufu-svg-send) !important;
-  background-size: 28px 21px !important;
+  background-image: asset[composer/send] !important;
+  background-size: 32px 23px !important;
 }
 
 html.fufu-native #mes_stop {
-  background-image: var(--fufu-svg-stop) !important;
-  background-size: 28px 21px !important;
+  background-image: asset[composer/stop] !important;
+  background-size: 32px 23px !important;
 }
 
-/* 欢迎页底栏里整理第三方 QR 快捷图标，柔和色调且不挤压提示文字 */
+/* 深色模式下柔和提亮手绘图标轮廓，海盐蓝柔和转冷调 */
+html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) :is(#options_button, #extensionsMenuButton, #send_but, #mes_stop) {
+  filter: brightness(1.16) sepia(0.28) drop-shadow(0 0 1px rgba(240, 212, 168, 0.35));
+}
+
+html.fufu-native[data-fufu-theme="sea"] :is(#options_button, #extensionsMenuButton, #send_but, #mes_stop) {
+  filter: hue-rotate(190deg) saturate(0.85);
+}
+
 html.fufu-native #quick-reply-rocket-button {
   flex: 0 0 auto !important;
   width: 28px !important;
@@ -186,10 +187,6 @@ html.fufu-native #quick-reply-rocket-button {
   height: 28px !important;
   margin: 0 2px 0 0 !important;
   filter: sepia(0.35) opacity(0.75);
-}
-
-html.fufu-native:is([data-fufu-theme="cocoa"], [data-fufu-theme="midnight"]) #quick-reply-rocket-button {
-  filter: brightness(1.6) saturate(0.55) opacity(0.82);
 }
 
 html.fufu-native.fufu-welcome-open #quick-reply-rocket-button {
@@ -205,7 +202,6 @@ html.fufu-native #mes_stop:focus-visible {
   border-radius: 10px;
 }
 
-/* 兼容 Luker 扩展草稿多行输入布局 */
 html.fufu-native #send_form[data-composer-draft-wrap="true"] #leftSendForm {
   border-right: 0;
 }
