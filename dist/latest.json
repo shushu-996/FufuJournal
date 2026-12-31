@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.156",
+  "version": "0.1.0-beta.157",
   "pack": {
     "hash": "73f60005221a6cdbb93c9608e29493bada0c95942b4a37df18db272449eb1255",
     "bytes": 3368064,
     "remote": "dist/assets/journal-73f60005221a.bin"
   },
-  "notes": "角色与人设高清头像本机缓存，刷新复用、换图更新。双端输入栏芙芙缩小三分之一，手机插件图标略放大。",
-  "updatedAt": "2026-12-31T14:18:33.746Z",
-  "scriptFile": "dist/updates/FufuJournal-7bfd3020ee43796c.json",
-  "scriptSha256": "7bfd3020ee43796ccbe9eeb04fee448896b97d414bebbd35b5b29b97a00126a2",
+  "notes": "人设搜索改用框内细线，临时设定改为格纹爪印纸签，绑定头像独立分行并留出间距。",
+  "updatedAt": "2026-12-31T14:22:21.112Z",
+  "scriptFile": "dist/updates/FufuJournal-04e8a955058bf597.json",
+  "scriptSha256": "04e8a955058bf59707a4f07692ea546c40194568ca942a09b3f3b878d521d66c",
   "folder": "fufu-journal-v1",
   "files": [
     {
