@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.152",
+  "version": "0.1.0-beta.153",
   "pack": {
     "hash": "73f60005221a6cdbb93c9608e29493bada0c95942b4a37df18db272449eb1255",
     "bytes": 3368064,
     "remote": "dist/assets/journal-73f60005221a.bin"
   },
-  "notes": "同步原生主题明暗与配色，统一面板字体，恢复世界书纸签与预设图标。",
-  "updatedAt": "2026-12-31T13:49:42.427Z",
-  "scriptFile": "dist/FufuJournal-beta.json",
-  "scriptSha256": "6571b3ef8f87e2adbf3906d939605feef08c4a2984e19b26bb093bf9cf534fdf",
+  "notes": "修复镜像缓存导致的更新失败。细纹纸保留主题底色，手机输入栏放大芙芙、缩小扩展图标，正文延伸到猫咪身边。统一滚动条，简化全局导入导出，新增默认开启的高清头像。",
+  "updatedAt": "2026-12-31T14:04:44.068Z",
+  "scriptFile": "dist/updates/FufuJournal-2d01b04acd1e7440.json",
+  "scriptSha256": "2d01b04acd1e7440ae7406285c5abe0543277c8d5f53d6e3158b73abafbd81e8",
   "folder": "fufu-journal-v1",
   "files": [
     {
