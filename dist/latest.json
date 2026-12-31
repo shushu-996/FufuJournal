@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.155",
+  "version": "0.1.0-beta.156",
   "pack": {
     "hash": "73f60005221a6cdbb93c9608e29493bada0c95942b4a37df18db272449eb1255",
     "bytes": 3368064,
     "remote": "dist/assets/journal-73f60005221a.bin"
   },
-  "notes": "优先读取可见角色头像的画面，跳过卡片尾部资料；重复头像共用下载，兼容同页插件直接读取头像。",
-  "updatedAt": "2026-12-31T14:13:05.685Z",
-  "scriptFile": "dist/updates/FufuJournal-378919e29e14ba7f.json",
-  "scriptSha256": "378919e29e14ba7f70da054aa23795aae824e19eb34b52f004651d5826432927",
+  "notes": "角色与人设高清头像本机缓存，刷新复用、换图更新。双端输入栏芙芙缩小三分之一，手机插件图标略放大。",
+  "updatedAt": "2026-12-31T14:18:33.746Z",
+  "scriptFile": "dist/updates/FufuJournal-7bfd3020ee43796c.json",
+  "scriptSha256": "7bfd3020ee43796ccbe9eeb04fee448896b97d414bebbd35b5b29b97a00126a2",
   "folder": "fufu-journal-v1",
   "files": [
     {
