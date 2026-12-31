@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.153",
+  "version": "0.1.0-beta.154",
   "pack": {
     "hash": "73f60005221a6cdbb93c9608e29493bada0c95942b4a37df18db272449eb1255",
     "bytes": 3368064,
     "remote": "dist/assets/journal-73f60005221a.bin"
   },
-  "notes": "修复镜像缓存导致的更新失败。细纹纸保留主题底色，手机输入栏放大芙芙、缩小扩展图标，正文延伸到猫咪身边。统一滚动条，简化全局导入导出，新增默认开启的高清头像。",
-  "updatedAt": "2026-12-31T14:04:44.068Z",
-  "scriptFile": "dist/updates/FufuJournal-2d01b04acd1e7440.json",
-  "scriptSha256": "2d01b04acd1e7440ae7406285c5abe0543277c8d5f53d6e3158b73abafbd81e8",
+  "notes": "高清头像默认全酒馆生效，手机和电脑的角色、人设、聊天大小头像、群聊成员与最近聊天按需加载原图。",
+  "updatedAt": "2026-12-31T14:08:13.236Z",
+  "scriptFile": "dist/updates/FufuJournal-20dc55767293297c.json",
+  "scriptSha256": "20dc55767293297c748cdd3413d3dfc4b5dd71fc017b647dbc551352b65ecbb4",
   "folder": "fufu-journal-v1",
   "files": [
     {
