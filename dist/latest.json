@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.151",
+  "version": "0.1.0-beta.152",
   "pack": {
     "hash": "73f60005221a6cdbb93c9608e29493bada0c95942b4a37df18db272449eb1255",
     "bytes": 3368064,
     "remote": "dist/assets/journal-73f60005221a.bin"
   },
-  "notes": "优化 Luker 用户设置标题清晰度、分类索引、双端搜索框与深色说明文字。",
-  "updatedAt": "2026-12-31T13:29:12.677Z",
+  "notes": "同步原生主题明暗与配色，统一面板字体，恢复世界书纸签与预设图标。",
+  "updatedAt": "2026-12-31T13:49:42.427Z",
   "scriptFile": "dist/FufuJournal-beta.json",
-  "scriptSha256": "d40ca3c51b7aad78fe71deb2b6497543988933e3d988154b351c391c0dcafa17",
+  "scriptSha256": "6571b3ef8f87e2adbf3906d939605feef08c4a2984e19b26bb093bf9cf534fdf",
   "folder": "fufu-journal-v1",
   "files": [
     {
