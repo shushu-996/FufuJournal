@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.157",
+  "version": "0.1.0-beta.158",
   "pack": {
-    "hash": "73f60005221a6cdbb93c9608e29493bada0c95942b4a37df18db272449eb1255",
-    "bytes": 3368064,
-    "remote": "dist/assets/journal-73f60005221a.bin"
+    "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
+    "bytes": 3625596,
+    "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "人设搜索改用框内细线，临时设定改为格纹爪印纸签，绑定头像独立分行并留出间距。",
-  "updatedAt": "2026-12-31T14:22:21.112Z",
-  "scriptFile": "dist/updates/FufuJournal-04e8a955058bf597.json",
-  "scriptSha256": "04e8a955058bf59707a4f07692ea546c40194568ca942a09b3f3b878d521d66c",
+  "notes": "原生面板统一雏菊绣线滑杆、粉色猫爪、无框工具和纸面参数，展开使用象牙白撕边纸和四款芙芙印章。人设链接改用小雏菊标记，世界书猫耳点击后不留痕。正文墨色优化 12 组昼夜预设和八套随主题墨色，暖黑等五组采用柔墨，并同步设置页预览。",
+  "updatedAt": "2026-12-31T16:59:44.928Z",
+  "scriptFile": "dist/updates/FufuJournal-0907afd8708fe097.json",
+  "scriptSha256": "0907afd8708fe097aa7b6e8394fb2be1a7a8603148663fac6633631aa11c3bad",
   "folder": "fufu-journal-v1",
   "files": [
     {
@@ -288,6 +288,13 @@
       "bytes": 93424
     },
     {
+      "key": "decor/daisy",
+      "local": "decor-daisy-8799d35cd6.webp",
+      "remote": "dist/assets/decor-daisy-8799d35cd6.webp",
+      "hash": "8799d35cd6062c6d8bf6e4f6f8d816f459dbad58e115396b1febd466d47924fa",
+      "bytes": 22582
+    },
+    {
       "key": "presets/blue-tape",
       "local": "presets-blue-tape-9299047159.webp",
       "remote": "dist/assets/presets-blue-tape-9299047159.webp",
@@ -398,13 +405,6 @@
       "remote": "dist/assets/tools-copy-9e77c99d7b.webp",
       "hash": "9e77c99d7bd994ad8f59bb6a9806c733af4d14d28a4201e6425bd848caec726a",
       "bytes": 3430
-    },
-    {
-      "key": "decor/daisy",
-      "local": "decor-daisy-8799d35cd6.webp",
-      "remote": "dist/assets/decor-daisy-8799d35cd6.webp",
-      "hash": "8799d35cd6062c6d8bf6e4f6f8d816f459dbad58e115396b1febd466d47924fa",
-      "bytes": 22582
     },
     {
       "key": "welcome/pocket",
@@ -540,25 +540,11 @@
       "bytes": 14522
     },
     {
-      "key": "persona/default",
-      "local": "persona-default-96e972dcca.webp",
-      "remote": "dist/assets/persona-default-96e972dcca.webp",
-      "hash": "96e972dcca767a5362a750387c965d0e5760437a75cbf2f0b746d21d171218b9",
-      "bytes": 2738
-    },
-    {
-      "key": "persona/character",
-      "local": "persona-character-e3f0eebedc.webp",
-      "remote": "dist/assets/persona-character-e3f0eebedc.webp",
-      "hash": "e3f0eebedcf1ce32d27ad40a2b2917278b95dc32295d31f6134ceb0fcc2dc7a3",
-      "bytes": 3392
-    },
-    {
-      "key": "persona/chat",
-      "local": "persona-chat-e7593ef906.webp",
-      "remote": "dist/assets/persona-chat-e7593ef906.webp",
-      "hash": "e7593ef906a68452ad44eecab00b21c36fcd0b8250e56529a7cd92fcae174583",
-      "bytes": 3202
+      "key": "tools/chat",
+      "local": "tools-chat-f0c1211920.webp",
+      "remote": "dist/assets/tools-chat-f0c1211920.webp",
+      "hash": "f0c12119209a1235449db012bf61f6175cc5dbcec7194f2765e37bba364d2f25",
+      "bytes": 6972
     },
     {
       "key": "world/reading",
@@ -622,13 +608,6 @@
       "remote": "dist/assets/decor-bookmark-e84edd00e5.webp",
       "hash": "e84edd00e5eed14e200c504bbb106fb144b6f2972547ac7f4da68382106659c1",
       "bytes": 28620
-    },
-    {
-      "key": "tools/chat",
-      "local": "tools-chat-f0c1211920.webp",
-      "remote": "dist/assets/tools-chat-f0c1211920.webp",
-      "hash": "f0c12119209a1235449db012bf61f6175cc5dbcec7194f2765e37bba364d2f25",
-      "bytes": 6972
     },
     {
       "key": "extras/story",
@@ -783,6 +762,34 @@
       "remote": "dist/assets/dream-keepsake-1b51dc482b.webp",
       "hash": "1b51dc482b0d05a335d5aa5e1f06d8caf2268d8c7ce37dcaf84e204d5d90b4f2",
       "bytes": 2812
+    },
+    {
+      "key": "paper/fufu-stamps-104",
+      "local": "paper-fufu-stamps-104-65161376a9.webp",
+      "remote": "dist/assets/paper-fufu-stamps-104-65161376a9.webp",
+      "hash": "65161376a9a59ec5da2c2fc483a0e469f85bb14f4149707db645c62eef1fe04e",
+      "bytes": 10418
+    },
+    {
+      "key": "paper/fufu-stamps-208",
+      "local": "paper-fufu-stamps-208-e6a5a1dc8b.webp",
+      "remote": "dist/assets/paper-fufu-stamps-208-e6a5a1dc8b.webp",
+      "hash": "e6a5a1dc8b60f0e12e1e13b9bc0a64ebac3c75052672688d636a63ae095cb84c",
+      "bytes": 34238
+    },
+    {
+      "key": "paper/fufu-stamps-312",
+      "local": "paper-fufu-stamps-312-35925d5f7c.webp",
+      "remote": "dist/assets/paper-fufu-stamps-312-35925d5f7c.webp",
+      "hash": "35925d5f7c5a6f01bf283f82bd3af0591f809c80cb599f64ca3ae51cb0c38b7b",
+      "bytes": 69410
+    },
+    {
+      "key": "paper/fresh-note",
+      "local": "paper-fresh-note-0a7b8147aa.webp",
+      "remote": "dist/assets/paper-fresh-note-0a7b8147aa.webp",
+      "hash": "0a7b8147aafadf44459aa1b6df6ceabf42ed0ac8be71554a63fb707dd6615fb4",
+      "bytes": 132742
     },
     {
       "key": "cats/daisy-yarn-sakura",
@@ -958,6 +965,13 @@
       "remote": "dist/assets/extras-pencils-ff806ec4f2.webp",
       "hash": "ff806ec4f237a572e4e5e38c772c3af6a5d55f9f7934f2acdeb700a000b09bc5",
       "bytes": 5452
+    },
+    {
+      "key": "paper/action-fold",
+      "local": "paper-action-fold-4c6f5f53a3.webp",
+      "remote": "dist/assets/paper-action-fold-4c6f5f53a3.webp",
+      "hash": "4c6f5f53a34e26b8eb7d23ce70486aacf991b6a903ddf4d46a661b0f46661e5b",
+      "bytes": 20056
     },
     {
       "key": "history/journal-sakura",
