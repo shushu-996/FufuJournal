@@ -2,13 +2,53 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.19",
-  "notes": "减淡欢迎页按钮外沿高光，校准日间封皮织纹和底纸亮度。",
-  "updatedAt": "2026-12-28T11:20:05.005Z",
+  "version": "0.1.0-beta.148",
+  "pack": {
+    "hash": "73f60005221a6cdbb93c9608e29493bada0c95942b4a37df18db272449eb1255",
+    "bytes": 3368064,
+    "remote": "dist/assets/journal-73f60005221a.bin"
+  },
+  "notes": "轻量安装版采用托管图片包与按字加载的字体分片。",
+  "updatedAt": "2026-12-31T12:51:52.686Z",
   "scriptFile": "dist/FufuJournal-beta.json",
-  "scriptSha256": "1f2033dff8f437980457bb44990111e98aa6736405fe27c08fe86376c6e92c58",
+  "scriptSha256": "57a03570f3e66f623f51f80289c378bea8b0854b1d830a6a04cec221432c9f6e",
   "folder": "fufu-journal-v1",
   "files": [
+    {
+      "key": "world/button",
+      "local": "world-button-18cb65c001.webp",
+      "remote": "dist/assets/world-button-18cb65c001.webp",
+      "hash": "18cb65c001a8b7a63681cad146d7804572c89038fb8849d483f76ab4e901e328",
+      "bytes": 11660
+    },
+    {
+      "key": "decor/bow-cocoa",
+      "local": "decor-bow-cocoa-d581a6e0e7.webp",
+      "remote": "dist/assets/decor-bow-cocoa-d581a6e0e7.webp",
+      "hash": "d581a6e0e7eb224e6245e6382f3a5987e12ca90db2e3b86c7ec71b581649baee",
+      "bytes": 19814
+    },
+    {
+      "key": "decor/tape-cocoa",
+      "local": "decor-tape-cocoa-011c0f5841.webp",
+      "remote": "dist/assets/decor-tape-cocoa-011c0f5841.webp",
+      "hash": "011c0f584154946a99b6746ef7c6d5bb99a94adf0af0aa6b69aa4d77873e9659",
+      "bytes": 10746
+    },
+    {
+      "key": "decor/bow-midnight",
+      "local": "decor-bow-midnight-a71f5db92e.webp",
+      "remote": "dist/assets/decor-bow-midnight-a71f5db92e.webp",
+      "hash": "a71f5db92e19157f92e000554e3b2d88472bfad1f97d6f3f69052f89d1bde9cb",
+      "bytes": 20246
+    },
+    {
+      "key": "decor/tape-midnight",
+      "local": "decor-tape-midnight-b732d74cd6.webp",
+      "remote": "dist/assets/decor-tape-midnight-b732d74cd6.webp",
+      "hash": "b732d74cd61a3c46c2ecb1b57b0e51629798ede50d8509025e4807b33bf49d17",
+      "bytes": 11182
+    },
     {
       "key": "texture/paper",
       "local": "texture-paper-53a6d5d55c.webp",
@@ -122,18 +162,60 @@
       "bytes": 30678
     },
     {
-      "key": "cats/peek",
-      "local": "cats-peek-4eea38b14e.webp",
-      "remote": "dist/assets/cats-peek-4eea38b14e.webp",
-      "hash": "4eea38b14e77bd1badf36b433350625795f7a74d8d51c9e6722f9df0cc756989",
-      "bytes": 31718
+      "key": "cats/laughCat",
+      "local": "cats-laughCat-15a39821f9.webp",
+      "remote": "dist/assets/cats-laughCat-15a39821f9.webp",
+      "hash": "15a39821f9c45e3914771f40f3dff4be1105e7413cf19c46c5f89848a3aa074a",
+      "bytes": 34838
     },
     {
-      "key": "cats/yarn",
-      "local": "cats-yarn-2b217200ba.webp",
-      "remote": "dist/assets/cats-yarn-2b217200ba.webp",
-      "hash": "2b217200bac0a3b054fa2d3d15d9c6ac7d5303e063421546915e784db2528762",
-      "bytes": 9422
+      "key": "cats/laughCat-cocoa",
+      "local": "cats-laughCat-cocoa-9b0cd09fd4.webp",
+      "remote": "dist/assets/cats-laughCat-cocoa-9b0cd09fd4.webp",
+      "hash": "9b0cd09fd47cb6751c0372b94b4897fd174e9288c0b76a193c468a073b69fee9",
+      "bytes": 22600
+    },
+    {
+      "key": "cats/openCat-cocoa",
+      "local": "cats-openCat-cocoa-94c6ae3053.webp",
+      "remote": "dist/assets/cats-openCat-cocoa-94c6ae3053.webp",
+      "hash": "94c6ae30531d2e0ee44f08a28c842c678ff98dd7b8f3a5ed9dc4baa794676397",
+      "bytes": 23558
+    },
+    {
+      "key": "cats/laughCat-midnight",
+      "local": "cats-laughCat-midnight-6bab6ec01c.webp",
+      "remote": "dist/assets/cats-laughCat-midnight-6bab6ec01c.webp",
+      "hash": "6bab6ec01c3b387a919b5d028f2aa1dda9504d774a22b01d794f98f0345ca387",
+      "bytes": 22716
+    },
+    {
+      "key": "cats/openCat-midnight",
+      "local": "cats-openCat-midnight-36a2fe8ff7.webp",
+      "remote": "dist/assets/cats-openCat-midnight-36a2fe8ff7.webp",
+      "hash": "36a2fe8ff70d5153364fa9699436860c0b7228d5f3ec448f05d70732430f84ab",
+      "bytes": 23510
+    },
+    {
+      "key": "cats/openCat",
+      "local": "cats-openCat-4b99be64ad.webp",
+      "remote": "dist/assets/cats-openCat-4b99be64ad.webp",
+      "hash": "4b99be64ad96053087f01a9ddbdf26ebeaaa3f972d4065b8f786648fb41ac8da",
+      "bytes": 36114
+    },
+    {
+      "key": "letter/grain",
+      "local": "letter-grain-6a70b54b84.webp",
+      "remote": "dist/assets/letter-grain-6a70b54b84.webp",
+      "hash": "6a70b54b8400aa41c66c8f53aae63b63459c770907564550b8ba0c0102b30d32",
+      "bytes": 22724
+    },
+    {
+      "key": "letter/grain-night",
+      "local": "letter-grain-night-d236da9aa9.webp",
+      "remote": "dist/assets/letter-grain-night-d236da9aa9.webp",
+      "hash": "d236da9aa9fdf71624d0f65df06d06d9e0f328fe55ad45b9a784b2a426ed6970",
+      "bytes": 11126
     },
     {
       "key": "cats/shortcat",
@@ -141,13 +223,6 @@
       "remote": "dist/assets/cats-shortcat-801407cf49.webp",
       "hash": "801407cf49503554c99a373249b4328e9c28f08819098308ab24a1bfbc128ac8",
       "bytes": 21266
-    },
-    {
-      "key": "cats/typing",
-      "local": "cats-typing-5474547517.webp",
-      "remote": "dist/assets/cats-typing-5474547517.webp",
-      "hash": "54745475176cf4861972f8a2f8fc45c5acaf8172951334a056b3db7580549a4b",
-      "bytes": 32114
     },
     {
       "key": "cats/wait",
@@ -169,6 +244,13 @@
       "remote": "dist/assets/cats-fail-1ce3d92a05.webp",
       "hash": "1ce3d92a0541d89119a033046217e9b708eb38f02eae50aae3e446a3aa712c72",
       "bytes": 33152
+    },
+    {
+      "key": "cats/typing",
+      "local": "cats-typing-5474547517.webp",
+      "remote": "dist/assets/cats-typing-5474547517.webp",
+      "hash": "54745475176cf4861972f8a2f8fc45c5acaf8172951334a056b3db7580549a4b",
+      "bytes": 32114
     },
     {
       "key": "composer/menu",
@@ -206,11 +288,116 @@
       "bytes": 93424
     },
     {
-      "key": "cats/flower",
-      "local": "cats-flower-384ef8d9fb.webp",
-      "remote": "dist/assets/cats-flower-384ef8d9fb.webp",
-      "hash": "384ef8d9fbd5d45c32405d5423a8144980984ffa0f645cd7cadbc0e6f0b43823",
-      "bytes": 38444
+      "key": "presets/blue-tape",
+      "local": "presets-blue-tape-9299047159.webp",
+      "remote": "dist/assets/presets-blue-tape-9299047159.webp",
+      "hash": "929904715932f88083c000a1accbe85869d5ec2b0314879b4de7af0c945f88dc",
+      "bytes": 6450
+    },
+    {
+      "key": "history/wide",
+      "local": "history-wide-a2829ba7f4.webp",
+      "remote": "dist/assets/history-wide-a2829ba7f4.webp",
+      "hash": "a2829ba7f43e80c23c197ac6fea5abc86dca24aaab01b6287478b13f89baf243",
+      "bytes": 26592
+    },
+    {
+      "key": "tools/link",
+      "local": "tools-link-15305a32ff.webp",
+      "remote": "dist/assets/tools-link-15305a32ff.webp",
+      "hash": "15305a32ff8f7be873bd8ce65d2e0d8aafd97c5ebcc5434b8978b85758363d61",
+      "bytes": 6036
+    },
+    {
+      "key": "tools/delete",
+      "local": "tools-delete-f9480c9bc5.webp",
+      "remote": "dist/assets/tools-delete-f9480c9bc5.webp",
+      "hash": "f9480c9bc59d5676d4c477d6d0a9b28e71647aa4ec158521bb094ca48b9f2518",
+      "bytes": 5346
+    },
+    {
+      "key": "tools/left",
+      "local": "tools-left-724132ff58.webp",
+      "remote": "dist/assets/tools-left-724132ff58.webp",
+      "hash": "724132ff58b0ddb3d79b504b140f38a3292c20f4c3717386e2ef72754d1fe258",
+      "bytes": 2912
+    },
+    {
+      "key": "tools/right",
+      "local": "tools-right-0a33e32736.webp",
+      "remote": "dist/assets/tools-right-0a33e32736.webp",
+      "hash": "0a33e32736f95b2dace2073c518af61a965cd4078e66930a078c97c1125475ca",
+      "bytes": 2758
+    },
+    {
+      "key": "extras/refresh",
+      "local": "extras-refresh-2e442d2cab.webp",
+      "remote": "dist/assets/extras-refresh-2e442d2cab.webp",
+      "hash": "2e442d2cab81b73cef21b7a541b37aa344eca5cedc154ced7b388f78c62aa35c",
+      "bytes": 6462
+    },
+    {
+      "key": "tools/new",
+      "local": "tools-new-06030c8753.webp",
+      "remote": "dist/assets/tools-new-06030c8753.webp",
+      "hash": "06030c8753d5beea9c8851d785bf892fe14fe4a843d0ce05a3622c3095765173",
+      "bytes": 4628
+    },
+    {
+      "key": "tools/search",
+      "local": "tools-search-579dc40513.webp",
+      "remote": "dist/assets/tools-search-579dc40513.webp",
+      "hash": "579dc40513542e635546bade68542cfba4d02a497f9fcf12c430939b3c73f886",
+      "bytes": 4792
+    },
+    {
+      "key": "texture/leather",
+      "local": "texture-leather-f770621773.webp",
+      "remote": "dist/assets/texture-leather-f770621773.webp",
+      "hash": "f7706217738d9099f64e77bac295f95feb1f5db8fb15c2711cb16dc6b5a20181",
+      "bytes": 75158
+    },
+    {
+      "key": "paper/torn",
+      "local": "paper-torn-f1fb0ec745.webp",
+      "remote": "dist/assets/paper-torn-f1fb0ec745.webp",
+      "hash": "f1fb0ec745588afc114c8c76faeb96a3667ea84b45e074c527b142a2b5227013",
+      "bytes": 26368
+    },
+    {
+      "key": "presets/slip-light",
+      "local": "presets-slip-light-49d3c82d7f.webp",
+      "remote": "dist/assets/presets-slip-light-49d3c82d7f.webp",
+      "hash": "49d3c82d7fb9f5b0814cbafb837e54c2f4a7815dd95916cb7adefff762a4d69d",
+      "bytes": 30740
+    },
+    {
+      "key": "presets/box",
+      "local": "presets-box-137f76fa78.webp",
+      "remote": "dist/assets/presets-box-137f76fa78.webp",
+      "hash": "137f76fa78ad9812a427458fa986be3d8d117b83ab3f2357266182bde061b50b",
+      "bytes": 9664
+    },
+    {
+      "key": "tools/save",
+      "local": "tools-save-bd194473cc.webp",
+      "remote": "dist/assets/tools-save-bd194473cc.webp",
+      "hash": "bd194473cce042cc38779033bd357dec144765b315c482388985cb026a1d7146",
+      "bytes": 3600
+    },
+    {
+      "key": "tools/edit",
+      "local": "tools-edit-de957abcdd.webp",
+      "remote": "dist/assets/tools-edit-de957abcdd.webp",
+      "hash": "de957abcddbb253778f6364cc02bc745d666636e25225afd03e66feb2f7f20f1",
+      "bytes": 4176
+    },
+    {
+      "key": "tools/copy",
+      "local": "tools-copy-9e77c99d7b.webp",
+      "remote": "dist/assets/tools-copy-9e77c99d7b.webp",
+      "hash": "9e77c99d7bd994ad8f59bb6a9806c733af4d14d28a4201e6425bd848caec726a",
+      "bytes": 3430
     },
     {
       "key": "decor/daisy",
@@ -239,13 +426,6 @@
       "remote": "dist/assets/welcome-sleeper-a9b53e8214.webp",
       "hash": "a9b53e8214febb32111d3e83a4e694082def3690bc129ef7adc07287834bce42",
       "bytes": 104440
-    },
-    {
-      "key": "welcome/title",
-      "local": "welcome-title-f57c85cbc6.webp",
-      "remote": "dist/assets/welcome-title-f57c85cbc6.webp",
-      "hash": "f57c85cbc65987d64c1efca734ec7f727d2d885445376cab75049f83ff969b6b",
-      "bytes": 37480
     },
     {
       "key": "welcome/recent",
@@ -318,11 +498,123 @@
       "bytes": 4034
     },
     {
-      "key": "texture/leather",
-      "local": "texture-leather-f770621773.webp",
-      "remote": "dist/assets/texture-leather-f770621773.webp",
-      "hash": "f7706217738d9099f64e77bac295f95feb1f5db8fb15c2711cb16dc6b5a20181",
-      "bytes": 75158
+      "key": "settings/swatch",
+      "local": "settings-swatch-6f4a93f4fb.webp",
+      "remote": "dist/assets/settings-swatch-6f4a93f4fb.webp",
+      "hash": "6f4a93f4fb8e633e8111a1fab06ee26d65186c231bb926812c50d13cb74ea6f2",
+      "bytes": 32760
+    },
+    {
+      "key": "settings/i6",
+      "local": "settings-i6-aeee57a49f.webp",
+      "remote": "dist/assets/settings-i6-aeee57a49f.webp",
+      "hash": "aeee57a49f16c5eaa817a09bc07460f030609fdac65695f4d0464301ef11ea33",
+      "bytes": 20978
+    },
+    {
+      "key": "gallery/photo",
+      "local": "gallery-photo-c1d8b4109f.webp",
+      "remote": "dist/assets/gallery-photo-c1d8b4109f.webp",
+      "hash": "c1d8b4109f7d5be4eab3cc98d14abfec495da44177870669c529c230cdc8991e",
+      "bytes": 36426
+    },
+    {
+      "key": "decor/corner",
+      "local": "decor-corner-b3f3069b8d.webp",
+      "remote": "dist/assets/decor-corner-b3f3069b8d.webp",
+      "hash": "b3f3069b8d7f862703ee3c386ff2d213dcb0a9bae73f082497ad26ae9a7d5ce8",
+      "bytes": 16516
+    },
+    {
+      "key": "persona/mirror",
+      "local": "persona-mirror-86bcb64d93.webp",
+      "remote": "dist/assets/persona-mirror-86bcb64d93.webp",
+      "hash": "86bcb64d93bba22e77c0527c8084e817ee82b9c24d4247fd8d4f33898dcfbad9",
+      "bytes": 20948
+    },
+    {
+      "key": "persona/postmark",
+      "local": "persona-postmark-cdd424025f.webp",
+      "remote": "dist/assets/persona-postmark-cdd424025f.webp",
+      "hash": "cdd424025f9508fd5781d3feeec764ebd3595328ae017f8a88e236b0e9f825dc",
+      "bytes": 14522
+    },
+    {
+      "key": "persona/default",
+      "local": "persona-default-96e972dcca.webp",
+      "remote": "dist/assets/persona-default-96e972dcca.webp",
+      "hash": "96e972dcca767a5362a750387c965d0e5760437a75cbf2f0b746d21d171218b9",
+      "bytes": 2738
+    },
+    {
+      "key": "persona/character",
+      "local": "persona-character-e3f0eebedc.webp",
+      "remote": "dist/assets/persona-character-e3f0eebedc.webp",
+      "hash": "e3f0eebedcf1ce32d27ad40a2b2917278b95dc32295d31f6134ceb0fcc2dc7a3",
+      "bytes": 3392
+    },
+    {
+      "key": "persona/chat",
+      "local": "persona-chat-e7593ef906.webp",
+      "remote": "dist/assets/persona-chat-e7593ef906.webp",
+      "hash": "e7593ef906a68452ad44eecab00b21c36fcd0b8250e56529a7cd92fcae174583",
+      "bytes": 3202
+    },
+    {
+      "key": "world/reading",
+      "local": "world-reading-a6f1eb519d.webp",
+      "remote": "dist/assets/world-reading-a6f1eb519d.webp",
+      "hash": "a6f1eb519d6b64ee28c403a0bed8ae2ab32dd517194c3601154bfd3780293d5f",
+      "bytes": 37390
+    },
+    {
+      "key": "world/tape",
+      "local": "world-tape-2b50e42399.webp",
+      "remote": "dist/assets/world-tape-2b50e42399.webp",
+      "hash": "2b50e42399f4a7819ca4eb1466f2b2c569221b0b058eeb20a7eae2b417556a6b",
+      "bytes": 12682
+    },
+    {
+      "key": "world/lamp-blue",
+      "local": "world-lamp-blue-cc06f3c488.webp",
+      "remote": "dist/assets/world-lamp-blue-cc06f3c488.webp",
+      "hash": "cc06f3c48884bf8fd29e38ecdb5437f9d611c3693f7322adf0a6f36a81d3c845",
+      "bytes": 9836
+    },
+    {
+      "key": "world/lamp-green",
+      "local": "world-lamp-green-c77b44d300.webp",
+      "remote": "dist/assets/world-lamp-green-c77b44d300.webp",
+      "hash": "c77b44d300322bb1553d5f5decfd467ed411069d35ac63c61f7631591b36cb58",
+      "bytes": 10068
+    },
+    {
+      "key": "api/disconnected",
+      "local": "api-disconnected-805bc6c592.webp",
+      "remote": "dist/assets/api-disconnected-805bc6c592.webp",
+      "hash": "805bc6c59217d3682b851f7aa2a4636395a3f615ac79a867db9ec41f21a3bb24",
+      "bytes": 15248
+    },
+    {
+      "key": "api/connected",
+      "local": "api-connected-641556b831.webp",
+      "remote": "dist/assets/api-connected-641556b831.webp",
+      "hash": "641556b831934d5c60d5807a4dbcc9bac76dbbe7ef066b7e12d4615683a1443c",
+      "bytes": 12970
+    },
+    {
+      "key": "cats/desk_cat",
+      "local": "cats-desk_cat-aa18d9dfc6.webp",
+      "remote": "dist/assets/cats-desk_cat-aa18d9dfc6.webp",
+      "hash": "aa18d9dfc60e7d7d0017caac7f0c55369b7cf4e8a2bec6da40ab88c8e0ca6851",
+      "bytes": 97296
+    },
+    {
+      "key": "cats/scope",
+      "local": "cats-scope-2c569228d9.webp",
+      "remote": "dist/assets/cats-scope-2c569228d9.webp",
+      "hash": "2c569228d9522a677aebdea1137f4b33e4bb233b1a5d71427b8b9c59c7655a85",
+      "bytes": 39874
     },
     {
       "key": "decor/bookmark",
@@ -330,6 +622,398 @@
       "remote": "dist/assets/decor-bookmark-e84edd00e5.webp",
       "hash": "e84edd00e5eed14e200c504bbb106fb144b6f2972547ac7f4da68382106659c1",
       "bytes": 28620
+    },
+    {
+      "key": "tools/chat",
+      "local": "tools-chat-f0c1211920.webp",
+      "remote": "dist/assets/tools-chat-f0c1211920.webp",
+      "hash": "f0c12119209a1235449db012bf61f6175cc5dbcec7194f2765e37bba364d2f25",
+      "bytes": 6972
+    },
+    {
+      "key": "extras/story",
+      "local": "extras-story-a422b6a573.webp",
+      "remote": "dist/assets/extras-story-a422b6a573.webp",
+      "hash": "a422b6a573d6028c31164d596fc5005f8b69642662d97832156efdfc46e435d2",
+      "bytes": 5762
+    },
+    {
+      "key": "cats/peek",
+      "local": "cats-peek-4eea38b14e.webp",
+      "remote": "dist/assets/cats-peek-4eea38b14e.webp",
+      "hash": "4eea38b14e77bd1badf36b433350625795f7a74d8d51c9e6722f9df0cc756989",
+      "bytes": 31718
+    },
+    {
+      "key": "desk/sprig",
+      "local": "desk-sprig-adff0c8e11.webp",
+      "remote": "dist/assets/desk-sprig-adff0c8e11.webp",
+      "hash": "adff0c8e11b6b272cdbd728a78d0f99d85c802b1c7a0d8e5e43b4dd94a4cf273",
+      "bytes": 17854
+    },
+    {
+      "key": "desk/note",
+      "local": "desk-note-ffa651a4a7.webp",
+      "remote": "dist/assets/desk-note-ffa651a4a7.webp",
+      "hash": "ffa651a4a710f96ec9f09aa59ec4bfe01bf519bd606c5bd4da1931d0c94d0609",
+      "bytes": 63838
+    },
+    {
+      "key": "desk/washi",
+      "local": "desk-washi-a04facdec1.webp",
+      "remote": "dist/assets/desk-washi-a04facdec1.webp",
+      "hash": "a04facdec1f99787d4554587b1cd84c18069f73fd64f41a68844acc29466d20b",
+      "bytes": 65506
+    },
+    {
+      "key": "desk/latte",
+      "local": "desk-latte-f12b3b44ce.webp",
+      "remote": "dist/assets/desk-latte-f12b3b44ce.webp",
+      "hash": "f12b3b44cefb046a5fba094793c83991bf34d127e57a398d9ddba3fd463b1790",
+      "bytes": 53906
+    },
+    {
+      "key": "desk/pen",
+      "local": "desk-pen-1bdb1cf08b.webp",
+      "remote": "dist/assets/desk-pen-1bdb1cf08b.webp",
+      "hash": "1bdb1cf08b2d6af609c567c314ef8f0073e5e6520ee5af28142c4bd696899585",
+      "bytes": 39608
+    },
+    {
+      "key": "desk/cocoa",
+      "local": "desk-cocoa-6ba8d84b9e.webp",
+      "remote": "dist/assets/desk-cocoa-6ba8d84b9e.webp",
+      "hash": "6ba8d84b9e99c4cafe65eeb414da0c6f2750f658691c1f27b193da8001136366",
+      "bytes": 54444
+    },
+    {
+      "key": "history/mail",
+      "local": "history-mail-97b0567b00.webp",
+      "remote": "dist/assets/history-mail-97b0567b00.webp",
+      "hash": "97b0567b00a9b82f7f29e1ab87e4b7942f8e45c5249535bfd6fe4bcba797d83a",
+      "bytes": 8266
+    },
+    {
+      "key": "history/success",
+      "local": "history-success-cd69712160.webp",
+      "remote": "dist/assets/history-success-cd69712160.webp",
+      "hash": "cd697121608d9e13ff19d45ff14db0a0cbad00bb9fb887da84500a8e63a3ae52",
+      "bytes": 16494
+    },
+    {
+      "key": "history/error",
+      "local": "history-error-43d296749e.webp",
+      "remote": "dist/assets/history-error-43d296749e.webp",
+      "hash": "43d296749e4c2d04c47bc0606fdc4a3d87d8d5651b3105e58c893b559d63c6cc",
+      "bytes": 14180
+    },
+    {
+      "key": "history/warning",
+      "local": "history-warning-95c0a70f3c.webp",
+      "remote": "dist/assets/history-warning-95c0a70f3c.webp",
+      "hash": "95c0a70f3c3e051b6a0e42663c3e511015d8d186f3c7d3335092ab70285bce68",
+      "bytes": 15534
+    },
+    {
+      "key": "history/info",
+      "local": "history-info-da4c6eebd9.webp",
+      "remote": "dist/assets/history-info-da4c6eebd9.webp",
+      "hash": "da4c6eebd9e4a2933ba4089248df69a02bd640175ee92cbd66bcc08c2fc0591c",
+      "bytes": 14476
+    },
+    {
+      "key": "dream/rim",
+      "local": "dream-rim-c0c8a0ce33.webp",
+      "remote": "dist/assets/dream-rim-c0c8a0ce33.webp",
+      "hash": "c0c8a0ce331753e1de76ba28d6ea4e7d527b399c5ec360ac529cba4f9cc45e6e",
+      "bytes": 48048
+    },
+    {
+      "key": "dream/leap",
+      "local": "dream-leap-775cf87679.webp",
+      "remote": "dist/assets/dream-leap-775cf87679.webp",
+      "hash": "775cf87679f3e5da644c685332c81c46334bed161419d32e78cac05048ff31ce",
+      "bytes": 62516
+    },
+    {
+      "key": "dream/flight",
+      "local": "dream-flight-b158557048.webp",
+      "remote": "dist/assets/dream-flight-b158557048.webp",
+      "hash": "b158557048f11701f6249ae9b6a4471b2fe428fff72dd4f9978fc9c3b4cfacf7",
+      "bytes": 23224
+    },
+    {
+      "key": "dream/heart",
+      "local": "dream-heart-6091913508.webp",
+      "remote": "dist/assets/dream-heart-6091913508.webp",
+      "hash": "60919135086c33dbb7f36ff027a04243370a56462e341bebe075b30958c04eba",
+      "bytes": 1992
+    },
+    {
+      "key": "dream/curl",
+      "local": "dream-curl-0db7b4a433.webp",
+      "remote": "dist/assets/dream-curl-0db7b4a433.webp",
+      "hash": "0db7b4a4339e7c61e24ad5c8c2a9528369a1c81f06a7b4dae5a6083033e91de0",
+      "bytes": 1852
+    },
+    {
+      "key": "dream/turn",
+      "local": "dream-turn-f1b88bd01c.webp",
+      "remote": "dist/assets/dream-turn-f1b88bd01c.webp",
+      "hash": "f1b88bd01c09a9afa3d89d478587291027fb5d5d25be2ab1bb6488c2502a86c1",
+      "bytes": 1840
+    },
+    {
+      "key": "dream/side",
+      "local": "dream-side-fcf0ec7870.webp",
+      "remote": "dist/assets/dream-side-fcf0ec7870.webp",
+      "hash": "fcf0ec7870ca63655820de26a263560de11fe9ddc2e4fd33b8a2beefeb5eb7ea",
+      "bytes": 2470
+    },
+    {
+      "key": "dream/floret",
+      "local": "dream-floret-9d37672e6e.webp",
+      "remote": "dist/assets/dream-floret-9d37672e6e.webp",
+      "hash": "9d37672e6e24a9c995870007642fc983192018dcb8e1fc6896b279e692661069",
+      "bytes": 2872
+    },
+    {
+      "key": "dream/keepsake",
+      "local": "dream-keepsake-1b51dc482b.webp",
+      "remote": "dist/assets/dream-keepsake-1b51dc482b.webp",
+      "hash": "1b51dc482b0d05a335d5aa5e1f06d8caf2268d8c7ce37dcaf84e204d5d90b4f2",
+      "bytes": 2812
+    },
+    {
+      "key": "cats/daisy-yarn-sakura",
+      "local": "cats-daisy-yarn-sakura-72f7a7e102.webp",
+      "remote": "dist/assets/cats-daisy-yarn-sakura-72f7a7e102.webp",
+      "hash": "72f7a7e10233054b98939a566e341275cf0575ff532eb3bfe9853bfb5550fbb5",
+      "bytes": 5424
+    },
+    {
+      "key": "cats/daisy-yarn-sea",
+      "local": "cats-daisy-yarn-sea-0c797797cb.webp",
+      "remote": "dist/assets/cats-daisy-yarn-sea-0c797797cb.webp",
+      "hash": "0c797797cb28c5551da64909ed6800d3f5cff063c5094ea51e07eec277e74acb",
+      "bytes": 5702
+    },
+    {
+      "key": "cats/daisy-yarn-sage",
+      "local": "cats-daisy-yarn-sage-9584c41df1.webp",
+      "remote": "dist/assets/cats-daisy-yarn-sage-9584c41df1.webp",
+      "hash": "9584c41df1478d5dc1e44123a1f2c68596dc39078a3b5c5f779727b0d3b2fa9d",
+      "bytes": 5508
+    },
+    {
+      "key": "cats/daisy-yarn-lilac",
+      "local": "cats-daisy-yarn-lilac-a9bbaf8f95.webp",
+      "remote": "dist/assets/cats-daisy-yarn-lilac-a9bbaf8f95.webp",
+      "hash": "a9bbaf8f95d24b6ed6dc24e6cb3ce8a3ee5c73263b8d57adcc3d78dcab83a1bf",
+      "bytes": 5628
+    },
+    {
+      "key": "cats/daisy-yarn-oat",
+      "local": "cats-daisy-yarn-oat-e9545db45c.webp",
+      "remote": "dist/assets/cats-daisy-yarn-oat-e9545db45c.webp",
+      "hash": "e9545db45c064990f43a6402cd87a72037cdef413b7c97fff2a2b718467df470",
+      "bytes": 5556
+    },
+    {
+      "key": "cats/daisy-yarn-garnet",
+      "local": "cats-daisy-yarn-garnet-71acf8d36c.webp",
+      "remote": "dist/assets/cats-daisy-yarn-garnet-71acf8d36c.webp",
+      "hash": "71acf8d36cd4195f5fc05c1e7d812e1914cd8e5912431d6ab928d6e3907efc5a",
+      "bytes": 5698
+    },
+    {
+      "key": "cats/daisy-yarn-cocoa",
+      "local": "cats-daisy-yarn-cocoa-bd2d2ec433.webp",
+      "remote": "dist/assets/cats-daisy-yarn-cocoa-bd2d2ec433.webp",
+      "hash": "bd2d2ec43358c59eae7eab2acdc29589b0f60f26a7f995ac3019ab80be33c839",
+      "bytes": 5530
+    },
+    {
+      "key": "cats/daisy-yarn-midnight",
+      "local": "cats-daisy-yarn-midnight-12fb4c385e.webp",
+      "remote": "dist/assets/cats-daisy-yarn-midnight-12fb4c385e.webp",
+      "hash": "12fb4c385e9d044d65a1d6bd4e7615a546122569de0b3ce495ed1c7935ac31c4",
+      "bytes": 5620
+    },
+    {
+      "key": "cats/walk",
+      "local": "cats-walk-72fecee959.webp",
+      "remote": "dist/assets/cats-walk-72fecee959.webp",
+      "hash": "72fecee95981dd5225049d0ddb448bffd9ffe4bbfdae683b42eeb31fe3423238",
+      "bytes": 34888
+    },
+    {
+      "key": "cats/flower",
+      "local": "cats-flower-384ef8d9fb.webp",
+      "remote": "dist/assets/cats-flower-384ef8d9fb.webp",
+      "hash": "384ef8d9fbd5d45c32405d5423a8144980984ffa0f645cd7cadbc0e6f0b43823",
+      "bytes": 38444
+    },
+    {
+      "key": "settings/paint",
+      "local": "settings-paint-20360edd21.webp",
+      "remote": "dist/assets/settings-paint-20360edd21.webp",
+      "hash": "20360edd21e2c6cd5fdae5557fd1bbd83a1f6b4ecf33f763b7bd9b2246c11275",
+      "bytes": 22362
+    },
+    {
+      "key": "letter/trail",
+      "local": "letter-trail-57b938030d.webp",
+      "remote": "dist/assets/letter-trail-57b938030d.webp",
+      "hash": "57b938030d5ebbdd7878ded30fe3276782164286cdf8a8ec1b4d457a56a5808e",
+      "bytes": 7052
+    },
+    {
+      "key": "letter/trail-night",
+      "local": "letter-trail-night-95c0dd53b8.webp",
+      "remote": "dist/assets/letter-trail-night-95c0dd53b8.webp",
+      "hash": "95c0dd53b8d18c82b7987f1d23a12de3b2721bbd705e78ba4332818cdd15ab29",
+      "bytes": 5336
+    },
+    {
+      "key": "letter/bloom",
+      "local": "letter-bloom-439391084e.webp",
+      "remote": "dist/assets/letter-bloom-439391084e.webp",
+      "hash": "439391084edc9338fe366c36d8d70aa7596990200860f99ef33f1802c31dcf5e",
+      "bytes": 13078
+    },
+    {
+      "key": "letter/bloom-night",
+      "local": "letter-bloom-night-e978dd9189.webp",
+      "remote": "dist/assets/letter-bloom-night-e978dd9189.webp",
+      "hash": "e978dd9189ba923807c4cdd01d940cb6c9b37abfcf38104f35e39f30a6e8b29a",
+      "bytes": 13312
+    },
+    {
+      "key": "letter/yarn",
+      "local": "letter-yarn-a5f67cc63a.webp",
+      "remote": "dist/assets/letter-yarn-a5f67cc63a.webp",
+      "hash": "a5f67cc63ac3f70aa38ab78fb6b4473faacb2eec782ef3ccacec61f3303bf90c",
+      "bytes": 10342
+    },
+    {
+      "key": "letter/yarn-night",
+      "local": "letter-yarn-night-7d069188a8.webp",
+      "remote": "dist/assets/letter-yarn-night-7d069188a8.webp",
+      "hash": "7d069188a82f8d7fea3b06e09c166a14625d51aa51ed213c69e3e66e88609661",
+      "bytes": 8276
+    },
+    {
+      "key": "letter/sun",
+      "local": "letter-sun-8d2f9a4e1a.webp",
+      "remote": "dist/assets/letter-sun-8d2f9a4e1a.webp",
+      "hash": "8d2f9a4e1a8dfb74b6af7a54a053591c3a130cf337d915c8292f0fddec05c469",
+      "bytes": 3948
+    },
+    {
+      "key": "letter/sun-night",
+      "local": "letter-sun-night-7a9b6ee48d.webp",
+      "remote": "dist/assets/letter-sun-night-7a9b6ee48d.webp",
+      "hash": "7a9b6ee48dd970660a2b64e98d33190765788b501c13268362f52dbd8f7adeda",
+      "bytes": 3964
+    },
+    {
+      "key": "extras/journal",
+      "local": "extras-journal-ffa8e3784d.webp",
+      "remote": "dist/assets/extras-journal-ffa8e3784d.webp",
+      "hash": "ffa8e3784d898283b627a94a3f59b80447a2f5eaeaad0b2714d9e451072ad8d0",
+      "bytes": 5032
+    },
+    {
+      "key": "extras/favorite",
+      "local": "extras-favorite-808a51f47c.webp",
+      "remote": "dist/assets/extras-favorite-808a51f47c.webp",
+      "hash": "808a51f47cf23b0d744f1cf2ab5858de41c11c2217b3e1b244600f898cd84c90",
+      "bytes": 4584
+    },
+    {
+      "key": "extras/ink",
+      "local": "extras-ink-721c6bbc07.webp",
+      "remote": "dist/assets/extras-ink-721c6bbc07.webp",
+      "hash": "721c6bbc0714fcf528320aa1a67aee53d233bc68908ba74e4dd44170b3e7e121",
+      "bytes": 4566
+    },
+    {
+      "key": "extras/folder",
+      "local": "extras-folder-4f5509e788.webp",
+      "remote": "dist/assets/extras-folder-4f5509e788.webp",
+      "hash": "4f5509e78883dec8d92a5f0d82d48f07264b0a279cd119e1d561d3e40051c1d5",
+      "bytes": 4228
+    },
+    {
+      "key": "extras/globe",
+      "local": "extras-globe-313ef3197d.webp",
+      "remote": "dist/assets/extras-globe-313ef3197d.webp",
+      "hash": "313ef3197d832763ae5b18a526ada279a44b6c70dc03e51bbebdf586b3e5546d",
+      "bytes": 4786
+    },
+    {
+      "key": "extras/pencils",
+      "local": "extras-pencils-ff806ec4f2.webp",
+      "remote": "dist/assets/extras-pencils-ff806ec4f2.webp",
+      "hash": "ff806ec4f237a572e4e5e38c772c3af6a5d55f9f7934f2acdeb700a000b09bc5",
+      "bytes": 5452
+    },
+    {
+      "key": "history/journal-sakura",
+      "local": "history-journal-sakura-f62ef2f641.webp",
+      "remote": "dist/assets/history-journal-sakura-f62ef2f641.webp",
+      "hash": "f62ef2f641c01d13a8dd0c6774bd4a0cada9901a634b0cc8d0961254f084e3a7",
+      "bytes": 45598
+    },
+    {
+      "key": "history/journal-sea",
+      "local": "history-journal-sea-6b73ed690b.webp",
+      "remote": "dist/assets/history-journal-sea-6b73ed690b.webp",
+      "hash": "6b73ed690b02e1c8bb752e748e889b75120538d633e37ca4923de2f4e11469e7",
+      "bytes": 46400
+    },
+    {
+      "key": "history/journal-sage",
+      "local": "history-journal-sage-e218b129a6.webp",
+      "remote": "dist/assets/history-journal-sage-e218b129a6.webp",
+      "hash": "e218b129a6b52d097c5ba21f4bd00fcd403d36a15f98c5dfa7924dce078246f0",
+      "bytes": 45294
+    },
+    {
+      "key": "history/journal-lilac",
+      "local": "history-journal-lilac-217e2d5c64.webp",
+      "remote": "dist/assets/history-journal-lilac-217e2d5c64.webp",
+      "hash": "217e2d5c64429c68ce8524f0a6d1e9158d8d3c09b10b8acbecbdca7e26c8b492",
+      "bytes": 45212
+    },
+    {
+      "key": "history/journal-oat",
+      "local": "history-journal-oat-cba33f7444.webp",
+      "remote": "dist/assets/history-journal-oat-cba33f7444.webp",
+      "hash": "cba33f7444092628f770ccb428c66dc7d038f6e0ca87d67ca36e286547bd15b6",
+      "bytes": 46134
+    },
+    {
+      "key": "history/journal-garnet",
+      "local": "history-journal-garnet-c40cd73720.webp",
+      "remote": "dist/assets/history-journal-garnet-c40cd73720.webp",
+      "hash": "c40cd73720e51e0672eab51ffc4a1ede13edd03a4a550cafe00ccec2ceaa361d",
+      "bytes": 46280
+    },
+    {
+      "key": "history/journal-cocoa",
+      "local": "history-journal-cocoa-4c1fa353b5.webp",
+      "remote": "dist/assets/history-journal-cocoa-4c1fa353b5.webp",
+      "hash": "4c1fa353b5079719782cef79b40ad5b229b44dd2593dfca2a12f7709a2bb441a",
+      "bytes": 46116
+    },
+    {
+      "key": "history/journal-midnight",
+      "local": "history-journal-midnight-5bd78ec5f8.webp",
+      "remote": "dist/assets/history-journal-midnight-5bd78ec5f8.webp",
+      "hash": "5bd78ec5f87cc98d138c99075440a27bcab429966e8adfef8de2387e6997822d",
+      "bytes": 46596
     }
   ]
 }
