@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.148",
+  "version": "0.1.0-beta.151",
   "pack": {
     "hash": "73f60005221a6cdbb93c9608e29493bada0c95942b4a37df18db272449eb1255",
     "bytes": 3368064,
     "remote": "dist/assets/journal-73f60005221a.bin"
   },
-  "notes": "轻量安装版采用托管图片包与按字加载的字体分片。",
-  "updatedAt": "2026-12-31T12:51:52.686Z",
+  "notes": "优化 Luker 用户设置标题清晰度、分类索引、双端搜索框与深色说明文字。",
+  "updatedAt": "2026-12-31T13:29:12.677Z",
   "scriptFile": "dist/FufuJournal-beta.json",
-  "scriptSha256": "57a03570f3e66f623f51f80289c378bea8b0854b1d830a6a04cec221432c9f6e",
+  "scriptSha256": "d40ca3c51b7aad78fe71deb2b6497543988933e3d988154b351c391c0dcafa17",
   "folder": "fufu-journal-v1",
   "files": [
     {
