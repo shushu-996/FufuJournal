@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.158",
+  "version": "0.1.0-beta.159",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "原生面板统一雏菊绣线滑杆、粉色猫爪、无框工具和纸面参数，展开使用象牙白撕边纸和四款芙芙印章。人设链接改用小雏菊标记，世界书猫耳点击后不留痕。正文墨色优化 12 组昼夜预设和八套随主题墨色，暖黑等五组采用柔墨，并同步设置页预览。",
-  "updatedAt": "2026-12-31T16:59:44.928Z",
-  "scriptFile": "dist/updates/FufuJournal-0907afd8708fe097.json",
-  "scriptSha256": "0907afd8708fe097aa7b6e8394fb2be1a7a8603148663fac6633631aa11c3bad",
+  "notes": "第三稿正文墨色：8 套随主题及 12 组昼夜预设重配，强化对白与正文的辨识度，保留自调墨色。窄屏页脚楼层号、生成耗时及词符数保持完整，空间不足时日期和操作按钮整项换行。",
+  "updatedAt": "2026-12-31T17:59:51.631Z",
+  "scriptFile": "dist/updates/FufuJournal-9e1ef38c3a1cac05.json",
+  "scriptSha256": "9e1ef38c3a1cac05573aac4f0206cd15e3cce0415edfa7309945c19e0041fddc",
   "folder": "fufu-journal-v1",
   "files": [
     {
