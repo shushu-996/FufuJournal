@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.154",
+  "version": "0.1.0-beta.155",
   "pack": {
     "hash": "73f60005221a6cdbb93c9608e29493bada0c95942b4a37df18db272449eb1255",
     "bytes": 3368064,
     "remote": "dist/assets/journal-73f60005221a.bin"
   },
-  "notes": "高清头像默认全酒馆生效，手机和电脑的角色、人设、聊天大小头像、群聊成员与最近聊天按需加载原图。",
-  "updatedAt": "2026-12-31T14:08:13.236Z",
-  "scriptFile": "dist/updates/FufuJournal-20dc55767293297c.json",
-  "scriptSha256": "20dc55767293297c748cdd3413d3dfc4b5dd71fc017b647dbc551352b65ecbb4",
+  "notes": "优先读取可见角色头像的画面，跳过卡片尾部资料；重复头像共用下载，兼容同页插件直接读取头像。",
+  "updatedAt": "2026-12-31T14:13:05.685Z",
+  "scriptFile": "dist/updates/FufuJournal-378919e29e14ba7f.json",
+  "scriptSha256": "378919e29e14ba7f70da054aa23795aae824e19eb34b52f004651d5826432927",
   "folder": "fufu-journal-v1",
   "files": [
     {
