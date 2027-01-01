@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.161",
+  "version": "0.1.0-beta.162",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "统一聊天页与欢迎页左下角猫耳三横杠图标；修复正文左右留白不对称、支持负数留白与段落行内居中；统一手机端消息底栏两行排版；修复更新后误提示下载素材与弹窗卡死；补全芙芙输入、等待、生成开心与报错炸毛状态。",
-  "updatedAt": "2027-01-01T11:20:49.488Z",
-  "scriptFile": "dist/updates/FufuJournal-fab7c24a6deeb0ff.json",
-  "scriptSha256": "fab7c24a6deeb0ffc023bb44614d7d99f1c13b8866c6b6c09fbacbd6101b718a",
+  "notes": "开启花间梦后，无论趴书睡觉还是花朵芙芙，点击封面小猫均可从头重播动画；补全花朵芙芙播完后与轻动档的轻晃呼吸、落瓣与蝴蝶回访微动效。",
+  "updatedAt": "2027-01-01T11:56:22.207Z",
+  "scriptFile": "dist/updates/FufuJournal-23c86606742b00c4.json",
+  "scriptSha256": "23c86606742b00c43175bd8e918969b85153bdeb5c9852ddb66306b481fb2a2d",
   "folder": "fufu-journal-v1",
   "files": [
     {
