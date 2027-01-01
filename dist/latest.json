@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.159",
+  "version": "0.1.0-beta.160",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "第三稿正文墨色：8 套随主题及 12 组昼夜预设重配，强化对白与正文的辨识度，保留自调墨色。窄屏页脚楼层号、生成耗时及词符数保持完整，空间不足时日期和操作按钮整项换行。",
-  "updatedAt": "2026-12-31T17:59:51.631Z",
-  "scriptFile": "dist/updates/FufuJournal-9e1ef38c3a1cac05.json",
-  "scriptSha256": "9e1ef38c3a1cac05573aac4f0206cd15e3cce0415edfa7309945c19e0041fddc",
+  "notes": "优化手机和电脑的顶栏开合、触屏动效与相册刷新，长聊天按需渲染远处消息，减少打开用户设置、背景图库和持续输出时的卡顿。思考区换用方格活页，保留双孔、折角和页尾小爪印。",
+  "updatedAt": "2027-01-01T06:01:56.300Z",
+  "scriptFile": "dist/updates/FufuJournal-a9c9608d6e7f7f3e.json",
+  "scriptSha256": "a9c9608d6e7f7f3edf9189a4afc4c339a2beab697cd9801be6539a40704a0fa3",
   "folder": "fufu-journal-v1",
   "files": [
     {
