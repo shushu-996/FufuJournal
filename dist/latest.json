@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.162",
+  "version": "0.1.0-beta.163",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "开启花间梦后，无论趴书睡觉还是花朵芙芙，点击封面小猫均可从头重播动画；补全花朵芙芙播完后与轻动档的轻晃呼吸、落瓣与蝴蝶回访微动效。",
-  "updatedAt": "2027-01-01T11:56:22.207Z",
-  "scriptFile": "dist/updates/FufuJournal-23c86606742b00c4.json",
-  "scriptSha256": "23c86606742b00c43175bd8e918969b85153bdeb5c9852ddb66306b481fb2a2d",
+  "notes": "统一输入框三个手绘图标视觉大小；正文与正则美化文字同步字间距与替换字体；替换字体默认同步全部菜单并完整覆盖界面与设置页；手机端顶栏改为无横条透底渐隐。",
+  "updatedAt": "2027-01-01T13:22:29.479Z",
+  "scriptFile": "dist/updates/FufuJournal-9cfb136ecc82c720.json",
+  "scriptSha256": "9cfb136ecc82c72037dc9c716ad844b52cb728f7105bf49e464ea8362d5b71d4",
   "folder": "fufu-journal-v1",
   "files": [
     {
