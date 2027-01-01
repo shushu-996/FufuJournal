@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.160",
+  "version": "0.1.0-beta.161",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "优化手机和电脑的顶栏开合、触屏动效与相册刷新，长聊天按需渲染远处消息，减少打开用户设置、背景图库和持续输出时的卡顿。思考区换用方格活页，保留双孔、折角和页尾小爪印。",
-  "updatedAt": "2027-01-01T06:01:56.300Z",
-  "scriptFile": "dist/updates/FufuJournal-a9c9608d6e7f7f3e.json",
-  "scriptSha256": "a9c9608d6e7f7f3edf9189a4afc4c339a2beab697cd9801be6539a40704a0fa3",
+  "notes": "统一聊天页与欢迎页左下角猫耳三横杠图标；修复正文左右留白不对称、支持负数留白与段落行内居中；统一手机端消息底栏两行排版；修复更新后误提示下载素材与弹窗卡死；补全芙芙输入、等待、生成开心与报错炸毛状态。",
+  "updatedAt": "2027-01-01T11:20:49.488Z",
+  "scriptFile": "dist/updates/FufuJournal-fab7c24a6deeb0ff.json",
+  "scriptSha256": "fab7c24a6deeb0ffc023bb44614d7d99f1c13b8866c6b6c09fbacbd6101b718a",
   "folder": "fufu-journal-v1",
   "files": [
     {
