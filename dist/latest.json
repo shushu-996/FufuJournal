@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.164",
+  "version": "0.1.0-beta.165",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "细纹水彩纸改为纯主题色透明度映射并消除桌面双层纸纹冲突；更新昼夜各 10 组双字名高辨识柔墨色板（提亮对白区分度）并新增对白样式（纯色/底晕/细线/虚线/微粗）与斜体样式（默认/正体/底晕/细线/虚线）；菜单字体文案改为「同步正文字体 / 保持主题默认」；「在扩展更新时通知」右对齐并留出间距；人设编辑框猫爪水印移至横线下方且留白不压字；批量删除模式完整沿用小头像手账排版，修复思考栏黑框、选中高亮及删除按钮居中与夜间配色；大头像支持点击人物名字开关整图上下拖动取景；调整滑块时设置框自动隐去透出真实页面预览；修复角色页及全页高清头像滑动闪烁。",
-  "updatedAt": "2027-01-02T05:06:18.798Z",
-  "scriptFile": "dist/updates/FufuJournal-486c9d0aca2b9a7c.json",
-  "scriptSha256": "486c9d0aca2b9a7cb846931d041c64a8de8ce77af2472250bd1c69ac7e63a8f1",
+  "notes": "正文墨色选完预设后可直接点下方色条微调正文/旁白/对白三色，新增一键刷新还原按钮（记住原预设并支持保存后还原）；修复界面排版拖动菜单字号时误隐去面板的预览悖论：无抽屉时保留多层级菜单预览卡片实时缩放，并新增「翻开设置页试看」一键在后方展开真实设置页配合透视预览，切页/关闭自动收起。",
+  "updatedAt": "2027-01-02T07:45:50.511Z",
+  "scriptFile": "dist/updates/FufuJournal-ff639bdab39ed873.json",
+  "scriptSha256": "ff639bdab39ed873c0fe4ab510d4af16202d4a19b98860bb988781be834e82ec",
   "folder": "fufu-journal-v1",
   "files": [
     {
