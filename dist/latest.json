@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.172",
+  "version": "0.1.0-beta.173",
   "pack": {
     "hash": "471b2f0c27df2b7108e0d2ff759b2b36399a2b097b7ede3ab09d44feaa740ce5",
     "bytes": 3628162,
     "remote": "dist/assets/journal-471b2f0c27df.bin"
   },
-  "notes": "将星港手工棉纸（cotton.webp）与 API 详情手绘吊牌（tag.webp）正式纳入托管素材包，移除脚本内联 base64 为主脚本减重约 50 KB；旧版用户更新仅自动增量补齐这 2 份小图（共约 36 KB），不会重下整包，并可通过清理旧版重复素材移除已退役的旧水彩底纹。",
-  "updatedAt": "2027-01-02T14:51:21.869Z",
-  "scriptFile": "dist/updates/FufuJournal-b0892ba5de6504eb.json",
-  "scriptSha256": "b0892ba5de6504eb4c2cfa33c0e09aa3d04e2d509c3d9ce7d524ba814c8762cc",
+  "notes": "修复创作者注释胶贴外框；重排管理页并去掉 GitHub 跳链；菜单字体改为同步开关；翻翻手账合并至面板顶栏；修复夜间折叠标题配色并过滤隐藏挂件。",
+  "updatedAt": "2027-01-02T18:36:28.333Z",
+  "scriptFile": "dist/updates/FufuJournal-853715c849963a3d.json",
+  "scriptSha256": "853715c849963a3d1513e707bffcb93d023e16ff9dae7c1354e82a0b9185a5c0",
   "folder": "fufu-journal-v1",
   "files": [
     {
