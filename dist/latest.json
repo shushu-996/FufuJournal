@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.163",
+  "version": "0.1.0-beta.164",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "统一输入框三个手绘图标视觉大小；正文与正则美化文字同步字间距与替换字体；替换字体默认同步全部菜单并完整覆盖界面与设置页；手机端顶栏改为无横条透底渐隐。",
-  "updatedAt": "2027-01-01T13:22:29.479Z",
-  "scriptFile": "dist/updates/FufuJournal-9cfb136ecc82c720.json",
-  "scriptSha256": "9cfb136ecc82c72037dc9c716ad844b52cb728f7105bf49e464ea8362d5b71d4",
+  "notes": "细纹水彩纸改为纯主题色透明度映射并消除桌面双层纸纹冲突；更新昼夜各 10 组双字名高辨识柔墨色板（提亮对白区分度）并新增对白样式（纯色/底晕/细线/虚线/微粗）与斜体样式（默认/正体/底晕/细线/虚线）；菜单字体文案改为「同步正文字体 / 保持主题默认」；「在扩展更新时通知」右对齐并留出间距；人设编辑框猫爪水印移至横线下方且留白不压字；批量删除模式完整沿用小头像手账排版，修复思考栏黑框、选中高亮及删除按钮居中与夜间配色；大头像支持点击人物名字开关整图上下拖动取景；调整滑块时设置框自动隐去透出真实页面预览；修复角色页及全页高清头像滑动闪烁。",
+  "updatedAt": "2027-01-02T05:06:18.798Z",
+  "scriptFile": "dist/updates/FufuJournal-486c9d0aca2b9a7c.json",
+  "scriptSha256": "486c9d0aca2b9a7cb846931d041c64a8de8ce77af2472250bd1c69ac7e63a8f1",
   "folder": "fufu-journal-v1",
   "files": [
     {
