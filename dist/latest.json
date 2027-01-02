@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.170",
+  "version": "0.1.0-beta.171",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "将聊天纸纹替换为星港版 870×870 手工棉纸（480px 平铺与轻柔纤维影滤镜，按钮更名为「手工棉纸」，保持素材包哈希不变不触发重下）；微调白日 6 套随主题正文墨色略带各自色系（保留 6 色撞色对白与旁白）；修正石榴红聊天底纸偏白，恢复柔和暖石榴纸色 #fff4f2。",
-  "updatedAt": "2027-01-02T14:28:43.818Z",
-  "scriptFile": "dist/updates/FufuJournal-15a13473dafcd81c.json",
-  "scriptSha256": "15a13473dafcd81c9084d8847f2b59c338eea4741e716035ac9fcb12c8e09e67",
+  "notes": "补齐 API 连接配置工具栏手绘贴纸（查看详情使用手绘吊牌、还原配置复用手绘刷新箭头，6 枚贴纸风格统一）；全部工具贴纸移除点击与聚焦外框并改为轻盈放大动效；优化 Luker「新建 API 连接配置」弹窗与详情区去框排版、补回留白并放大阅读字号（不触发素材重下）。",
+  "updatedAt": "2027-01-02T14:47:27.726Z",
+  "scriptFile": "dist/updates/FufuJournal-0f35015675430615.json",
+  "scriptSha256": "0f3501567543061585d0f1dcdfa6724e6ea0d8d484e1f6fc7e2afa7baac87b69",
   "folder": "fufu-journal-v1",
   "files": [
     {
