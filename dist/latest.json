@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.168",
+  "version": "0.1.0-beta.169",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "修复角色大头像模式下，手机端与电脑端末楼底部被覆盖掉 43px 留空，导致编辑消息、展开更多按钮或电脑端正常态下切回复计数（如 1/1）与操作按钮/页脚重叠的问题。",
-  "updatedAt": "2027-01-02T13:51:55.908Z",
-  "scriptFile": "dist/updates/FufuJournal-f5f5fb8d9fdd7380.json",
-  "scriptSha256": "f5f5fb8d9fdd7380f602b0bf5293c8bbb6db233a9ca8d1ae212d756e9450b4f2",
+  "notes": "补齐无头像模式下手机端与电脑端末楼的底部 44px 留白与切回复计数（1/1）居中规整，避免 1/1 或翻页箭头压到正文末行及编辑框右下角，同时统一无头像编辑框宽度。",
+  "updatedAt": "2027-01-02T13:59:12.701Z",
+  "scriptFile": "dist/updates/FufuJournal-6ccc8553b0214fc3.json",
+  "scriptSha256": "6ccc8553b0214fc3fc3aeeec967ffe01ca061ea79c14e6b84f80b634e65f8d7d",
   "folder": "fufu-journal-v1",
   "files": [
     {
