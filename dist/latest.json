@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.169",
+  "version": "0.1.0-beta.170",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "补齐无头像模式下手机端与电脑端末楼的底部 44px 留白与切回复计数（1/1）居中规整，避免 1/1 或翻页箭头压到正文末行及编辑框右下角，同时统一无头像编辑框宽度。",
-  "updatedAt": "2027-01-02T13:59:12.701Z",
-  "scriptFile": "dist/updates/FufuJournal-6ccc8553b0214fc3.json",
-  "scriptSha256": "6ccc8553b0214fc3fc3aeeec967ffe01ca061ea79c14e6b84f80b634e65f8d7d",
+  "notes": "将聊天纸纹替换为星港版 870×870 手工棉纸（480px 平铺与轻柔纤维影滤镜，按钮更名为「手工棉纸」，保持素材包哈希不变不触发重下）；微调白日 6 套随主题正文墨色略带各自色系（保留 6 色撞色对白与旁白）；修正石榴红聊天底纸偏白，恢复柔和暖石榴纸色 #fff4f2。",
+  "updatedAt": "2027-01-02T14:28:43.818Z",
+  "scriptFile": "dist/updates/FufuJournal-15a13473dafcd81c.json",
+  "scriptSha256": "15a13473dafcd81c9084d8847f2b59c338eea4741e716035ac9fcb12c8e09e67",
   "folder": "fufu-journal-v1",
   "files": [
     {
