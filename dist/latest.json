@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.166",
+  "version": "0.1.0-beta.167",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "保留手账活页、水彩笔触与彩铅语言重整设置页主次层级：高清头像/聊天纸纹/动态效果/手账开关改为单行并排，小头像装饰仅在角色小头像下展开、高度取景仅在大头像下展开，消息详情改为折叠行，去掉多余说明；阅读页二级分类升级为淡手绘圆圈＋圈内小猫爪印，去掉三级标题重复水彩刷，层级更清晰；正文墨色升级 P1-A 无框三色彩铅直调并在改色后浮现「↺ 还原××」；角色管理列表模式升级 P2-C 迷你拍立得横卡，横版复刻网格模式格纹背板、前层相纸、左上挂式书签与撕纸底纹；阅读→界面新增仅电脑端显示的聊天框宽度滑块（640–1080px，钳制两侧边距，顶栏 9 图标均匀跟随不拉伸）。",
-  "updatedAt": "2027-01-02T09:29:37.855Z",
-  "scriptFile": "dist/updates/FufuJournal-a9ad3773037db071.json",
-  "scriptSha256": "a9ad3773037db0716828b1286977dca6ddcdaecce72e55c61577dcf481bf945c",
+  "notes": "优化全 6 套日间「随主题」对白配色为手机零荧光专属撞色（樱粉→烟熏紫藤、海盐蓝→法式玫瑰红、抹茶牛乳→焙茶栗棕、丁香紫→干枯梅红、燕麦拿铁→蓝黑钢笔、石榴红→深松墨绿），告别绿底配绿字与 OLED 泛荧光；聊天水彩纸纹改用纯净主题饰带色染色（去掉混墨发灰偏绿），强度定档为日间 0.20 / 夜间 0.15 并收紧滤镜边界，微调丁香紫底纸至 #faf7ff 让紫韵更清透。",
+  "updatedAt": "2027-01-02T10:11:25.279Z",
+  "scriptFile": "dist/updates/FufuJournal-644a12fbc9e63f0f.json",
+  "scriptSha256": "644a12fbc9e63f0f00786e1a57cea68d45c1284beda9f31fb3c5dbd7437fb8b0",
   "folder": "fufu-journal-v1",
   "files": [
     {
