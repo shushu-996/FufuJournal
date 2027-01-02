@@ -2,16 +2,16 @@
   "product": "fufu-journal-native-v1",
   "channel": "beta",
   "repo": "shushu-996/FufuJournal",
-  "version": "0.1.0-beta.167",
+  "version": "0.1.0-beta.168",
   "pack": {
     "hash": "b8167d9180dac36c1d7fb4b50ac346d76109e8936730058c0fa7c5f53d8cb364",
     "bytes": 3625596,
     "remote": "dist/assets/journal-b8167d9180da.bin"
   },
-  "notes": "优化全 6 套日间「随主题」对白配色为手机零荧光专属撞色（樱粉→烟熏紫藤、海盐蓝→法式玫瑰红、抹茶牛乳→焙茶栗棕、丁香紫→干枯梅红、燕麦拿铁→蓝黑钢笔、石榴红→深松墨绿），告别绿底配绿字与 OLED 泛荧光；聊天水彩纸纹改用纯净主题饰带色染色（去掉混墨发灰偏绿），强度定档为日间 0.20 / 夜间 0.15 并收紧滤镜边界，微调丁香紫底纸至 #faf7ff 让紫韵更清透。",
-  "updatedAt": "2027-01-02T10:11:25.279Z",
-  "scriptFile": "dist/updates/FufuJournal-644a12fbc9e63f0f.json",
-  "scriptSha256": "644a12fbc9e63f0f00786e1a57cea68d45c1284beda9f31fb3c5dbd7437fb8b0",
+  "notes": "修复角色大头像模式下，手机端与电脑端末楼底部被覆盖掉 43px 留空，导致编辑消息、展开更多按钮或电脑端正常态下切回复计数（如 1/1）与操作按钮/页脚重叠的问题。",
+  "updatedAt": "2027-01-02T13:51:55.908Z",
+  "scriptFile": "dist/updates/FufuJournal-f5f5fb8d9fdd7380.json",
+  "scriptSha256": "f5f5fb8d9fdd7380f602b0bf5293c8bbb6db233a9ca8d1ae212d756e9450b4f2",
   "folder": "fufu-journal-v1",
   "files": [
     {
